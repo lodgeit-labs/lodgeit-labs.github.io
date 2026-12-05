@@ -119,7 +119,7 @@ SKELETON = """<!DOCTYPE html>
         <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div class="flex items-center justify-between mb-6">
                 <span class="text-lodgeit-light font-mono text-xs uppercase tracking-widest">Bounty #{num_padded} &middot; {calc_status} &middot; {status_badge_text}</span>
-                <span class="text-white bg-lodgeit-blue px-4 py-2 rounded-full text-sm font-mono font-bold">${prize}</span>
+                <span class="text-white bg-lodgeit-blue px-4 py-2 rounded-full text-sm font-mono font-bold">${prize}{prize_suffix}</span>
             </div>
             <h1 class="text-3xl md:text-5xl font-black text-white leading-tight mb-6">
                 <span class="gradient-text">{title}</span>
@@ -149,7 +149,7 @@ SKELETON = """<!DOCTYPE html>
             <p class="text-lodgeit-light font-mono text-xs uppercase tracking-widest mb-4">Download the brief pack</p>
             <h2 class="text-3xl font-bold text-white mb-4">Artefact bundle</h2>
             <p class="text-slate-400 leading-relaxed mb-6">
-                The full brief, worked example, forensic questions, verdict template, TaxGenii statutory appendix, and terms &mdash; all as markdown files you can open, print, or work through offline.
+                {bundle_blurb}
             </p>
             <div class="grid gap-3">
                 {artefact_links}
@@ -174,7 +174,7 @@ SKELETON = """<!DOCTYPE html>
                 <a href="/bounties/" class="text-lodgeit-light hover:text-white transition font-mono text-sm">
                     &larr; All bounties
                 </a>
-                {next_link}
+                {next_nav}
             </div>
         </section>
 
@@ -256,6 +256,14 @@ BOUNTIES = [
         "calculator": "Depreciation_Transforms (live)",
         "calc_status": "Calculator live",
         "tagline": "Ratify the IAWO eligibility gate. Aggregated turnover, per-asset $20k test (FY24–25), held-ready-for-use requirement, and the transition to the FY25–26 rules.",
+        # Badge set by instruction on 2026-11-12 (page-change A8, commit c82e7a4). The
+        # registry row was deferred to that PR's "Part C" and never written, so the
+        # registry currently says in-progress while the page says paid. Pinned here so a
+        # re-run cannot silently downgrade the page; remove this override the moment the
+        # registry row lands (see bounty-factory/README.md §5 defect C).
+        # Escaped form because that is the exact byte string the page has carried
+        # since the 2026-11-12 hand edit; keeping it avoids a needless whole-file diff.
+        "status_override": "PAID &amp; REVIEWED",
         "artefacts": [
             ("01-brief.md", "Brief — scope, statutory anchors, out-of-scope"),
             ("02-worked-example.md", "Worked example — SBE trading co, three assets straddling the threshold"),
@@ -426,7 +434,10 @@ BOUNTIES = [
         "anchors": "s 3B Coal Mining Industry (LSL) Payroll Levy Collection Act 1992 · levy regs",
         "calculator": "Coal LSL levy (external · Ryan Duguid · live)",
         "calc_status": "External contributor · conformance-passed",
-        "tagline": "Rodeo an external contributor's Coal LSL levy calculator against the statute. It is conformance-passed — numbers reproduce against a pinned, inspectable source — but no practitioner has yet certified the levy logic is correct in law. We want a credentialed reviewer to try to break it: the eligible-wages definition, the levy rate, Formula B, the rounding choice, the eligibility and branch tests, and the monthly period boundaries. A passing verdict lifts the calculator's attestation tier from conformance-passed to practitioner-attested.",
+        "tagline": "Review an external contributor's Coal LSL levy calculator against the statute. It is conformance-passed — numbers reproduce against a pinned, inspectable source — but no practitioner has yet attested that the levy logic is correct in law. We want a credentialed reviewer to try to break it: the eligible-wages definition, the levy rate, Formula B, the rounding choice, the eligibility and branch tests, and the monthly period boundaries. A passing verdict lifts the calculator's attestation tier from conformance-passed to practitioner-attested.",
+        "status_override": "OPEN · SEEKING REVIEWER",
+        "prize_suffix": " ex GST",
+        "pay_link": True,
         "artefacts": [
             ("01-brief.md", "Brief — what it passes, what we want reviewed, who built it"),
             ("02-worked-example.md", "Worked example — base-rate branch, Formula B wins, final-step rounding"),
@@ -439,7 +450,23 @@ BOUNTIES = [
 
 
 def render_body(b):
-    """Render the main article body for a bounty — statute summary, what the reviewer does, edge cases surfaced."""
+    """Render the main article body for a bounty — statute summary, what the reviewer does, edge cases surfaced.
+
+    The "statutory anchors (pre-loaded)" section is only emitted for bounties that
+    actually ship a TaxGenii appendix (05-…) in their artefact bundle. #13 has no
+    appendix, so the section is omitted there rather than advertising a file that
+    does not exist. (2026-12-05 fix; previously the section was unconditional and a
+    re-run re-added it to #13, which had been corrected by hand.)
+    """
+    has_appendix = any(fn.startswith("05-") for fn, _ in b["artefacts"])
+    anchors_block = ""
+    if has_appendix:
+        anchors_block = """
+            <h3>Statutory anchors (pre-loaded)</h3>
+            <p>
+                The TaxGenii appendix (file 05 in the artefact bundle) contains the primary statutory sections and key rulings pre-cited &mdash; you do not need to hunt sources. If the appendix is thin in an area you consider critical, that is itself useful information &mdash; flag it in your verdict under the &ldquo;coverage gap&rdquo; section and we&rsquo;ll feed the finding back to our knowledge-base team.
+            </p>
+"""
     return f"""
             <h3>The statutory question</h3>
             <p>{b['tagline']}</p>
@@ -467,12 +494,7 @@ def render_body(b):
             <p>
                 We are not asking you to review our source code, run our engine, audit our maths, review our software architecture, or understand our cryptographic provenance chain. Those are separate concerns, handled separately. The bounty is a statute-to-predicate ratification exercise, nothing more, nothing less.
             </p>
-
-            <h3>Statutory anchors (pre-loaded)</h3>
-            <p>
-                The TaxGenii appendix (file 05 in the artefact bundle) contains the primary statutory sections and key rulings pre-cited &mdash; you do not need to hunt sources. If the appendix is thin in an area you consider critical, that is itself useful information &mdash; flag it in your verdict under the &ldquo;coverage gap&rdquo; section and we&rsquo;ll feed the finding back to our knowledge-base team.
-            </p>
-
+{anchors_block}
             <h3>Attribution &mdash; how your work gets credited</h3>
             <p>
                 Your accepted verdict is minted into the public <a href="/bounties/#attribution" class="text-lodgeit-light hover:text-white underline">reviewer registry</a> with:
@@ -665,7 +687,12 @@ def render_reviewed_block(bounty_id, entries):
     )
 
 
-def render_status_badge(bounty_id, registry):
+def render_status_badge(bounty_id, registry, override=None):
+    # Per-bounty override wins: #13 is an open external-contributor bounty whose
+    # status is "OPEN · SEEKING REVIEWER", which no registry state can express
+    # (it has no verdict row yet). Set via the dict's status_override key.
+    if override:
+        return override
     entries = registry.get(bounty_id, [])
     if entries:
         return "PAID & REVIEWED"
@@ -696,7 +723,34 @@ def main():
 
         bounty_id = f"bounty-{num_padded}-{b['slug']}"
         entries = registry.get(bounty_id, [])
-        status_badge_text = render_status_badge(bounty_id, registry)
+        status_override = b.get("status_override")
+        status_badge_text = render_status_badge(bounty_id, registry, status_override)
+        if status_override and not registry.get(bounty_id):
+            print(
+                f"  NOTE: {bounty_id} page shows '{status_override}' but the registry "
+                f"has no verdict entry — settle the ledger (bounty-factory/README.md §5 defect C)"
+            )
+
+        has_appendix = any(fn.startswith("05-") for fn, _ in b["artefacts"])
+        # The bundle blurb advertises the appendix only where one is actually shipped.
+        if has_appendix:
+            bundle_blurb = (
+                "The full brief, worked example, forensic questions, verdict template, "
+                "TaxGenii statutory appendix, and terms &mdash; all as markdown files you "
+                "can open, print, or work through offline."
+            )
+        else:
+            bundle_blurb = (
+                "The brief, worked example, forensic questions, verdict template, and terms "
+                "&mdash; all as markdown files you can open, print, or work through offline."
+            )
+        next_nav = ""
+        if b.get("pay_link"):
+            next_nav = (
+                '<a href="/bounties/how-we-pay/" class="text-lodgeit-light hover:text-white '
+                'transition font-mono text-sm">How we pay</a>\n                '
+            )
+        next_nav += render_next_link(idx)
 
         html_out = SKELETON.format(
             title=b["title"],
@@ -704,6 +758,8 @@ def main():
             description=b["description"],
             num_padded=num_padded,
             prize=b["prize"],
+            prize_suffix=b.get("prize_suffix", ""),
+            bundle_blurb=bundle_blurb,
             hours=b["hours"],
             anchors=b["anchors"],
             calculator=b["calculator"],
@@ -712,6 +768,7 @@ def main():
             body=render_body(b),
             artefact_links=render_artefact_links(b["artefacts"]),
             next_link=render_next_link(idx),
+            next_nav=next_nav,
             reviewed_block=render_reviewed_block(bounty_id, entries),
             status_badge_text=status_badge_text,
         )

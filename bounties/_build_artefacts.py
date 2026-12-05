@@ -138,6 +138,18 @@ I have reviewed this bounty artefact bundle on the facts as presented. My verdic
 # Per-bounty content
 # -----------------------------------------------------------------------------
 
+BOUNTY_10_RULINGS = """- **TR 2022/3** — *Income tax: personal services income and personal services businesses.* The Commissioner's principal ruling on PSI + PSB tests. Load-bearing paragraphs: paras 67–148 (application of the four PSB tests), paras 38–45 (income that is *not* PSI), paras 152–159 (PBSD determinations), paras 160–162 (attribution mechanics).
+- **TR 2003/6** — *Income tax: attribution of personal services income.* Operative ruling for Div 86 attribution mechanics. Consult where the calculator moves from *"is it PSI?"* to *"how is it attributed to the individual?"*.
+- **TR 2003/10** — *Income tax: deductions that relate to personal services income.* Load-bearing where the calculator must limit deductions under the PSI rules.
+- **TR 2023/4** — *Income tax and superannuation guarantee: who is an employee?* Relevant for the s 87-25 employment test and for whether an engaged "entity" is an employee or contractor for the 20%-of-principal-work threshold.
+- **PCG 2025/5** — *Personal services businesses and Part IVA of the Income Tax Assessment Act 1936* (Commissioner of Taxation, 28 November 2025; previously released in draft as PCG 2024/D2). The ATO's current compliance-approach guideline for PSB arrangements where Part IVA may still apply *even where a PSB test is satisfied*. Load-bearing for Q7 (open finder). Foot-note 36 also fixes the operative definition of *"principal work"* used in the s 87-25 employment test: work carried out by an individual or PSE that is central to meeting the obligations under the contract with the service acquirer; *not* clerical or administrative work (such as bookkeeping or answering phones) unless the principal work is itself administrative in nature (cross-references TR 2022/3 para 26).
+- **ATO ID 2006/248** — Definition of *"tools of trade"* for the s 87-18 results test sub-limb (b); confirms that a laptop or software may qualify as a tool of trade for the purposes of that limb."""
+
+BOUNTY_10_CASE_LAW = """- **Commissioner of Taxation v Fortunatow** [2020] FCAFC 139; 278 FCR 409 — Full Federal Court on s 87-20(1)(b) *"as a direct result"* causation. The Court held the sub-test requires a *direct causal connection* between the public offer and the specific contract counted toward the 80/20 threshold; a LinkedIn profile (or any other public offer) that exists in parallel with a contract obtained by word-of-mouth or through an intermediary does not satisfy the sub-test.
+- **Douglass v Commissioner of Taxation** [2019] FCA 1246 — On the s 87-18(1)(a) *"producing a result"* limb of the results test: usual work practice does not itself constitute a *"result"*; the contract must require the taxpayer to produce a specific outcome as the condition of payment.
+- **Commissioner of Taxation v Mochkin** [2003] FCAFC 15; **Commissioner of Taxation v Hart** [2004] HCA 26; **Commissioner of Taxation (Cth) v Gulland** [1985] HCA 83; **Tupicoff v Commissioner of Taxation** [1984] FCA 382 — Foundational Part IVA + income-alienation authorities cited by the Commissioner in PCG 2025/5 for higher-risk PSB arrangements.
+- **Bellgrove v Eldridge** (1954) 90 CLR 613 — Rectification-damages doctrine relevant to the s 87-18(1)(c) *"liable for the cost of rectifying defective work"* limb of the results test."""
+
 BOUNTY_CONTENT = {
     2: {
         "id": "bounty-02-depreciation-effective-life",
@@ -615,14 +627,14 @@ Candidates:
         "title": "FBT car — statutory formula vs operating cost",
         "prize": 800,
         "hours": 3,
-        "anchors": "s 7, 8, 9, 10, 10A, 22A FBTAA 1986",
+        "anchors": "s 7, 8, 9, 10, 10A, 11 FBTAA 1986",
         "calculator": "LodgeiT_FBT",
         "calc_version": "v0.2.0",
         "brief": """# Bounty #05 — Public review brief: FBT Car — Statutory Formula vs Operating Cost
 
 **Bounty ID:** bounty-05-fbt-car-statutory-vs-operating
 **Domain:** Fringe Benefits Tax — car fringe benefit method election
-**Statutory anchors:** s 7, 8, 9, 10, 10A, 22A FBTAA 1986
+**Statutory anchors:** s 7, 8, 9, 10, 10A, 11 FBTAA 1986
 **Calculator target:** `lodgeit-labs/LodgeiT_FBT` at version v0.2.0
 **Expected effort:** ~3 hours
 **Prize:** AUD $800
@@ -700,8 +712,8 @@ Where:
 
 **Method B — Operating cost (s 10):**
 - Total actual operating costs: $4,200 + $1,150 + $920 + $1,650 = $7,920
-- Deemed depreciation (s 11(1)(a)): $65,000 × 25% × (335/365) = $14,914.38
-- Deemed interest (s 11(1)(b)): $65,000 × 8.77% × (335/365) = $5,229.06 (using FY2025 statutory benchmark 8.77%)
+- Deemed depreciation (s 11(1A)): $65,000 × 25% × (335/365) = $14,914.38
+- Deemed interest (s 11(1B)): $65,000 × 8.77% × (335/365) = $5,229.06 (using FY2025 statutory benchmark 8.77%)
 - Total operating costs: $7,920 + $14,914.38 + $5,229.06 = $28,063.44
 - Private use %: 100% − 68% = 32%
 - Taxable value (pre-contribution): $28,063.44 × 32% × (335/365) = $8,241.16
@@ -743,7 +755,7 @@ What does "base value" mean under s 9(2)? Include or exclude: on-road costs, dea
 
 The engine used a 25% deemed depreciation rate and an 8.77% deemed interest rate. Are those the correct rates for FY2025 FBT year? What is the statutory source of each rate? Have either changed in the last three FBT years?
 
-_(This is where practitioners either know the numbers cold or need TR 2024/D3 or the ATO's FBT rates page. Reviewers should confirm from primary source.)_
+_(This is where practitioners either know the numbers cold or need the operative FBTAA sections (s 11(1A) for deemed depreciation, s 11(1B) for deemed interest, s 136(1) definition of "statutory interest rate" / "benchmark interest rate") plus the ATO's FBT rates page. Reviewers should confirm from primary source.)_
 
 ## Q5 (medium) — Contribution mechanics
 
@@ -1051,7 +1063,7 @@ Under Division 240, is the notional interest deductible under s 8-1 to the hirer
 
 Does Division 240 mandate the actuarial method, or does it permit Rule-of-78? What is the source authority?
 
-_(The reviewer should trace this to s 240-40 and any relevant ATO Interpretive Decisions.)_
+_(The reviewer should trace this to s 240-60 — the notional-interest calculation prescription — and any relevant ATO Interpretive Decisions. Note: s 240-40 governs the financier-side non-assessability of arrangement payments and is not the calculation-method section.)_
 
 ## Q4 (medium) — Balloon payment
 
@@ -1357,6 +1369,8 @@ Candidates:
     },
     10: {
         "id": "bounty-10-psi-attribution",
+        "rulings": BOUNTY_10_RULINGS,
+        "case_law": BOUNTY_10_CASE_LAW,
         "title": "PSI attribution — 80/20 and results test",
         "prize": 850,
         "hours": 3,
@@ -1474,11 +1488,27 @@ Under s 87-15(3), when is the results test mandatorily imposed as the sole path 
 
 Name the four PSB tests and cite the section for each.
 
-## Q3 (load-bearing) — Unrelated clients test sub-test (b)
+## Q3 (load-bearing) — Unrelated clients test sub-test (b): the "as a direct result" causation requirement
 
-Under s 87-20(1)(b), what does "offers or invitations to the public" mean? Does maintaining a LinkedIn profile count? Does responding to invitations from a third-party recruiter count? What evidence typically satisfies this test?
+Section 87-20(1)(b) is not satisfied merely by the *existence* of a public offer. Its load-bearing wording is: *the individual or entity gained or produced the income from those services **as a direct result** of the individual or entity making offers or invitations (for example, by advertising) to the public at large or to a section of the public to provide the services.*
 
-_(Reviewers should cite ATO Interpretive Decisions and any relevant case law.)_
+The test therefore has **two limbs, both of which must hold**:
+
+1. **Offer limb** — did the taxpayer make offers or invitations to the public at large (or a section of it)? Advertising, a website, a public tender submission, and a LinkedIn profile can each qualify (per TR 2022/3 and *Commissioner of Taxation v Fortunatow* [2020] FCAFC 139).
+2. **Causation limb ("as a direct result")** — for each contract counted toward the 80/20 threshold, was *that specific contract* obtained *as a direct result* of *that specific public offer*? A public offer that exists in parallel with — but is not the causal path to — the contract does not satisfy this limb. Word-of-mouth, family connection, and intermediary-mediated engagement each break the causal chain even if a LinkedIn profile or website exists.
+
+Address each of the following, citing the relevant authority (statute, TR 2022/3, *Fortunatow*, and any ATO Interpretive Decisions you rely on):
+
+1. What forms of public offer typically satisfy the **offer limb** in isolation?
+2. What evidence (contemporaneous or otherwise) typically demonstrates the **causation limb** for a specific contract?
+3. Consider four contract-acquisition modes and rule on whether each, standing alone, satisfies s 87-20(1)(b):
+   (a) contract obtained via word-of-mouth from an existing client;
+   (b) contract obtained via a family or personal connection;
+   (c) contract obtained after the client found the taxpayer through their LinkedIn profile;
+   (d) contract obtained through a third-party recruitment intermediary who placed the taxpayer with the client.
+4. Where multiple public offers exist in parallel (e.g. website + LinkedIn + tender submissions), how does the weight of evidence for the causation limb accumulate?
+
+_(Reviewers should cite the operative subsection, TR 2022/3, *Commissioner of Taxation v Fortunatow* [2020] FCAFC 139; 278 FCR 409, and any relevant ATO Interpretive Decisions.)_
 
 ## Q4 (medium) — Results test
 
@@ -1509,6 +1539,8 @@ Candidates:
 # -----------------------------------------------------------------------------
 
 def taxgenii_appendix_for(b):
+    rulings = b.get("rulings", "_[Bounty-specific ATO ruling list — reviewer to consult the ATO Legal Database for current versions.]_")
+    case_law = b.get("case_law", "_[Bounty-specific case-law list — reviewer to consult Austlii or ATO Legal Database.]_")
     return f"""# TaxGenii Statutory Appendix — {b['title']}
 
 **Bounty:** {b['id']}
@@ -1551,13 +1583,13 @@ The reviewer should:
 
 ## Relevant ATO rulings and determinations
 
-_[Bounty-specific ATO ruling list — reviewer to consult the ATO Legal Database for current versions.]_
+{rulings}
 
 ---
 
 ## Relevant case law
 
-_[Bounty-specific case-law list — reviewer to consult Austlii or ATO Legal Database.]_
+{case_law}
 
 ---
 

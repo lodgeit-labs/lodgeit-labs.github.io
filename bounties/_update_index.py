@@ -71,8 +71,8 @@ def main():
     changes = 0
     for bounty_id in BOUNTIES_ORDERED:
         num = bounty_id.split("-")[1]  # "01".."10"
-        status = "PAID & REVIEWED" if registry.get(bounty_id) else "IN PROGRESS"
-        pill = render_status_pill(status)
+        in_registry = bool(registry.get(bounty_id))
+        status = "PAID & REVIEWED" if in_registry else "IN PROGRESS"
 
         # Match against the specific card by anchoring on the bounty href
         card_href = f'href="/bounties/{bounty_id}/"'
@@ -88,28 +88,44 @@ def main():
             print(f"  MISS: BOUNTY #{num} span not found after card href")
             continue
 
-        # Check if pill already there (idempotency)
+        # A pill is whatever <span ...>TEXT</span> sits immediately after the
+        # "BOUNTY #NN" span — keyed on POSITION, not on colour class. Matching by
+        # class was the #03 duplicate-badge defect: that card carried the same pill
+        # under a third spelling (text-green-400 bg-green-400/10) the pattern did not
+        # know, so the script inserted a second pill instead of replacing the first.
         after_span = span_pos + len(span_pat)
-        if html[after_span:after_span+200].strip().startswith('<span class="text-emerald-400') or \
-           html[after_span:after_span+200].strip().startswith('<span class="text-slate-400 bg-slate-700'):
-            # Replace existing pill (idempotent update)
-            # Find the next </span> after span_pat
-            m = re.search(
-                r'(<span class="(?:text-emerald-400|text-slate-400 bg-slate-700)[^"]*"[^>]*>[^<]*</span>)',
-                html[after_span:after_span+400]
-            )
-            if m:
-                start = after_span + m.start()
-                end = after_span + m.end()
-                html = html[:start] + pill + html[end:]
-                changes += 1
-                print(f"  UPDATE: {bounty_id} → {status}")
-                continue
+        lead = html[after_span:after_span+400]
+        m = re.match(r'[ \t]*(<span class="[^"]*"[^>]*>([^<]*)</span>)', lead)
+        existing_text = None
+        if m:
+            existing_text = m.group(2).replace("&amp;", "&").strip()
 
-        # Insert new
+        # Refuse, never guess. The registry has no verdict entry for this bounty but
+        # the card already shows a non-default status: #03, whose badge was set by
+        # instruction on 2026-11-12 (page-change A8) while the registry row was
+        # deferred and never written. Do not silently downgrade the page — say so and
+        # leave the bytes untouched until the ledger question is settled.
+        if not in_registry and existing_text and existing_text != "IN PROGRESS":
+            print(
+                f"  SKIP: {bounty_id} card shows '{existing_text}' but the registry has no "
+                f"verdict entry — leaving it (bounty-factory/README.md \u00a75 defect C)"
+            )
+            continue
+
+        pill = render_status_pill(status)
+        if m:
+            start = after_span + m.start(1)
+            end = after_span + m.end(1)
+            if html[start:end] == pill:
+                continue  # already correct: no write, no churn
+            html = html[:start] + pill + html[end:]
+            changes += 1
+            print(f"  UPDATE: {bounty_id} -> {status}")
+            continue
+
         html = html[:after_span] + pill + html[after_span:]
         changes += 1
-        print(f"  INSERT: {bounty_id} → {status}")
+        print(f"  INSERT: {bounty_id} -> {status}")
 
     INDEX.write_text(html, encoding="utf-8")
     print(f"\nTotal changes: {changes}")
