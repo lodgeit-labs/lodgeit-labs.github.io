@@ -100,7 +100,7 @@
         <!-- Hero -->
         <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div class="flex items-center justify-between mb-6">
-                <span class="text-lodgeit-light font-mono text-xs uppercase tracking-widest">Bounty #12 &middot; Rule-ratification &middot; INVITATION-ONLY &middot; IN REVIEW &middot; 1 of 3 verdicts received &middot; revision 3 in preparation</span>
+                <span class="text-lodgeit-light font-mono text-xs uppercase tracking-widest">Bounty #12 &middot; Rule-ratification &middot; INVITATION-ONLY &middot; IN REVIEW &middot; 1 of 3 verdicts received &middot; revision 3.1 is the current draft</span>
                 <span class="text-white bg-lodgeit-blue px-4 py-2 rounded-full text-sm font-mono font-bold">$1,300 ex GST</span>
             </div>
             <h1 class="text-3xl md:text-5xl font-black text-white leading-tight mb-6">
@@ -139,8 +139,28 @@
             <p>
                 Revision 2 is under review and has not yet been accepted by reviewers. Their verdicts will be published here.
             </p>
+            <p class="text-slate-400 text-sm">
+                Revision 2&rsquo;s figures were measured on LogicalEnglish2 @ <code>445b4da</code>. That commit predates the 1 October 2026 rewrite of the reasoner&rsquo;s upstream repository and is no longer reachable there; it is preserved as tag <code>le2-pin-445b4da</code> in <code>lodgeit-labs/le2-pins</code>, and its rewritten counterpart <code>3b833d7</code> is code-identical apart from one deleted documentation file. Run at <code>3b833d7</code>, revision 2 passes 205/205. If a figure on this page does not reproduce, the pin is the first question we will ask.
+            </p>
             <p>
                 Terms for using the file: <a href="/bounties/using-these-files/" class="text-lodgeit-light hover:text-white underline">Using these files</a>.
+            </p>
+
+            <h3>Revision 3.1 (current draft)</h3>
+            <p>
+                Revision 3.1 is the file that is with the reviewer now. It answers all eight of his revision 2 findings, and closes four further holes found by our own testing of revision 3.
+            </p>
+            <p>
+                It is stricter than revision 2 in one direction only: where a fact the rules need is missing, it says so and gives no figure, instead of computing as though the fact were nil. A split receipt without its three parts, a receipt whose character is given but which was never received, losses brought forward that are neither stated nor declared to be none, and outgoings and foreign tax on exempt income that are not confirmed &mdash; each is refused by name.
+            </p>
+            <p class="text-slate-400 text-sm">
+                Revision 3.1: div36_rev3_1.le, SHA-256 5bba2b018a6bec98afe2657b37c60e68bd3749ed91e600cf78f4b975d66c2bc2, 68 rules, 58 scenarios, 414 test cases, 414 passing, verifier clean, measured on LogicalEnglish2 @ a4c314b (upstream main, reachable today), SWI-Prolog 9.0.4.
+            </p>
+            <p>
+                <a href="artefacts/what-changed-in-3.1.md" class="text-lodgeit-light hover:text-white underline">What changed in 3.1</a> sets out the reviewer&rsquo;s eight findings and what was done about each, the four holes that 3.1 closes, and one limit we are declaring rather than fixing: the rules cannot tell that one item was left out of a list the preparer has stated.
+            </p>
+            <p>
+                Revision 3.1 is a draft. No practitioner has signed it, and it will not be called accepted until one has.
             </p>
 
             <h3>A REJECT is worth the same as an ACCEPT</h3>
@@ -158,7 +178,8 @@
             <p>
                 <strong>10 October 2026:</strong> original due date.
                 <br><strong>8 November 2026:</strong> first verdict received. FIX, eight findings.
-                <br><strong>9 November 2026:</strong> revision 3 built in response. With the reviewer for confirmation; not yet accepted.
+                <br><strong>9 November 2026:</strong> revision 3 built in response to those eight findings.
+                <br><strong>21 November 2026:</strong> revision 3.1 built; it closes four further holes found by our own testing of revision 3. With the reviewer for confirmation; not yet accepted.
             </p>
 
             <h3>Reviewers, revision 2</h3>
@@ -166,7 +187,7 @@
                 Verdicts due 10 October 2026.
             </p>
             <p>
-                Anyone can test revision 3 in <a href="/bounties/division-36-challenge/" class="text-lodgeit-light hover:text-white underline">the Division 36 challenge</a>.
+                Anyone can test these rules in <a href="/bounties/division-36-challenge/" class="text-lodgeit-light hover:text-white underline">the Division 36 challenge</a>, which currently runs revision 3 on its published fingerprint; revision 3.1 moves to it when it replaces revision 3.
             </p>
 
             <h3>Send your verdict</h3>
@@ -182,9 +203,9 @@
         <!-- Review pack -->
         <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-800/50">
             <p class="text-lodgeit-light font-mono text-xs uppercase tracking-widest mb-4">Download the pack</p>
-            <h2 class="text-3xl font-bold text-white mb-4">The review pack</h2>
+            <h2 class="text-3xl font-bold text-white mb-4">The review pack &mdash; revision 2, and revision 3.1</h2>
             <p class="text-slate-400 leading-relaxed mb-6">
-                Everything you need to review revision 2. Text files &mdash; open in Notepad, TextEdit, or your email preview. Start with the cover note, then the how-to-read note.
+                Everything you need to review revision 2, the round that was issued, and revision 3.1, the draft that is with the reviewer now. Text files &mdash; open in Notepad, TextEdit, or your email preview. Start with the cover note, then the how-to-read note; the 3.1 files are at the end.
             </p>
             <div class="grid gap-3">
                 <a href="artefacts/00-cover-note.md" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
@@ -236,7 +257,43 @@
                     <div class="flex items-center justify-between">
                         <div class="flex-1">
                             <div class="font-mono text-xs text-lodgeit-light mb-1">MANIFEST.txt</div>
-                            <div class="text-white group-hover:text-blue-400 transition">Manifest &mdash; SHA-256 and byte length of each file in the pack</div>
+                            <div class="text-white group-hover:text-blue-400 transition">Manifest &mdash; SHA-256 and byte length of each file in the revision 2 pack</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+                <a href="artefacts/what-changed-in-3.1.md" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">what-changed-in-3.1.md</div>
+                            <div class="text-white group-hover:text-blue-400 transition">What changed in revision 3.1 &mdash; the reviewer&rsquo;s eight findings on revision 2, what was done about each, the four holes 3.1 closes, and the limit we are declaring rather than fixing</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+                <a href="artefacts/05-div36_rev3_1.le.txt" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">05-div36_rev3_1.le.txt</div>
+                            <div class="text-white group-hover:text-blue-400 transition">Revision 3.1, the current draft &mdash; 68 rules, 58 scenarios, 414 test cases (opens as text in your browser; rename to <code class="text-slate-400">.le</code> for the canonical extension)</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+                <a href="artefacts/06-div36_rev3_1_test_run.txt" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">06-div36_rev3_1_test_run.txt</div>
+                            <div class="text-white group-hover:text-blue-400 transition">Revision 3.1 test run &mdash; 414 of 414 passing, printed as it came out</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+                <a href="artefacts/MANIFEST-3.1.txt" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">MANIFEST-3.1.txt</div>
+                            <div class="text-white group-hover:text-blue-400 transition">Manifest for the revision 3.1 files &mdash; SHA-256 and byte length of each</div>
                         </div>
                         <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
                     </div>
