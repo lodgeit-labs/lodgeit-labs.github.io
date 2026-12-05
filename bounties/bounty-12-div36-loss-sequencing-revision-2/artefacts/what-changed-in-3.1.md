@@ -1,6 +1,6 @@
 # What changed in revision 3.1
 
-**File:** `div36_rev3_1.le.txt`, SHA-256 `5bba2b018a6bec98afe2657b37c60e68bd3749ed91e600cf78f4b975d66c2bc2`, 157,516 bytes.
+**File:** `05-div36_rev3_1.le.txt`, SHA-256 `5bba2b018a6bec98afe2657b37c60e68bd3749ed91e600cf78f4b975d66c2bc2`, 157,516 bytes.
 **Supersedes:** revision 3, `div36_rev3.le`, SHA-256 `ace4a35200ed0887471e87cccf5b37c4ea9de6e36c985a2ba36b9b6681da5dc7`.
 **Measured on:** LogicalContractsOrg/LogicalEnglish2 @ `a4c314b`, SWI-Prolog 9.0.4.
 **Status:** current draft. **Not accepted.** No practitioner has signed this file. It is with the reviewer for confirmation.
@@ -12,7 +12,7 @@
 | Revision | Built | Why | Outcome |
 |---|---|---|---|
 | 1 | 2 Sept 2026 | First statement of Division 36 loss sequencing as Logical English (Bounty #11) | Five reviewers, all FIX; 18 findings; revision 2 built from the adjudication |
-| 2 | 26 Sept 2026 | Bounty #12 — rebuilt after round one | First verdict 8 Nov 2026: **FIX, eight findings** |
+| 2 | 26 Sept 2026 | Bounty #12 — rebuilt after round one | First verdict 9 Nov 2026: **FIX, eight findings** |
 | 3 | 9 Nov 2026 | Built in response to those eight findings | 321 tests, all passing; verifier clean |
 | **3.1** | **21 Nov 2026** | **Closes four further holes found by our own testing of revision 3** | **414 tests, all passing; verifier clean** |
 
@@ -22,7 +22,7 @@ Revision 3 was never offered for review as a separate round; it exists because t
 
 ## The eight findings on revision 2 — D.M., CPA
 
-Received 8 November 2026. Top-level verdict: **FIX**.
+Received 9 November 2026. Top-level verdict: **FIX**.
 
 | # | Finding | Severity | Reproduced on revision 2 | What revision 3 does | Proving scenario(s) |
 |---|---|---|---|---|---|
@@ -38,7 +38,7 @@ Received 8 November 2026. Top-level verdict: **FIX**.
 His three questions, and what we did with them:
 
 - **Missing limited deductions.** He suggested treating it as nil with a stated assumption. We **refuse, naming it** ("enter 0 if none") instead. This is a deliberate difference from his suggestion and is the one point in revision 3 that we would ask him to rule on rather than simply adopt.
-- **Assessment of assessable income.** Adopted as he asked — a required declaration.
+- **Confirming assessable income.** Adopted as he asked — a required declaration.
 - **A fact that is simply wrong.** Refused rather than absorbed. Applied to whole-receipt amounts on a split receipt and to two loss rows from one year.
 
 ---
@@ -75,7 +75,7 @@ This is stated in the file's own header. When we dropped one item from a stated 
 
 Counting method, so the numbers can be checked: test cases `grep -c 'expects answers'`; scenarios `grep -c '^scenario '`; rule clauses are the non-indented lowercase lines between the knowledge-base line and the first scenario.
 
-Timings are hardware-dependent and we give both: **35 s** on the machine that built the file, **28 s** on ours. The full run is in `06-div36_rev3_1_test_run.txt`, byte for byte as it came out.
+Timings are hardware-dependent and we give both: **35 s** on the machine that built the file, **28 s** on a second machine. The full run is in `06-div36_rev3_1_test_run.txt`, byte for byte as it came out.
 
 The suite is not vacuous: changing one expected figure makes that test fail with the rules' own answer.
 
@@ -123,7 +123,7 @@ If you are calling these rules from a product, this is the whole of the change f
 ## What this file does not claim
 
 - **No practitioner has signed it.** Revision 1 had five reviewers; revision 2 has one verdict so far. Nothing here is ratified by anyone.
-- **Scope.** A single non-corporate, Australian-resident individual; s 26-55, 36-10, 36-15, 36-20 and 4-15 ITAA 1997. Part-year residency, the pensioner/non-pensioner split, s 393-5, Division 35 and Division 245 are out of scope, as the header states.
+- **Scope.** A single non-corporate, Australian-resident individual; s 26-55, 36-10, 36-15, 36-20 and 4-15 ITAA 1997. Part-year residency, the primary production / non-primary production split, s 393-5, Division 35 and Division 245 are out of scope, as the header states.
 - **Lists.** See the declared limit above.
 - **Apportionment.** These rules do not apportion. Where a split receipt's outgoings or foreign tax relate only to part of it, you state the exempt-part amount; the rules refuse rather than guess.
 
