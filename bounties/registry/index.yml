@@ -1,4 +1,7 @@
 # Bounty programme reviewer registry
+# Comments must sit on their own line: the build's parser does not strip inline
+# '#' comments, and will read one as part of the value.
+#
 # Append-only-by-default: new verdicts append; existing verdict CONTENT is
 # never mutated in-place (integrity of published-sha256 requires this).
 # Consent-posture upgrades (attribution-only mutations ratified by fresh
@@ -9,9 +12,9 @@
 # Source of truth for build-time rendering of Reviewed blocks + status badges.
 
 schema_version: 1
-programme_total_paid_aud: 7550
-programme_unfulfilled_prize_aud: 450
-verdict_count: 11
+programme_total_paid_aud: 8000
+programme_unfulfilled_prize_aud: 0
+verdict_count: 12
 
 entries:
   - bounty: bounty-01-div7a-minimum-yearly-repayment
@@ -145,13 +148,44 @@ entries:
     status: paid_reviewed
     yaml_path: bounties/registry/bounty-10-psi-attribution/louise-ingoe.yml
     sha256: 7e3f04473c2b3ce9f9e00826b889faa79e82d2a21ed5e5d269b54d24fbfa4aed
-
-in_progress:
   - bounty: bounty-03-instant-asset-write-off
-    prize_aud: 450
+    # No credential is recorded for this verdict on the owner's records; add it here when known.
+    reviewer: 'D.M.'
+    consent: initialled
+    reward_aud: 450
+    verdict: FIX
+    date: '2026-10-15'
+    status: paid_reviewed
+    yaml_path: null
+    sha256: null
+    note: 'Submitted 15 Oct, accepted 16 Oct, paid 20 Oct ($450). Credit agreed as D.M. Verdict file awaited from the owner; its SHA-256 lands on this row when it does.'
+
+# States for bounties with no verdict row. The build derives the page badge from
+# this block, so a status is never hand-typed into HTML. A verdict row always wins.
+# State -> badge: open -> OPEN · SEEKING REVIEWER; in_review -> IN REVIEW;
+# closed -> CLOSED; in_progress -> IN PROGRESS.
+in_progress: []
+
+in_review:
+  - bounty: bounty-12-div36-loss-sequencing-revision-2
+    note: 'Revision 2 in review — 1 of 3 verdicts received; revision 3 in preparation.'
+
+closed:
+  - bounty: bounty-11-div36-loss-sequencing-le-rules
+    note: 'Closed 21 September 2026.'
 
 open:
+  - bounty: bounty-13-coal-lsl-levy
+    prize_aud: 800
+    label: 'Coal LSL levy'
+    note: 'Open, seeking reviewer. Prize $800 ex GST.'
+  - bounty: bounty-14-cgt-a1-le-rules
+    label: 'CGT event A1, five family reviews'
+    note: 'Heads 14a-14f published; 14f opens after the preceding fixes land.'
+  - bounty: bounty-15-legal-opinion-signer-payment
+    label: 'legal opinion'
+    note: 'Open, seeking reviewer.'
   - bounty: bounty-16-legal-opinion-licence
     prize_aud: 2400
-    status: open
+    label: 'legal opinion on licensing'
     note: 'Open, seeking reviewer. Australian legal practitioners. No verdict yet.'

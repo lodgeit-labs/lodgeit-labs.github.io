@@ -256,14 +256,6 @@ BOUNTIES = [
         "calculator": "Depreciation_Transforms (live)",
         "calc_status": "Calculator live",
         "tagline": "Ratify the IAWO eligibility gate. Aggregated turnover, per-asset $20k test (FY24–25), held-ready-for-use requirement, and the transition to the FY25–26 rules.",
-        # Badge set by instruction on 2026-11-12 (page-change A8, commit c82e7a4). The
-        # registry row was deferred to that PR's "Part C" and never written, so the
-        # registry currently says in-progress while the page says paid. Pinned here so a
-        # re-run cannot silently downgrade the page; remove this override the moment the
-        # registry row lands (see bounty-factory/README.md §5 defect C).
-        # Escaped form because that is the exact byte string the page has carried
-        # since the 2026-11-12 hand edit; keeping it avoids a needless whole-file diff.
-        "status_override": "PAID &amp; REVIEWED",
         "artefacts": [
             ("01-brief.md", "Brief — scope, statutory anchors, out-of-scope"),
             ("02-worked-example.md", "Worked example — SBE trading co, three assets straddling the threshold"),
@@ -435,7 +427,6 @@ BOUNTIES = [
         "calculator": "Coal LSL levy (external · Ryan Duguid · live)",
         "calc_status": "External contributor · conformance-passed",
         "tagline": "Review an external contributor's Coal LSL levy calculator against the statute. It is conformance-passed — numbers reproduce against a pinned, inspectable source — but no practitioner has yet attested that the levy logic is correct in law. We want a credentialed reviewer to try to break it: the eligible-wages definition, the levy rate, Formula B, the rounding choice, the eligibility and branch tests, and the monthly period boundaries. A passing verdict lifts the calculator's attestation tier from conformance-passed to practitioner-attested.",
-        "status_override": "OPEN · SEEKING REVIEWER",
         "prize_suffix": " ex GST",
         "pay_link": True,
         "artefacts": [
@@ -621,11 +612,13 @@ def render_reviewed_block(bounty_id, entries):
         yaml_path = e.get("yaml_path", "null")
         sha256 = e.get("sha256", "null")
 
-        # Render "Anonymous" or "L.W."-style display
+        # Render "Anonymous" or "L.W."-style display. The credential is optional:
+        # a row minted from the owner's payment records may have no credential on
+        # it yet, and "D.M., " with a trailing comma looks like a bug.
         if consent == "anonymous":
-            display_name = f"Anonymous ({credential})"
+            display_name = f"Anonymous ({credential})" if credential else "Anonymous"
         else:
-            display_name = f"{reviewer}, {credential}"
+            display_name = f"{reviewer}, {credential}" if credential else reviewer
 
         # YAML link (or 'not published' notice for Tim-shaped rows)
         if yaml_path and yaml_path != "null":
@@ -687,16 +680,77 @@ def render_reviewed_block(bounty_id, entries):
     )
 
 
-def render_status_badge(bounty_id, registry, override=None):
-    # Per-bounty override wins: #13 is an open external-contributor bounty whose
-    # status is "OPEN · SEEKING REVIEWER", which no registry state can express
-    # (it has no verdict row yet). Set via the dict's status_override key.
-    if override:
-        return override
-    entries = registry.get(bounty_id, [])
-    if entries:
+# A bounty's badge is derived, never typed into the dicts or the HTML:
+#   verdict row in the registry      -> PAID & REVIEWED   (the row always wins)
+#   state block (in_progress/in_review/closed/open) -> the badge below
+# Anything with neither is IN PROGRESS. To change a badge, change the registry.
+STATE_BADGE = {
+    "in_progress": "IN PROGRESS",
+    "in_review": "IN REVIEW",
+    "closed": "CLOSED",
+    "open": "OPEN · SEEKING REVIEWER",
+}
+
+
+def load_states():
+    """Read the per-bounty state blocks from bounties/registry/index.yml.
+
+    Returns {bounty_id: state} where state is one of STATE_BADGE's keys. Items
+    live under a top-level `<state>:` key, one `- bounty: <id>` line each. The
+    block name is the state; an item's own `status:` is not consulted.
+    """
+    registry_path = BOUNTIES_DIR / "registry" / "index.yml"
+    if not registry_path.exists():
+        return {}
+    states = {}
+    current_state = None
+    for line in registry_path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if not line.startswith(" "):
+            key = stripped.split(":", 1)[0]
+            current_state = key if key in STATE_BADGE else None
+            continue
+        if current_state and stripped.startswith("- bounty:"):
+            states[stripped.split(":", 1)[1].strip()] = current_state
+    return states
+
+
+def load_state_labels():
+    """Return {bounty_id: label} from the state blocks' optional `label:` fields.
+
+    The label is the short human name used in the index intro sentence, so that
+    sentence can be generated rather than hand-typed.
+    """
+    registry_path = BOUNTIES_DIR / "registry" / "index.yml"
+    if not registry_path.exists():
+        return {}
+    labels = {}
+    current_state = None
+    current_bounty = None
+    for line in registry_path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if not line.startswith(" "):
+            current_state = stripped.split(":", 1)[0]
+            current_bounty = None
+            continue
+        if current_state not in STATE_BADGE:
+            continue
+        if stripped.startswith("- bounty:"):
+            current_bounty = stripped.split(":", 1)[1].strip()
+            continue
+        if current_bounty and stripped.startswith("label:"):
+            labels[current_bounty] = stripped.split(":", 1)[1].strip().strip("'\"")
+    return labels
+
+
+def render_status_badge(bounty_id, registry, states):
+    if registry.get(bounty_id):
         return "PAID & REVIEWED"
-    return "IN PROGRESS"
+    return STATE_BADGE.get(states.get(bounty_id, ""), "IN PROGRESS")
 
 
 def render_next_link(idx):
@@ -714,6 +768,7 @@ def render_next_link(idx):
 
 def main():
     registry = load_registry()
+    states = load_states()
     for idx, b in enumerate(BOUNTIES):
         num_padded = f"{b['num']:02d}"
         dir_name = f"bounty-{num_padded}-{b['slug']}"
@@ -723,13 +778,8 @@ def main():
 
         bounty_id = f"bounty-{num_padded}-{b['slug']}"
         entries = registry.get(bounty_id, [])
-        status_override = b.get("status_override")
-        status_badge_text = render_status_badge(bounty_id, registry, status_override)
-        if status_override and not registry.get(bounty_id):
-            print(
-                f"  NOTE: {bounty_id} page shows '{status_override}' but the registry "
-                f"has no verdict entry — settle the ledger (bounty-factory/README.md §5 defect C)"
-            )
+        derived_status = render_status_badge(bounty_id, registry, states)
+        status_badge_text = html.escape(derived_status)
 
         has_appendix = any(fn.startswith("05-") for fn, _ in b["artefacts"])
         # The bundle blurb advertises the appendix only where one is actually shipped.
