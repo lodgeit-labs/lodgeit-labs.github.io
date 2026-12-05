@@ -3,7 +3,7 @@
 **File:** `05-div36_rev3_1.le.txt`, SHA-256 `5bba2b018a6bec98afe2657b37c60e68bd3749ed91e600cf78f4b975d66c2bc2`, 157,516 bytes.
 **Supersedes:** revision 3, `div36_rev3.le`, SHA-256 `ace4a35200ed0887471e87cccf5b37c4ea9de6e36c985a2ba36b9b6681da5dc7`.
 **Measured on:** LogicalContractsOrg/LogicalEnglish2 @ `a4c314b`, SWI-Prolog 9.0.4.
-**Status:** current draft. **Not accepted.** No practitioner has signed this file. It is with the reviewer for confirmation.
+**Status:** current draft. **Not accepted.** No practitioner has signed this file. It will go to the reviewer for confirmation.
 
 ---
 
@@ -12,17 +12,17 @@
 | Revision | Built | Why | Outcome |
 |---|---|---|---|
 | 1 | 2 Sept 2026 | First statement of Division 36 loss sequencing as Logical English (Bounty #11) | Five reviewers, all FIX; 18 findings; revision 2 built from the adjudication |
-| 2 | 26 Sept 2026 | Bounty #12 — rebuilt after round one | First verdict 9 Nov 2026: **FIX, eight findings** |
+| 2 | 26 Sept 2026 | Bounty #12 — rebuilt after round one | First verdict 8 Nov 2026: **FIX, eight findings** |
 | 3 | 9 Nov 2026 | Built in response to those eight findings | 321 tests, all passing; verifier clean |
 | **3.1** | **21 Nov 2026** | **Closes four further holes found by our own testing of revision 3** | **414 tests, all passing; verifier clean** |
 
-Revision 3 was never offered for review as a separate round; it exists because the reviewer's findings needed answering before anything could be put back in front of a practitioner. Revision 3.1 is the draft that is now with him.
+Revision 3 was never offered for review as a separate round; it exists because the reviewer's findings needed answering before anything could be put back in front of a practitioner. Revision 3.1 is the draft that will go to him for confirmation.
 
 ---
 
 ## The eight findings on revision 2 — D.M., CPA
 
-Received 9 November 2026. Top-level verdict: **FIX**.
+Received 8 November 2026. Top-level verdict: **FIX**.
 
 | # | Finding | Severity | Reproduced on revision 2 | What revision 3 does | Proving scenario(s) |
 |---|---|---|---|---|---|
