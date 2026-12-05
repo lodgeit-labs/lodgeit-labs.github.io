@@ -8,7 +8,7 @@ Kept dependency-free (matches _build_pages.py posture).
 """
 import re
 from pathlib import Path
-from _build_pages import load_registry  # reuse the loader
+from _build_pages import load_registry, load_states, load_state_labels  # reuse the loaders
 
 BOUNTIES_DIR = Path(__file__).parent
 INDEX = BOUNTIES_DIR / "index.html"
@@ -44,25 +44,40 @@ def render_status_pill(status):
 
 def main():
     registry = load_registry()
+    states = load_states()
+    labels = load_state_labels()
     html = INDEX.read_text(encoding="utf-8")
 
-    # Update intro line (per PR-B directive). Migrate whichever prior variant is live.
-    old_intros = [
-        "Ranked by effort and prize. Bounty #1 is live and dispatched. Bounties #2&ndash;#10 open for applications from today.",
-        (
-            "Reviews are published in full, with hash receipts. "
-            "See the <a href=\"/bounties/registry/index.yml\" class=\"text-lodgeit-light hover:text-white underline font-mono\">registry index</a> "
-            "for the append-only ledger. Two bounties (#3 IAWO, #8 CGT SB 15-year) remain open for reviewers."
-        ),
-    ]
-    new_intro = (
-        "Reviews are published in full, with hash receipts. "
-        "See the <a href=\"/bounties/registry/index.yml\" class=\"text-lodgeit-light hover:text-white underline font-mono\">registry index</a> "
-        "for the append-only ledger. One bounty (#3 IAWO) remains open for reviewers."
+    # Intro line. The "open for reviewers" sentence is DERIVED from the registry's
+    # state blocks and their `label:` fields, so it cannot go stale when a bounty
+    # flips to paid. Hand-typed status prose in this paragraph is what left the
+    # index saying "#3 is in progress" months after #03 was paid.
+    def bounty_num(bounty_id):
+        m = re.search(r"bounty-(\d+)", bounty_id)
+        return int(m.group(1)) if m else 999
+
+    open_items = sorted(
+        ((bounty_num(bid), bid, states[bid], labels.get(bid, ""))
+         for bid in states if states[bid] == "open"),
+        key=lambda x: x[0],
     )
-    for old_intro in old_intros:
-        if old_intro in html:
-            html = html.replace(old_intro, new_intro)
+    if open_items:
+        named = ", ".join(
+            f"#{num} ({label})" if label else f"#{num}"
+            for num, _bid, _st, label in open_items
+        )
+        sentence = f"Open for reviewers now: {named}."
+    else:
+        sentence = "All Phase 1 bounties are paid and reviewed."
+
+    m = re.search(r"Open for reviewers now:.*?(?=\s<|\sBounties|$)", html)
+    if m:
+        html = html[:m.start()] + sentence + html[m.end():]
+    legacy = re.search(r"\s*#3 is in progress\.", html)
+    if legacy:
+        html = html[:legacy.start()] + html[legacy.end():]
+    if not m and not legacy:
+        print("  NOTE: intro line not found — open-bounty sentence not refreshed")
 
     # For each bounty, inject a status pill after the BOUNTY #NN span.
     # The pattern in each card is:
