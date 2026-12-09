@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The publisher identity — what it is for, how the key is held, and what can go wrong — LodgeiT Labs</title>
+<meta name="description" content="LodgeiT Labs publishes signed records under a single corporate identity held in a remote signer. This page states what that identity is used for, what actually protects it, what it does not protect against, and which failures we cannot currently recover from.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="home" href="/">lodgeit labs</a>
+    <nav>
+      <a href="/calculators.html">Calculators</a>
+      <a href="/fano.html">Fano</a>
+      <a href="/proof-of-control.html">Proof-of-Control</a>
+      <a href="/nostr-identity.html">Publisher Identity</a>
+      <a href="/scene-protocol/">Scene Protocol</a>
+      <a href="/rounding.html">Rounding</a>
+      <a href="/design.html">Design</a>
+      <a href="/publish.html">Publish</a>
+      <a href="/llms.txt">llms.txt</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<h1>The publisher identity: what it is for, how the key is held, and what can go wrong</h1>
+
+<p class="lede"><em>We publish under one cryptographic identity, and we do not hold the key on any
+machine we own. This is a description of a working service &mdash; including the parts that are
+unresolved. It exists because we ask filers to trust a custody pattern in our
+<a href="/proof-of-control.html">proof-of-control</a> work, and we are not willing to sell a custody
+model we have not run ourselves.</em><br>
+<em>LodgeiT Labs &middot; December 2026 &middot; draft v1</em></p>
+
+<h2>What it is used for</h2>
+
+<p>Three things, and it is worth separating them because they carry different risks.</p>
+
+<p><strong>One: publication authority.</strong> Methodology statements, research, and the documents
+that define how this project works are published as signed long-form records under a single public
+key. The purpose is durability and attribution at the same time. A record signed by our identity is
+verifiable by anyone holding the bytes, against a key that is published, without trusting our
+website, our DNS, or a hosting provider we might stop paying. It cannot be quietly edited, because
+the signature covers the content. It cannot be removed from the public record by pressuring a single
+operator, because it is republished to independent relays.</p>
+
+<p><strong>Two: a fixed author.</strong> An accounting claim is only as good as its provenance. Where
+we publish a method &mdash; how a depreciation calculation treats an effective life, how a rounding
+policy resolves a half-cent, how a loss is sequenced &mdash; we would like that method to carry one
+author over time. Personnel change. A firm&rsquo;s opinions should not silently change their author
+because the person who wrote them left.</p>
+
+<p><strong>Three: the reference implementation of the pattern we sell.</strong> In
+<a href="/proof-of-control.html">proof-of-control</a>, the signing key belongs to the filer, held in
+the filer&rsquo;s own remote signer, and LodgeiT never touches it. We run exactly that architecture
+for ourselves, on our own identity, in production, and this page describes its security posture
+rather than asserting one. If the custody model is good enough for a client&rsquo;s disclosure, it is
+good enough for our own signature.</p>
+
+<p><strong>What it is not used for.</strong> No client data. No correspondence. No confidential
+material of any kind. The policy attached to this identity permits one event kind &mdash; long-form
+published records &mdash; and refuses everything else, including direct messages. Signing is not
+encryption, and we do not treat a signature as a confidentiality control.</p>
+
+<h2>What we built</h2>
+
+<p>The private key is a 32-byte secret inside an encrypted vault on a production node. Nobody at
+LodgeiT holds it. It is never written to a workstation, a CI secret, a staff laptop, or a
+configuration file, and it has never appeared in a repository, a transcript, or a support ticket.</p>
+
+<p>Requests to sign arrive over <strong>NIP-46</strong>, the Nostr remote-signing protocol. A client
+holds an authorisation, sends a request over a relay, and the signer returns a signature if policy
+allows it. The key is used but never exported &mdash; not to the client, not to an administrator, not
+to us.</p>
+
+<div class="table-scroll">
+<table>
+<thead><tr><th>Component</th><th>Where it sits</th></tr></thead>
+<tbody>
+<tr><td>Encrypted key vault</td><td>On the production signing node, readable by the signer process</td></tr>
+<tr><td>Vault passphrase</td><td>AWS Secrets Manager, fetched at runtime by an EC2 instance role scoped to a single secret</td></tr>
+<tr><td>Authorised clients</td><td>An allowlist of client public keys; each revocable individually</td></tr>
+<tr><td>Signing policy</td><td>Permitted methods and a single permitted event kind</td></tr>
+<tr><td>Publication</td><td>Four independent public relays</td></tr>
+<tr><td>Audit</td><td>A row per signing request: requester, method, decision, payload hash, timestamp</td></tr>
+</tbody></table>
+</div>
+
+<p>The passphrase is deliberately <em>not</em> on the node. It is fetched over an instance metadata
+endpoint into process memory at start, and a local copy was removed as part of commissioning with its
+absence now a standing verification check. If a local copy ever reappears, we treat that as an
+incident rather than a warning.</p>
+
+<h2>How it is secured, and what each control actually buys</h2>
+
+<p>Security claims are cheap. Each row below states the mechanism and then the limit of that
+mechanism, because a control described without its limit is marketing.</p>
+
+<div class="table-scroll">
+<table>
+<thead><tr><th>Control</th><th>What it buys</th><th>Where it stops</th></tr></thead>
+<tbody>
+<tr>
+<td>The key never leaves the vault</td>
+<td>No workstation compromise, laptop theft, departing staff member or leaked CI variable can export it</td>
+<td>Whoever can unlock the vault can sign. Custody is an access-control problem, not a secrecy one</td>
+</tr>
+<tr>
+<td>Policy permits one event kind</td>
+<td>A stolen client credential can publish a long-form record. It cannot send messages, rewrite the profile, or delete anything</td>
+<td>The blast radius is bounded, not eliminated. A leaked client can still publish under our name</td>
+</tr>
+<tr>
+<td>Per-client authorisation</td>
+<td>A person leaving is a policy edit. The corporate identity and its history survive untouched</td>
+<td>Requires the allowlist to be maintained honestly; no mechanism enforces good judgement</td>
+</tr>
+<tr>
+<td>Passphrase in a managed secret, not on disk</td>
+<td>Rotation without redeploying a secret by hand; removal of the local fallback eliminates the failure that destroyed our first identity</td>
+<td>Both the vault and its passphrase currently sit inside the same operating substrate</td>
+</tr>
+<tr>
+<td>Audit row per request</td>
+<td>We can answer &ldquo;which client asked for this, when, and did policy allow it&rdquo; rather than asserting that we think so</td>
+<td>The requester is a client key, not a person. It does not prove which human approved anything</td>
+</tr>
+<tr>
+<td>Rehearsed rotation</td>
+<td>Key storage can be rotated without changing the identity; we have done it and verified the public key is unchanged</td>
+<td>Rotation of storage is not rotation of identity. The hardened part is the passphrase, not the secret itself</td>
+</tr>
+</tbody></table>
+</div>
+
+<h2>What it does not give you</h2>
+
+<p>Five negatives, stated plainly because a service description that only lists strengths is not a
+description.</p>
+
+<ul>
+<li><strong>Not confidentiality.</strong> Signed records are public by design. A signature proves
+authorship; it conceals nothing.</li>
+<li><strong>Not proof of human approval.</strong> The requester is an authorised client key. If you
+need to know that a particular person approved a particular record, that has to be a workflow
+control above the signer, and today it is.</li>
+<li><strong>Not reversible.</strong> Publishing under this identity is permanent, and we treat it
+accordingly. There is no unpublish.</li>
+<li><strong>Not certified.</strong> We are not ISO/IEC 27001 certified. The signing backend is not
+FIPS 140-3 validated. Any claim that a certificate makes this service more secure than its
+description is a claim we are not making.</li>
+<li><strong>Not an availability guarantee.</strong> This is an experimental service with no SLA. It
+has no obligation to be up.</li>
+</ul>
+
+<h2>What can go wrong</h2>
+
+<p>Ordered by consequence rather than likelihood. Two of these we cannot currently recover from, and
+we would rather say so than have a reader discover it later.</p>
+
+<div class="table-scroll">
+<table>
+<thead><tr><th>Failure</th><th>Consequence</th><th>Current position</th></tr></thead>
+<tbody>
+<tr>
+<td>The operating substrate is lost, closed or ends</td>
+<td>The vault and its passphrase are both inside it, so the identity would be unrecoverable</td>
+<td><strong>No recovery path today.</strong> An offline sealed copy is designed but not yet implemented</td>
+</tr>
+<tr>
+<td>The vault file or the passphrase is lost</td>
+<td>Same outcome, smaller cause</td>
+<td><strong>No recovery path today</strong>, for the same reason</td>
+</tr>
+<tr>
+<td>A client credential is compromised</td>
+<td>Bounded: an attacker can publish long-form records as us until the client is removed</td>
+<td>Bounded by policy. Removal is a single policy edit</td>
+</tr>
+<tr>
+<td>The substrate administrator acts against us</td>
+<td>Administrative access to the substrate is equivalent to key custody</td>
+<td>True, and stated rather than implied. This is a supplier-relationship risk, not a technical one</td>
+</tr>
+<tr>
+<td>We publish something wrong</td>
+<td>It is permanent and signed</td>
+<td>Approval sits with a human before any signature is requested. This is the control we rely on most, and it is procedural rather than cryptographic</td>
+</tr>
+</tbody></table>
+</div>
+
+<p>One failure of this class has already happened. Our first identity, established in July 2026, was
+destroyed the same month when its storage passphrase was lost during routine maintenance on the
+custodian side; both halves of the secret were held in one place, which is the configuration we are
+now describing as the unresolved risk. A replacement was minted inside the same vault and has been
+the live identity since. No key material was exposed &mdash; the identity was destroyed rather than
+compromised &mdash; but records signed before July 2026 are not ours, and we do not claim them.</p>
+
+<h2>How to verify us</h2>
+
+<p>Our publisher key is
+<code>npub1u4dufwpdhkvpycku3563unspukrw93z338px3q0j8uk5zahdg56sz7usph</code>. We publish to
+<code>relay.primal.net</code>, <code>nos.lol</code>, <code>nostr-01.yakihonne.com</code> and
+<code>bucket.coracle.social</code>.</p>
+
+<p>Given a signed record, check the signature against that key with any standard Nostr client or tool.
+That check does not require trusting this page, our website, or us &mdash; which is the entire point
+of the exercise. <strong>The signature is the proof. This page is not.</strong></p>
+
+<p>If a record purports to be ours and does not verify against that public key, it is not ours,
+whatever it says.</p>
+
+<h2>Status</h2>
+
+<p>Working, in production, and evolving. It has been through a key-storage migration, a rehearsed
+rotation, a relay-set correction and a cold restart without changing the identity. It has not yet
+published anything irreversible, and it has one unresolved custody gap &mdash; the absence of an
+offline sealed copy &mdash; which we intend to close before it does.</p>
+
+<p>That sentence is the honest summary of where this stands: a working mechanism, a bounded but real
+set of risks, and one known gap we have named. We would rather publish this page with the gap in it
+than publish a version that reads better and is less true.</p>
+
+<footer class="site">
+  <p><a href="/">&larr; LodgeiT Labs</a> &nbsp;&middot;&nbsp; publisher identity &nbsp;&middot;&nbsp; <a href="/proof-of-control.html">proof-of-control</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a>.</p>
+</footer>
+
+</div>
+</body>
+</html>
