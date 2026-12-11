@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conjecture: Does a cytoskeletal coherence ceiling set the tick rate of working memory and somatic integration? | LodgeiT.org</title>
+    <meta name="description" content="A labelled conjecture: a parameter-tuned sketch tying gravitational self-collapse to a working-memory ceiling, and the experiments that would kill it.">
+
+    <meta property="og:title" content="Conjecture: Does a cytoskeletal coherence ceiling set the tick rate of working memory and somatic integration?">
+    <meta property="og:description" content="A labelled conjecture: a parameter-tuned sketch tying gravitational self-collapse to a working-memory ceiling, and the experiments that would kill it.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://lodgeit.org/blog/2026-12-11-cytoskeletal-clutch-conjecture/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lodgeit: { blue: '#0066FF', light: '#4D94FF', dark: '#004CCC' },
+                        obsidian: '#0a0f1a',
+                        slate: { 850: '#151e2e', 900: '#0f172a', 950: '#0b1120' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(0, 102, 255, 0.4)',
+                        'glow': '0 0 40px rgba(0, 102, 255, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- MathJax for LaTeX notation -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+    <style>
+        body { background-color: #0a0f1a; color: #e2e8f0; }
+        .gradient-text {
+            background: linear-gradient(to right, #ffffff, #4D94FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .prose-lodgeit { color: #cbd5e1; }
+        .prose-lodgeit h2 {
+            color: #ffffff;
+            font-size: 1.875rem;
+            line-height: 2.25rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            border-top: 1px solid rgba(30, 41, 59, 0.5);
+            padding-top: 2.5rem;
+        }
+        .prose-lodgeit h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+        .prose-lodgeit h3 {
+            color: #ffffff;
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .prose-lodgeit p {
+            font-size: 1.0625rem;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+        }
+        .prose-lodgeit ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .prose-lodgeit ol {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .prose-lodgeit li {
+            margin-bottom: 0.5rem;
+            font-size: 1.0625rem;
+            line-height: 1.7;
+        }
+        .prose-lodgeit strong { color: #ffffff; font-weight: 600; }
+        .prose-lodgeit em { color: #4D94FF; font-style: normal; }
+        .prose-lodgeit a { color: #4D94FF; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        .prose-lodgeit a:hover { color: #ffffff; }
+        .prose-lodgeit code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            color: #4D94FF;
+            background-color: rgba(77, 148, 255, 0.08);
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+        }
+        .prose-lodgeit blockquote {
+            border-left: 3px solid #0066FF;
+            padding-left: 1.25rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #94a3b8;
+        }
+        .prose-lodgeit table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+        }
+        .prose-lodgeit th, .prose-lodgeit td {
+            border: 1px solid rgba(30, 41, 59, 0.8);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+        .prose-lodgeit th { color: #ffffff; background-color: rgba(77, 148, 255, 0.06); font-weight: 600; }
+        .prose-lodgeit .table-wrap { overflow-x: auto; }
+
+        .pull-card {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.08), rgba(77, 148, 255, 0.02));
+            border: 1px solid rgba(77, 148, 255, 0.25);
+            border-radius: 1rem;
+            padding: 1.75rem 2rem;
+            margin: 2rem 0;
+        }
+        .pull-card p:last-child { margin-bottom: 0; }
+    </style>
+</head>
+<body class="font-sans antialiased grid-bg selection:bg-lodgeit-blue selection:text-white min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-obsidian/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-3">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-8 w-auto">
+                <span class="text-lodgeit-light font-mono text-sm font-bold tracking-tight mt-1">.ORG</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+                <a href="/scene-protocol/" class="hover:text-white transition">Scene Protocol</a>
+                <a href="/#discipline" class="hover:text-white transition">Discipline</a>
+                <a href="/#ecosystem" class="hover:text-white transition">Ecosystem</a>
+                <a href="/blog/" class="hover:text-white transition">Blog</a>
+                <a href="/bounties/" class="hover:text-white transition">Bounties</a>
+                <a href="https://github.com/lodgeit-labs" target="_blank" class="hover:text-white transition">GitHub Organization</a>
+                <a href="https://lodgeit.net.au" target="_blank" class="hover:text-white transition">LodgeiT Commercial</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- Article -->
+        <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+
+            <!-- Breadcrumb -->
+            <p class="mb-8">
+                <a href="/blog/" class="text-slate-500 hover:text-white font-mono text-xs uppercase tracking-widest transition">&larr; Blog</a>
+            </p>
+
+            <!-- Meta -->
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+                <span class="text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Research</span>
+                <span class="text-slate-500 font-mono text-xs">2026-12-11</span>
+                <span class="text-slate-500 font-mono text-xs">&middot; ~14 min read</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
+                <span class="gradient-text">Conjecture:</span> &mdash; Does a cytoskeletal coherence ceiling set the tick rate of working memory and somatic integration?
+            </h1>
+
+            <!-- Series nav -->
+            <div class="rounded-xl border border-blue-500/25 bg-lodgeit-blue/5 px-5 py-4 mb-8 font-mono text-xs text-slate-400 leading-relaxed">
+                <span class="text-white font-bold">Series &mdash; No attic required.</span>
+                <span class="text-slate-600">&middot;</span> <a href="/blog/2026-12-11-no-attic-required-plain-language/" class="text-lodgeit-light hover:text-white">Plain-language version</a> &middot; <a href="/blog/2026-12-11-the-coaxial-clutch/" class="text-lodgeit-light hover:text-white">Part I: the argument</a> &middot; <strong class="text-white">Part II: the biophysical conjecture</strong> (you are here)
+            </div>
+
+            <p class="text-xl text-slate-400 leading-relaxed mb-12">
+                In [Part I ("No attic required")](/blog/2026-12-11-the-coaxial-clutch/), we argued on strictly classical and systems-neuroscience grounds that biological intelligence relies on Aristotelian structural realism, an extension of Pattee's epistemic cut, and a bounded working-memory register that forces invariant abstraction. That argument requires no quantum biology to hold, and nothing in this companion piece is load-bearing for it. Here, in a deliberately separated and explicitly labelled conjecture, we ask a harder physical question: **what sets the $25\text{ ms}$ gamma tick and prevents sub-cellular thermal noise from scrambling multi-item binding — and could cytoskeletal dipole dynamics partner with bioelectric membranes even in non-neural morphogenesis?**
+            </p>
+
+            <div class="prose-lodgeit">
+
+                <p><em>As at 11 December 2026. <strong>Epistemic status:</strong> speculative biophysical conjecture. The scaling argument in Section 2 is a <strong>parameter-tuned consistency sketch, not a parameter-free prediction</strong>; its six undischarged assumptions are enumerated rather than buried. The experiment in Section 4 can falsify a microtubule contribution to morphogenetic error-correction; it cannot, by itself, establish quantum coherence or objective reduction.</em></p>
+                <blockquote>
+                <p><strong>In plain terms</strong></p>
+                <ul>
+                <li>Part I stands on its own. Nothing below is needed for it.</li>
+                <li>One speculative theory (Penrose and Hameroff's Orch-OR) holds that a quantum state spread across many brain proteins collapses after a time that gets <em>shorter</em> as more mass is involved.</li>
+                <li>If holding more items means involving more mass, collapse arrives sooner. Past a handful of items it would arrive before distant brain regions can exchange a single coordinating signal. That would cap working memory.</li>
+                <li>The sketch needs six assumptions nobody has established, and two of its numbers are chosen to land on the answer. The largest obstacle is that warm, wet tissue should destroy such states many orders of magnitude too fast.</li>
+                <li>We propose a tadpole drug experiment that could rule out any microtubule involvement in morphological self-correction. A positive result would justify further work; it would not prove the quantum story.</li>
+                </ul>
+                </blockquote>
+                <p>Whenever a theoretical essay mixes established systems neuroscience with microtubule physics, sceptical biophysicists rightly reach for their red pens. Over-claiming experimental results — or explaining the same working-memory limit twice via unrelated classical and quantum mechanisms — undermines both halves of the inquiry.</p>
+                <p>To keep the boundary honest, let us state clearly what <strong>classical neuroscience already explains</strong>, where an <strong>unsolved physical gap</strong> genuinely remains, and what must be <em>calculated</em> rather than asserted if cytoskeletal physics plays any role at all.</p>
+                <h2>1. The double-explanation trap, and two mutually exclusive hypotheses</h2>
+                <p>In systems neuroscience, <strong>one leading model attributes</strong> working-memory capacity bounds to <strong>theta–gamma cross-frequency phase multiplexing</strong> (Lisman &amp; Idiart, 1995; Lisman &amp; Jensen, 2013):</p>
+                <p style="text-align:center">$$ N_{\text{slots}} \approx \frac{f_{\gamma}}{f_{\theta}} $$</p>
+                <p>With a cortical/hippocampal theta carrier of $f_{\theta} \approx 6\text{–}8\text{ Hz}$ ($\sim 125\text{–}165\text{ ms}$ per cycle) and gamma sub-cycles of $f_{\gamma} \approx 30\text{–}40\text{ Hz}$ ($\tau_{\gamma} \approx 25\text{–}33\text{ ms}$), frequency division yields $N \approx 4\text{–}7$ phase-separated slots, spanning Cowan's $\sim 4$-chunk core limit and Miller's $7 \pm 2$ span (Cowan, 2001). Wider physiological gamma bands permit considerably more, so the match is indicative rather than tight.</p>
+                <p><strong>The constraint this imposes on any quantum addition:</strong> if $f_{\gamma}/f_{\theta}$ already fixes slot count $N$, then invoking Penrose and Hameroff's <strong>Orchestrated Objective Reduction (Orch-OR)</strong> to <em>also</em> derive a $4$-to-$7$ item limit is redundant unless the two mechanisms govern <em>different variables</em>. There are exactly two ways a gravitational self-collapse lifetime ($\tau \approx \hbar / E_G$) can interface with theta–gamma working memory, and <strong>they are mutually exclusive</strong>:</p>
+                <ul>
+                <li>
+                <p><strong>Hypothesis A — Tick-Rate Stabilization (single-slot collapse at $\sim 25\text{ ms}$).</strong> Each individual bound item (one gamma sub-cycle) recruits a distributed ensemble whose coupled cytoskeletal mass displacement $E_G^{(1)}$ sets the <strong>single-slot collapse period</strong> $\tau_{\gamma} \approx \hbar / E_G^{(1)} \approx 25\text{ ms}$ ($40\text{ Hz}$). Cytoskeletal collapse sets the <em>numerator</em> $f_\gamma$; slower membrane and synaptic inhibitory recovery sets the <em>denominator</em> $f_\theta$; capacity itself remains explained classically by the ratio. This version <strong>complements</strong> theta–gamma multiplexing and makes no independent capacity claim.</p>
+                </li>
+                <li>
+                <p><strong>Hypothesis B — Whole-Buffer Superposition Ceiling (single-item lifetime $\sim 125\text{ ms}$).</strong> If counterfactual evaluation requires holding $k$ chunked bindings in <em>joint</em> coherent superposition before committing one logical step, then the inverse scaling of $\tau \approx \hbar / E_G$ becomes the operative constraint: <strong>larger $E_G$ forces faster collapse, not slower collapse.</strong> This version derives a capacity ceiling directly from collapse physics, so it <strong>competes with</strong> frequency division as an explanation of capacity rather than complementing it.</p>
+                </li>
+                </ul>
+                <p>The two cannot both hold. Under A, a single item's coherent episode lasts one gamma cycle ($\sim 25\text{ ms}$); under B, a single item must persist for roughly a full theta envelope ($\sim 125\text{ ms}$) so that loading four or five of them pinches the lifetime down to gamma scale. One mechanism cannot assign a single assembly both lifetimes.</p>
+                <p>Section 2 develops <strong>Hypothesis B</strong>, because it is the only version that says anything new about capacity. Readers should hold it to the standard appropriate to a rival explanation: if it merely reproduces a small integer that frequency division already supplies, it has earned nothing.</p>
+                <h3>A cheap human discriminator, before any wet lab</h3>
+                <p>Because B and frequency division attribute capacity to <em>different physical quantities</em>, they make divergent predictions that existing human methods can already separate:</p>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Model</th>
+                <th>Capacity should track</th>
+                <th>Measurement</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Classical frequency division</td>
+                <td>Individual $f_\gamma / f_\theta$ ratio</td>
+                <td>MEG/EEG oscillatory peak frequencies during load</td>
+                </tr>
+                <tr>
+                <td>Hypothesis B</td>
+                <td>Inverse of trans-cortical conduction delay $\tau_{\text{cond}}$</td>
+                <td>DTI/tractography white-matter path length plus conduction-velocity estimates, or TMS–EEG chronometry between frontoparietal hubs</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>There is already some direct support for the first: individual theta-to-gamma cycle-length ratios predicted short-term memory span in a verbal task (Kaminski et al., 2011). Hypothesis B predicts instead that individuals with <em>longer</em> frontoparietal conduction delays should show <em>lower</em> un-chunked capacity, with the $f_\gamma / f_\theta$ ratio contributing little once conduction delay is partialled out. A single combined MEG/DTI cohort could adjudicate this at a tiny fraction of the cost of Section 4, and it should be run first.</p>
+                <h2>2. Which OR variant survives Donadi et al. (2021), and how $E_G(k)$ would pinch the window</h2>
+                <p>Any invocation of $\tau \approx \hbar / E_G$ after 2021 must distinguish <strong>Lajos Diósi's dynamical stochastic collapse master equation</strong> from <strong>Roger Penrose's non-radiative gravitational lifetime criterion</strong>.</p>
+                <ul>
+                <li>
+                <p><strong>What the underground germanium bounds refuted.</strong> In Diósi's dynamical formulation, stochastic wave-function localization continuously jostles charged particles, producing a random-walk heating that predicts faint spontaneous X-ray emission whose rate rises as the mass-density smearing radius $R_0$ shrinks. At the Gran Sasso underground laboratory, Sandro Donadi and colleagues found no excess emission and set a lower bound $R_0 > 0.54 \times 10^{-10}\text{ m}$. The variant this excludes is the <strong>parameter-free Diósi–Penrose model</strong>, in which $R_0$ is not free at all but fixed by the spread of the nuclear wavefunction — the zero-point motion of germanium nuclei about their lattice sites — which sits roughly an order of magnitude <em>below</em> the experimental bound (Donadi et al., 2021). Maaneli Derakhshani and colleagues then carried those bounds into Orch-OR territory, showing that raising $R_0$ to the permitted ångström scale cuts single-tubulin $E_G$ by orders of magnitude and drives the required tubulin count toward implausible numbers of neurons (Derakhshani et al., 2022).</p>
+                </li>
+                <li>
+                <p><strong>Which variant this conjecture relies on, and what that costs.</strong> As Kelvin McQueen argued in his invited comment on that analysis, the refuted parameter-free variant "was never advocated by anyone" and conflicts with the position Hameroff and Penrose themselves hold (McQueen, 2023). Penrose's own proposal (Penrose, 1996, 2022) is a <strong>lifetime criterion</strong>: superposed spacetime geometries reduce on a characteristic time $\tau \approx \hbar / E_G$, with no commitment to random-walk charge acceleration and hence no radiation signature. The sketch below relies explicitly on that criterion, with $E_G$ evaluated at nuclear mass-density resolution as in Hameroff and Penrose (2014). The price is exactly what Derakhshani et al. (2022) and McQueen (2023) both name: Penrose's criterion remains a <strong>heuristic awaiting a complete covariant dynamical equation</strong>. It escapes the radiation bound because it predicts no radiation — which also means it currently predicts very little else that is testable.</p>
+                </li>
+                </ul>
+                <h3>The arithmetic</h3>
+                <p>With that foundation stated, take the lifetime criterion (Penrose, 1994, 1996; Hameroff &amp; Penrose, 2014):</p>
+                <p style="text-align:center">$$ \tau \approx \frac{\hbar}{E_G} $$</p>
+                <p>where $\hbar \approx 1.055 \times 10^{-34}\text{ J}\cdot\text{s}$. The units are consistent: joule-seconds divided by joules yields seconds.</p>
+                <p>For a target window of $\tau = 25\text{ ms}$, the gravitational self-energy required across the superposed ensemble is:</p>
+                <p style="text-align:center">$$ E_G = \frac{\hbar}{\tau} \approx \frac{1.055 \times 10^{-34}\text{ J}\cdot\text{s}}{0.025\text{ s}} \approx 4.2 \times 10^{-33}\text{ J} $$</p>
+                <p>Using a per-tubulin self-energy in the range implied by Hameroff and Penrose's (2014) nuclear-displacement estimate ($e_{\text{tub}} \approx 2 \times 10^{-43}\text{ J}$ to $10^{-42}\text{ J}$ per coherently displaced $110\text{ kDa}$ dimer), reaching $E_G \approx 4.2 \times 10^{-33}\text{ J}$ requires roughly:</p>
+                <p style="text-align:center">$$ N_{\text{tub}}(\tau = 25\text{ ms}) \sim 4 \times 10^{9}\text{ to }2 \times 10^{10}\text{ coherently coupled tubulins} $$</p>
+                <p>How many neurons that represents depends on two numbers that are not known. With $\sim 10^{9}$ tubulins per large pyramidal neuron and a coherent participation fraction of $0.01\%\text{–}0.1\%$, $10^{10}$ tubulins corresponds to $10^{4}\text{–}10^{5}$ neurons; with $10^{8}$ tubulins per neuron the same fractions give $10^{5}\text{–}10^{6}$. The agreement between the lower figure and the size of a sparse cortical assembly is therefore <strong>a choice of parameter, not a result</strong>.</p>
+                <h3>The scaling sketch</h3>
+                <p>Suppose an organism holds $k$ spatially distinct assemblies (one per chunk) in simultaneous unresolved superposition. If the joint state is a <strong>single two-branch superposition entangled across all $k$ assemblies</strong>, the relevant mass-difference distribution is the sum of the $k$ local differences. Each local difference carries zero net mass, so cross-terms between assemblies separated by macroscopic distances are negligible against intra-assembly self-energy, and the self-energies add approximately linearly:</p>
+                <p style="text-align:center">$$ E_G(k) \approx k \cdot E_G^{(1)} \implies \tau(k) \approx \frac{\hbar}{E_G(k)} \approx \frac{\tau_1}{k} $$</p>
+                <p>Add two further suppositions:</p>
+                <ol>
+                <li><strong>A per-item signal floor.</strong> One minimally viable cortical symbol requires an assembly large enough that its post-collapse axonal readout clears thermal synaptic background — taken here as a single-item lifetime $\tau_1 \approx 120\text{–}150\text{ ms}$, corresponding to $N_1 \sim 10^9\text{–}4 \times 10^9$ tubulins at the per-tubulin energies above.</li>
+                <li><strong>A conduction requirement.</strong> Global relational binding needs the joint state to survive at least one trans-cortical conduction and recurrent phase-locking delay, $\tau_{\text{cond}} \approx 10\text{–}25\text{ ms}$.</li>
+                </ol>
+                <p>Joint binding then fails once $\tau(k) < \tau_{\text{cond}}$, giving a ceiling:</p>
+                <p style="text-align:center">$$ k_{\max} \approx \frac{\tau_1}{\tau_{\text{cond}}} $$</p>
+                <p>With $\tau_1 = 125\text{ ms}$, loading $k = 4\text{–}5$ assemblies shortens the lifetime to $\tau \approx 25\text{–}31\text{ ms}$, about one gamma cycle; loading $k = 15\text{–}30$ shortens it to $4\text{–}8\text{ ms}$, below any plausible $\tau_{\text{cond}}$, so local patches would self-collapse independently before distant assemblies could exchange a single phase-locking volley. Chunking escapes the ceiling by encoding an entire relational tree inside <em>one</em> invariant assembly ($k = 1$).</p>
+                <h3>Six assumptions this sketch cannot discharge</h3>
+                <p>The sketch above is <strong>parameter-tuned</strong>. Two of its inputs were chosen to land near the observed capacity, and six of its premises would each need an independent argument. Stating them plainly is the only way the sketch earns any standing at all.</p>
+                <ol>
+                <li><strong>The tubulin participation fraction is unmeasured.</strong> The step from $N_{\text{tub}}$ to a neuron count runs through a coherent participation fraction of $0.01\%\text{–}0.1\%$ for which no measurement exists. Vary it by two orders of magnitude, as the literature permits, and the implied assembly size moves from a sparse column to most of a cortical area.</li>
+                <li><strong>$\tau_1 \approx 120\text{–}150\text{ ms}$ is tuned, not derived.</strong> A genuine per-item floor would have to be computed from spike-rate statistics, synaptic release probability, and downstream detection thresholds — a biophysical derivation of the minimum assembly size whose readout clears noise. That calculation has not been performed here, and until it is, $\tau_1$ is a free parameter set so that $k_{\max}$ lands near four.</li>
+                <li><strong>The ceiling is a range, not $\sim 4$.</strong> Across the stated inputs, $k_{\max} = \tau_1/\tau_{\text{cond}}$ runs from about $5$ ($120/25$) to $15$ ($150/10$). It coincides with Cowan's limit only at the slow end of the conduction range, and at the fast end it overshoots Miller's span.</li>
+                <li><strong>Linear scaling requires one specific joint state, and the multi-branch extension is unsettled.</strong> $E_G(k) \approx k\,E_G^{(1)}$ holds only for a single two-branch superposition entangled across all $k$ assemblies. If the assemblies instead hold a <em>product</em> of independent superpositions, each reduces on its own $\tau_1$ and nothing scales with $k$ at all. If the $k$ items are superposed <em>alternatives</em> (this option or that one), then any two branches differ by roughly two assemblies and $E_G$ is again independent of $k$. Penrose's criterion is formulated for two-branch superpositions; its extension to many simultaneous branches is an open problem in the collapse literature, not a settled tool to apply.</li>
+                <li><strong>No argument is given that concurrent items require superposition.</strong> Working memory holds $k$ items at once, and classical co-activation of $k$ assemblies does that already, as the theta–gamma model assumes. The sketch presumes, without justification, that evaluating counterfactuals over a held set demands quantum superposition of that set rather than classical simulation across it. This is the load-bearing assumption of the whole conjecture and the least defended.</li>
+                <li><strong>Spike-mediated phase-locking sits uneasily with coherence.</strong> The conduction requirement is framed in terms of action potentials travelling between frontoparietal hubs. Action potentials are classical, dissipative, macroscopically distinguishable events. How a superposed state exchanges them — without those volleys constituting a projective measurement that collapses it — is not addressed, and plausibly cannot be addressed within this framework.</li>
+                </ol>
+                <p>Above all of these sits the problem of Section 3A: the sketch presumes a coherent state persisting for tens of milliseconds, and contributes nothing whatever toward making that plausible.</p>
+                <p><strong>Honest summary.</strong> The lifetime criterion is dimensionally sound, the arithmetic is correct, and the scaling <em>can</em> be arranged to yield a small-integer ceiling in the right neighbourhood. It does so by tuning two parameters under six assumptions, each of which would need its own defence. That is a consistency sketch worth writing down, and nothing more. The human MEG/DTI test in Section 1 is a far more efficient way to find out whether Hypothesis B deserves any further attention.</p>
+                <h2>3. Confronting the remaining physical and pharmacological objections</h2>
+                <p>Beyond the Gran Sasso radiation bounds, an honest evaluation must confront the decoherence literature, the cautionary history of quantum biology's best-known result, and the pharmacology of anaesthetic action.</p>
+                <h3>A. Thermal decoherence: Tegmark, Hagan, Reimers and McKemmish</h3>
+                <ul>
+                <li>
+                <p><strong>Tegmark's two estimates.</strong> Max Tegmark calculated decoherence times in brain tissue at $310\text{ K}$ of roughly $10^{-13}\text{ s}$ for spatial superpositions in microtubules and roughly $10^{-20}\text{ s}$ for superpositions of neuron firing states — between eleven and eighteen orders of magnitude short of the $25\text{ ms}$ the conjecture needs (Tegmark, 2000).</p>
+                </li>
+                <li>
+                <p><strong>Hagan's revision still falls short.</strong> Hagan, Hameroff, and Tuszynski contested Tegmark's parameters, arguing that Debye-layer ionic screening, counterion condensation, and ordered intraluminal water extend the microtubule estimate to approximately $10^{-5}\text{–}10^{-4}\text{ s}$ (Hagan et al., 2002). Grant that revision in full and the gap narrows but does not close: $10^{-4}\text{ s}$ remains <strong>two to three orders of magnitude</strong> below a single gamma cycle, and five to six below the $\sim 125\text{ ms}$ that Hypothesis B specifically requires of a single item.</p>
+                </li>
+                <li>
+                <p><strong>Fröhlich condensation regimes (Reimers et al., 2009).</strong> Jeffrey Reimers, Laura McKemmish and colleagues partitioned Fröhlich condensation into weak, strong and coherent regimes, and concluded that while <em>weak</em> condensates are physically attainable in biological settings, the <em>coherent</em> macroscopic condensates invoked by early Orch-OR formulations would require metabolic pumping power that is not biologically available at physiological temperature. The weak regime that is attainable does not support the long-lived collective quantum state the conjecture needs.</p>
+                </li>
+                <li>
+                <p><strong>Biological infeasibility of the proposed qubit (McKemmish et al., 2009).</strong> Separately, the same group analysed the specific mechanism by which Orch-OR proposed to realise a tubulin qubit — conformational switching driven by delocalised $\pi$-electron states coupled to GTP hydrolysis — and argued it is not biologically feasible: the conformational change invoked is not consistent with tubulin's known structural dynamics, and the energy budget does not support switching at the required rate. This is a distinct objection from the condensation-regime argument and must be answered separately rather than treated as the same point.</p>
+                </li>
+                </ul>
+                <p>Bridging femtosecond-to-nanosecond dipole excitations up to millisecond neural windows without environmental washout remains <strong>the single steepest unsolved physical hurdle</strong> for any cytoskeletal quantum hypothesis. No part of Section 2 addresses it.</p>
+                <h3>B. The photosynthesis caution</h3>
+                <p>Early reports of long-lived electronic quantum coherence in photosynthetic Fenna–Matthews–Olson (FMO) complexes (Engel et al., 2007) drove a decade of inference from "quantum effects in biology" to "quantum effects in cognition." That foundation has since been substantially revised. Room-temperature two-dimensional electronic spectroscopy found inter-exciton electronic coherence decaying within roughly $60\text{ fs}$, with the long-lived oscillatory beats attributable to vibrational rather than electronic coherence (Duan et al., 2017). A broad multi-author review of the field subsequently concluded that long-lived electronic coherence has <strong>no demonstrated functional role</strong> in photosynthetic energy transfer, and cautioned against the wider pattern of inference it had encouraged (Cao et al., 2020).</p>
+                <p>The best-supported candidate for a functional quantum effect in physiology today is <strong>enzymatic hydrogen tunnelling</strong>, where kinetic isotope effects and temperature dependence provide direct and reproducible evidence that nuclear tunnelling contributes to catalytic rates (Klinman &amp; Kohen, 2013). <strong>Radical-pair magnetoreception in cryptochrome</strong> remains an attractive and actively tested hypothesis with substantial supporting work (Ritz et al., 2000; Hore &amp; Mouritsen, 2016), but it is still under test rather than established, and should not be cited as settled precedent.</p>
+                <h3>C. Mainstream anaesthetic targets versus the microtubule studies</h3>
+                <ol>
+                <li>
+                <p><strong>Ion-channel pharmacology cuts <em>against</em> tubulin exclusivity.</strong> Nicholas Franks's synthesis of anaesthetic mechanisms concludes that clinical general anaesthetics act through stereoselective, high-potency interactions with specific protein targets rather than non-specific lipid perturbation — above all <strong>$\text{GABA}_\text{A}$ receptors, NMDA glutamate receptors, and two-pore-domain potassium ($\text{K}_{2\text{P}}$, e.g. TREK-1/TASK) channels</strong> — and traces anaesthetic action onward into endogenous sleep and arousal pathways (Franks, 2008). Any claim attributing anaesthetic action to tubulin must therefore treat these membrane targets as the <strong>primary classical null hypothesis and a mandatory confound to control out</strong>, never as supporting evidence.</p>
+                </li>
+                <li>
+                <p><strong>Tryptophan UV superradiance (Babcock et al., 2024).</strong> Nathan Babcock, Philip Kurian and colleagues measured enhanced room-temperature fluorescence quantum yield in tryptophan networks within microtubule architectures, consistent with their modelling of collective <strong>ultraviolet superradiance</strong>. <em>Strict scope limit:</em> superradiant states decay <strong>faster</strong> than isolated emitters, on picosecond-to-nanosecond timescales. The result speaks to disorder-resilient collective dipole coupling in the 13-protofilament geometry at ambient temperature. It is not evidence for millisecond storage of cognitive states, and the inverse relationship between collective enhancement and lifetime makes it awkward as support for one.</p>
+                </li>
+                <li>
+                <p><strong>Epothilone B and isoflurane latency (Khan et al., 2024).</strong> In Michael Wiest's laboratory, Sana Khan and colleagues pre-treated rats with the brain-penetrant microtubule stabilizer <strong>epothilone B</strong> and reported a delay of roughly $69\text{ s}$ in latency to loss of righting reflex under isoflurane, with a separate small group used to estimate tolerance from repeated exposure. <em>Strict scope limits:</em> the main experimental group comprised $n = 8$ male rats, plus $4$ tolerance controls — a single small study in one sex of one species. A righting-reflex delay under a microtubule stabilizer is also fully compatible with a classical route, since stabilizing the cytoskeleton alters anchoring and trafficking of $\text{GABA}_\text{A}$ and $\text{K}_{2\text{P}}$ channels. Craddock et al.'s (2017) correlation between anaesthetic potency and shifts in tubulin collective dipole modes, which motivated the study, is computational rather than experimental.</p>
+                </li>
+                <li>
+                <p><strong>Xenon isotopes (Li et al., 2018).</strong> One mouse study reported that xenon isotopes bearing nuclear spin ($^{129}\text{Xe}$, $I = 1/2$; $^{131}\text{Xe}$, $I = 3/2$) were markedly less potent anaesthetics than the spin-zero isotopes $^{132}\text{Xe}$ and $^{134}\text{Xe}$, measured by loss-of-righting-reflex $\text{ED}_{50}$ against an isoflurane background, with all four isotopes sharing an identical calculated polarizability. Because isotopes are chemically identical, a nuclear-spin dependence is difficult to attribute to classical receptor binding, and several groups have since modelled it via radical-pair mechanisms. <em>Strict scope limits:</em> the finding is, to our knowledge, unreplicated, it was measured against a co-administered anaesthetic background, and it points toward spin-dependent chemistry in general rather than toward microtubules or gravitational collapse in particular.</p>
+                </li>
+                </ol>
+                <h2>4. A falsification experiment for morphogenetic labs</h2>
+                <p>Naive proposals to "poison microtubules in regenerating planaria" fail outright: neoblast mitosis requires mitotic spindles, and microtubules traffic connexin/innexin gap-junction proteins and ion channels to the membrane. Classical cell biology already predicts regeneration failure, so such an experiment discriminates nothing.</p>
+                <p>Pairing a volatile anaesthetic against the prototype <strong>non-immobiliser 1,2-dichlorohexafluorocyclobutane (F6 / 2N)</strong> is a genuine improvement, but <strong>F6 is not pharmacologically inert</strong>. It fails to produce surgical immobility, and Perouansky and colleagues showed that its effects on fast hippocampal synaptic inhibition do <em>not</em> underlie its amnestic and convulsive properties — a result which leaves F6's mechanism <strong>unidentified rather than absent</strong> (Perouansky et al., 2004). F6 does produce anterograde amnesia well below its predicted immobilizing concentration and convulsions above it (Dutton et al., 2002), and it potentiates $\alpha_5$-containing $\text{GABA}_\text{A}$ receptors through a $\beta_3$-dependent site (Burkat et al., 2014). Two further cautions apply: these receptor characterizations are <strong>rodent</strong>, and <em>Xenopus</em> orthologues of $\text{GABA}_\text{A}$, NMDA and $\text{K}_{2\text{P}}$ subunits may differ in both pharmacology and developmental expression, so subunit-level inferences do not transfer without verification in the assay species.</p>
+                <p><strong>Scope of inference, stated before the design.</strong> This experiment asks whether anaesthetic-class compounds impair morphological error-correction by a route that is (a) independent of the canonical membrane targets and (b) sensitive to microtubule state. It can <strong>falsify</strong> a cytoskeletal contribution. It cannot establish quantum coherence, objective reduction, or anything in Section 2.</p>
+                <h3>Protocol</h3>
+                <p><strong>1. Assay, endpoint and exposure window.</strong></p>
+                <p><em>Xenopus laevis</em> tadpoles with experimentally induced craniofacial defects normalize the shape and relative position of jaws, branchial arches and other landmarks over subsequent development (Vandenberg, Adams, &amp; Levin, 2012). Pinet and colleagues subsequently showed that this self-correction operates in <strong>pre-metamorphic</strong> tadpoles through thyroid-hormone-independent tissue remodelling (Pinet, Deolankar, Leung, &amp; McLaughlin, 2019), which supplies the window this design needs.</p>
+                <ul>
+                <li><strong>Primary endpoint:</strong> rate of decline in Procrustes distance between each animal's landmark configuration and a stage-matched unperturbed consensus, scored blind to treatment.</li>
+                <li><strong>Exposure schedule:</strong> the original characterization tracked correction across months, and continuous sub-anaesthetic exposure on that timescale is both impractical and confounded through suppressed feeding and growth. Exposure is therefore delivered as <strong>intermittent daily blocks within the pre-metamorphic, thyroid-hormone-independent window</strong>, with block duration and spacing set by a <strong>convergence-rate pilot</strong> that identifies the shortest interval over which the correction trajectory is measurable above landmark-digitization noise. <em>If no such interval exists, this assay is the wrong one and the design should be abandoned rather than stretched.</em></li>
+                <li><strong>Power:</strong> the founding study ran approximately $n = 10$ per group for descriptive morphometrics. Detecting a <em>rate</em> difference between arms requires substantially more, and the pilot must supply the variance estimate for a pre-registered power calculation.</li>
+                <li><strong>Proliferation is measured, not assumed:</strong> craniofacial remodelling involves tissue growth, so mitotic index (phospho-histone H3) enters every arm as a measured covariate.</li>
+                </ul>
+                <p><strong>2. Dosing and verification.</strong></p>
+                <p>MAC is a mammalian immobility endpoint and does not transfer to tadpoles. Each anaesthetic is therefore dosed as a fraction of its <strong>in-house tadpole loss-of-righting-reflex $\text{EC}_{50}$</strong>, measured in the same facility and developmental stage; each non-immobiliser is dosed at the matched fraction of its Meyer–Overton-<em>predicted</em> $\text{EC}_{50}$, since by definition no measured immobilizing concentration exists. Doses sit in a sub-anaesthetic, sub-convulsant range established by pilot.</p>
+                <ul>
+                <li>Bath and headspace concentrations are verified throughout by <strong>gas chromatography in sealed exposure chambers</strong>, with terminal <strong>tissue</strong> concentrations measured in a subset so that delivered dose, not nominal dose, anchors every comparison.</li>
+                <li><strong>Xenon</strong> requires a pressurized closed delivery system, and its partial pressure must be reported alongside any co-administered agent.</li>
+                <li><strong>Perfluoropentane</strong> has very low aqueous solubility; delivery requires emulsion or carrier formulation, and its verified tissue concentration is the single largest technical risk in the design. A PFP arm whose tissue exposure cannot be demonstrated is uninformative and must be reported as such rather than scored as a negative.</li>
+                </ul>
+                <p><strong>3. Compound arms.</strong></p>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Arm</th>
+                <th>Compound</th>
+                <th>Canonical targets</th>
+                <th>Role in the contrast</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>1</td>
+                <td>Isoflurane</td>
+                <td>$\text{GABA}_\text{A}$ potentiation, $\text{K}_{2\text{P}}$ activation, NMDA inhibition</td>
+                <td>Anaesthetic predicted to shift tubulin collective modes downward</td>
+                </tr>
+                <tr>
+                <td>2</td>
+                <td>Xenon</td>
+                <td>NMDA inhibition, $\text{K}_{2\text{P}}$ activation, little $\text{GABA}_\text{A}$ potentiation</td>
+                <td>Agreement with Arm 1 excludes a purely $\text{GABA}_\text{A}$ route</td>
+                </tr>
+                <tr>
+                <td>3</td>
+                <td>F6 / 2N</td>
+                <td>$\alpha_5\,\text{GABA}_\text{A}$, others unidentified</td>
+                <td>High lipophilicity without immobilizing potency; predicted <em>upward</em> mode shift</td>
+                </tr>
+                <tr>
+                <td>4</td>
+                <td>Perfluoropentane</td>
+                <td>No CA1 synaptic depression reported</td>
+                <td>Second, structurally distinct lipid-partitioning control</td>
+                </tr>
+                <tr>
+                <td>5</td>
+                <td>Selective $\text{K}_{2\text{P}}$ activator; NMDA antagonist; $\text{GABA}_\text{A}$ potentiator (each alone)</td>
+                <td>One target each</td>
+                <td>Receptor phenocopy: does any single classical target reproduce the deficit?</td>
+                </tr>
+                <tr>
+                <td>6</td>
+                <td>$^{129}\text{Xe}$ / $^{131}\text{Xe}$ vs. zero-spin isotopes</td>
+                <td>Chemically identical</td>
+                <td>Exploratory nuclear-spin contrast</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <ul>
+                <li><strong>Why Arm 5 is indispensable.</strong> Isoflurane and xenon agreeing rules out $\text{GABA}_\text{A}$ alone. It does <strong>not</strong> rule out their <em>shared</em> targets, $\text{K}_{2\text{P}}$ and NMDA, which is precisely the gap the phenocopy arms close. If a selective $\text{K}_{2\text{P}}$ activator or an NMDA antagonist reproduces the impairment at a dose matched for target engagement, the classical account is sufficient and the conjecture is finished.</li>
+                <li><strong>Arm 3's prior.</strong> In Craddock et al.'s (2017) simulations the non-anaesthetics F6 and TFMB shifted the relevant tubulin collective mode near $613\text{ THz}$ <em>upward</em>, opposite in sign to the anaesthetics. That paper also notes a caveat that cuts against a naive reading: on the polarizability correlation, F6 and TFMB would be predicted <em>more</em> potent than Meyer–Overton implies, which is part of why their failure to anaesthetize is informative.</li>
+                <li><strong>Arm 6's status.</strong> Isotopes share their chemistry, so an isotope difference in the morphogenetic endpoint could not be explained by any result in Arms 1–5. That makes it the most discriminating single contrast available — and, because Li et al. (2018) is unreplicated and was measured against an anaesthetic background, it is pre-registered as <strong>exploratory</strong>, reported whatever it shows, and not permitted to carry the main inference alone.</li>
+                <li><strong>Developmental toxicity controls.</strong> Every compound in every arm is also administered to <strong>unperturbed tadpoles</strong> on the identical schedule, with the same morphometric and growth measures, so that impaired <em>correction</em> is separable from impaired <em>development</em> or general toxicity.</li>
+                </ul>
+                <p><strong>4. Pre-registered computational prediction.</strong></p>
+                <p>Before any animal is dosed, Craddock-style normal-mode calculations of anaesthetic-induced shifts in tubulin collective terahertz dipole modes are run for <strong>every</strong> compound used, including xenon and perfluoropentane if not already published, and the predicted sign and magnitude of each shift is registered. This fixes a prior ordering that the three competing models rank differently:</p>
+                <ul>
+                <li><strong>Microtubule hypothesis:</strong> impairment tracks the pre-registered mode shift.</li>
+                <li><strong>Lipid hypothesis:</strong> impairment tracks lipophilicity (oil:gas partition).</li>
+                <li><strong>Receptor hypothesis:</strong> impairment tracks target engagement at the canonical channels.</li>
+                </ul>
+                <p>Without this step the arms have no prior ordering and any pattern can be narrated after the fact.</p>
+                <p><strong>5. Classical-pathway monitoring, with detection limits stated.</strong></p>
+                <p>Resting membrane-voltage patterns (voltage-sensitive dye imaging), gap-junction coupling, microtubule polymerization (EB3 comet velocity) and mitotic index are measured in all arms at test doses.</p>
+                <ul>
+                <li><strong>Gap-junction conductance is measured, not assumed.</strong> Volatile anaesthetics are reported to reduce junctional coupling, so this is assessed directly by <strong>dye transfer and FRAP recovery kinetics</strong> in every arm.</li>
+                <li><strong>"No change" is only informative if the assay could detect one.</strong> Each measure carries a <strong>positive control</strong> — a threshold dose of a known gap-junction blocker, a depolarizing agent, a polymerization inhibitor — and a <strong>pre-specified equivalence bound</strong> registered in advance. Dye-based voltage imaging does not resolve shifts of a few millivolts, so its detection floor is reported alongside every "$V_{\text{mem}}$ unchanged" statement, and a null on that measure is explicitly bounded rather than asserted.</li>
+                </ul>
+                <p><strong>6. Epothilone B interaction.</strong></p>
+                <p>Each compound arm is crossed with low-dose epothilone B pre-treatment, following the logic of Khan et al. (2024).</p>
+                <ul>
+                <li>Epothilone B is an <strong>antimitotic</strong>. The interaction is interpretable only at a <strong>sub-antimitotic concentration verified in advance to show zero main effect</strong> on the primary endpoint, on mitotic index, and on polymerization velocity. A dose with any main effect on these measures invalidates the cross.</li>
+                <li><strong>Rescue is necessary but not sufficient.</strong> Exactly as in the rat study, a stabilizer could rescue by altering cytoskeletal anchoring or trafficking of membrane channels. Rescue narrows the mechanism to <em>microtubule-dependent</em>; it does not identify dipole dynamics, still less coherence.</li>
+                </ul>
+                <h3>Decision criteria</h3>
+                <p><strong>The somatic conjecture is falsified if</strong> any one of the following holds: isoflurane and xenon diverge; any Arm 5 phenocopy reproduces the impairment; impairment appears only alongside $V_{\text{mem}}$ or gap-junction changes outside the pre-specified equivalence bounds; F6 or PFP impairs correction comparably at verified tissue concentrations; impairment across compounds tracks lipophilicity or receptor occupancy better than the pre-registered mode shift; or epothilone B at a sub-antimitotic dose fails to attenuate the shared isoflurane/xenon deficit.</p>
+                <p><strong>Further work is justified only if</strong> isoflurane and xenon both impair correction in proportion to verified dose, no single-target phenocopy reproduces it, classical measures remain within equivalence bounds with positive controls passing, neither non-immobiliser impairs correction at demonstrated tissue exposure, the impairment ordering matches the pre-registered mode shifts rather than lipophilicity or occupancy, and sub-antimitotic epothilone B selectively attenuates the deficit. A nuclear-spin split in Arm 6 would strengthen that case considerably.</p>
+                <p><strong>What even the ideal result would establish.</strong> Suppose every criterion above lands favourably: impairment tracking pre-registered tubulin terahertz shifts, unphenocopied by $\text{GABA}_\text{A}$, NMDA or $\text{K}_{2\text{P}}$ ligands, rescued by sub-antimitotic epothilone B, and split by xenon nuclear spin. That pattern would establish a <strong>receptor-independent, microtubule-dependent mechanism in morphogenetic error-correction</strong> — a real and publishable finding about how tissues compute their own target morphology, and a genuine addition beneath the bioelectric layer. It would establish nothing about coherence times, nothing about objective reduction, and nothing about the $\tau(k)$ scaling in Section 2. Those claims require direct spectroscopic measurement of coherence lifetimes in intact tissue and direct neural tests of the kind sketched in Section 1, and no pharmacological assay can substitute for either.</p>
+                <p>Science advances fastest when speculative conjectures state which version of the mathematics they rely on, enumerate the assumptions they cannot discharge, own their steepest physical objections without evasion, and name the controls capable of killing them. This conjecture may well be wrong. It is at least wrong in a checkable way, and the cheapest checks come first.</p>
+                <h2>References</h2>
+                <ul>
+                <li><strong>Babcock, N. S., Montes-Cabrera, G., Oberhofer, K. E., Chergui, M., Celardo, G. L., &amp; Kurian, P.</strong> (2024). Ultraviolet superradiance from mega-networks of tryptophan in biological architectures. <em>The Journal of Physical Chemistry B</em>, 128(17), 4035–4046.</li>
+                <li><strong>Burkat, P. M., Lor, C., Perouansky, M., &amp; Pearce, R. A.</strong> (2014). Enhancement of $\alpha_5$-containing gamma-aminobutyric acid type A receptors by the nonimmobilizer 1,2-dichlorohexafluorocyclobutane (F6) is abolished by the $\beta_3(\text{N265M})$ mutation. <em>Anesthesia &amp; Analgesia</em>, 119(6), 1277–1284.</li>
+                <li><strong>Cao, J., Cogdell, R. J., Coker, D. F., Duan, H. G., Hauer, J., Kleinekathöfer, U., Jansen, T. L. C., Mančal, T., Miller, R. J. D., Ogilvie, J. P., Prokhorenko, V. I., Renger, T., Tan, H. S., Tempelaar, R., Thorwart, M., Thyrhaug, E., Westenhoff, S., &amp; Zigmantas, D.</strong> (2020). Quantum biology revisited. <em>Science Advances</em>, 6(14), eaaz4888. [Review; concludes long-lived electronic coherence has no demonstrated functional role in photosynthetic energy transfer.]</li>
+                <li><strong>Cowan, N.</strong> (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. <em>Behavioral and Brain Sciences</em>, 24(1), 87–114.</li>
+                <li><strong>Craddock, T. J. A., Kurian, P., Preto, J., Sahu, K., Hameroff, S. R., Klobukowski, M., &amp; Tuszynski, J. A.</strong> (2017). Anesthetic alterations of collective terahertz oscillations in tubulin correlate with clinical potency: Implications for anesthetic action and post-operative cognitive dysfunction. <em>Scientific Reports</em>, 7(1), 9877. https://doi.org/10.1038/s41598-017-09992-7</li>
+                <li><strong>Derakhshani, M., Diósi, L., Laubenstein, M., Piscicchia, K., &amp; Curceanu, C.</strong> (2022). At the crossroad of the search for spontaneous radiation and the Orch OR consciousness theory. <em>Physics of Life Reviews</em>, 42, 8–14.</li>
+                <li><strong>Donadi, S., Piscicchia, K., Curceanu, C., Diósi, L., Laubenstein, M., &amp; Bassi, A.</strong> (2021). Underground test of gravity-related wave function collapse. <em>Nature Physics</em>, 17(1), 74–78.</li>
+                <li><strong>Duan, H. G., Prokhorenko, V. I., Cogdell, R. J., Ashraf, K., Stevens, A. L., Thorwart, M., &amp; Miller, R. J. D.</strong> (2017). Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer. <em>Proceedings of the National Academy of Sciences</em>, 114(32), 8493–8498.</li>
+                <li><strong>Dutton, R. C., Maurer, A. J., Sonner, J. M., Fanselow, M. S., Laster, M. J., &amp; Eger, E. I., II.</strong> (2002). Short-term memory resists the depressant effect of the nonimmobilizer 1,2-dichlorohexafluorocyclobutane (2N) more than long-term memory. <em>Anesthesia &amp; Analgesia</em>, 94(3), 631–639.</li>
+                <li><strong>Engel, G. S., Calhoun, T. R., Read, E. L., Ahn, T. K., Mančal, T., Cheng, Y. C., Blankenship, R. E., &amp; Fleming, G. R.</strong> (2007). Evidence for wavelike energy transfer through quantum coherence in photosynthetic systems. <em>Nature</em>, 446(7137), 782–786.</li>
+                <li><strong>Franks, N. P.</strong> (2008). General anaesthesia: From molecular targets to neuronal pathways of sleep and arousal. <em>Nature Reviews Neuroscience</em>, 9(5), 370–386.</li>
+                <li><strong>Hagan, S., Hameroff, S. R., &amp; Tuszynski, J. A.</strong> (2002). Quantum computation in brain microtubules: Decoherence and biological feasibility. <em>Physical Review E</em>, 65(6), 061901.</li>
+                <li><strong>Hameroff, S., &amp; Penrose, R.</strong> (2014). Consciousness in the universe: A review of the 'Orch OR' theory. <em>Physics of Life Reviews</em>, 11(1), 39–78.</li>
+                <li><strong>Hore, P. J., &amp; Mouritsen, H.</strong> (2016). The radical-pair mechanism of magnetoreception. <em>Annual Review of Biophysics</em>, 45, 299–344.</li>
+                <li><strong>Kaminski, J., Brzezicka, A., &amp; Wróbel, A.</strong> (2011). Short-term memory capacity ($7 \pm 2$) predicted by theta to gamma cycle length ratio. <em>Neurobiology of Learning and Memory</em>, 95(1), 19–23.</li>
+                <li><strong>Khan, S., Huang, Y., Timuçin, D., Bailey, S., Lee, S., Lopes, J., Gaunce, E., Mosberger, J., Zhan, M., Abdelrahman, B., Zeng, X., &amp; Wiest, M. C.</strong> (2024). Microtubule-stabilizer epothilone B delays anesthetic-induced unconsciousness in rats. <em>eNeuro</em>, 11(8), ENEURO.0291-24.2024. https://doi.org/10.1523/ENEURO.0291-24.2024 [Main experimental group $n = 8$ male rats; additional $n = 4$ tolerance controls.]</li>
+                <li><strong>Klinman, J. P., &amp; Kohen, A.</strong> (2013). Hydrogen tunneling links protein dynamics to enzyme catalysis. <em>Annual Review of Biochemistry</em>, 82, 471–496.</li>
+                <li><strong>Li, N., et al.</strong> (2018). Nuclear spin attenuates the anesthetic potency of xenon isotopes in mice: Implications for the mechanisms of anesthesia and consciousness. <em>Anesthesiology</em>, 129(2), 271–277. https://doi.org/10.1097/ALN.0000000000002226</li>
+                <li><strong>Lisman, J. E., &amp; Idiart, M. A.</strong> (1995). Storage of $7 \pm 2$ short-term memories in oscillatory subcycles. <em>Science</em>, 267(5203), 1512–1515.</li>
+                <li><strong>Lisman, J. E., &amp; Jensen, O.</strong> (2013). The theta-gamma neural code. <em>Neuron</em>, 77(6), 1002–1016.</li>
+                <li><strong>McKemmish, L. K., Reimers, J. R., McKenzie, R. H., Mark, A. E., &amp; Hush, N. S.</strong> (2009). Penrose-Hameroff orchestrated objective-reduction proposal for human consciousness is not biologically feasible. <em>Physical Review E</em>, 80(2), 021912.</li>
+                <li><strong>McQueen, K. J.</strong> (2023). Have underground radiation measurements refuted the Orch OR theory?: Comment on "At the crossroad of the search for spontaneous radiation and the Orch OR consciousness theory". <em>Physics of Life Reviews</em>, 44, 201–203. https://doi.org/10.1016/j.plrev.2023.01.021</li>
+                <li><strong>Miller, G. A.</strong> (1956). The magical number seven, plus or minus two: Some limits on our capacity for processing information. <em>Psychological Review</em>, 63(2), 81–97.</li>
+                <li><strong>Penrose, R.</strong> (1994). <em>Shadows of the Mind: A Search for the Missing Science of Consciousness</em>. Oxford University Press.</li>
+                <li><strong>Penrose, R.</strong> (1996). On gravity's role in quantum state reduction. <em>General Relativity and Gravitation</em>, 28(5), 581–600.</li>
+                <li><strong>Penrose, R.</strong> (2022). New physics for the Orch-OR consciousness proposal. In S. Gao (Ed.), <em>Consciousness and Quantum Mechanics</em> (pp. 317–362). Oxford University Press.</li>
+                <li><strong>Perouansky, M., Hemmings, H. C., Jr., &amp; Pearce, R. A.</strong> (2004). Effects on synaptic inhibition in the hippocampus do not underlie the amnestic and convulsive properties of the nonimmobilizer 1,2-dichlorohexafluorocyclobutane. <em>Anesthesiology</em>, 101(1), 66–74.</li>
+                <li><strong>Pinet, K., Deolankar, M., Leung, B., &amp; McLaughlin, K. A.</strong> (2019). Adaptive correction of craniofacial defects in pre-metamorphic <em>Xenopus laevis</em> tadpoles involves thyroid hormone-independent tissue remodeling. <em>Development</em>, 146(14), dev175893. https://doi.org/10.1242/dev.175893</li>
+                <li><strong>Reimers, J. R., McKemmish, L. K., McKenzie, R. H., Mark, A. E., &amp; Hush, N. S.</strong> (2009). Weak, strong, and coherent regimes of Fröhlich condensation and their applications to terahertz medicine and quantum consciousness. <em>Proceedings of the National Academy of Sciences</em>, 106(11), 4219–4224.</li>
+                <li><strong>Ritz, T., Adem, S., &amp; Schulten, K.</strong> (2000). A model for photoreceptor-based magnetoreception in birds. <em>Biophysical Journal</em>, 78(2), 707–718.</li>
+                <li><strong>Taylor, D. M., Eger, E. I., II, &amp; Bickler, P. E.</strong> (1999). Halothane, but not the nonimmobilizers perfluoropentane and 1,2-dichlorohexafluorocyclobutane, depresses synaptic transmission in hippocampal CA1 neurons in rats. <em>Anesthesia &amp; Analgesia</em>, 89(4), 1040–1045.</li>
+                <li><strong>Tegmark, M.</strong> (2000). Importance of quantum decoherence in brain processes. <em>Physical Review E</em>, 61(4), 4194–4206.</li>
+                <li><strong>Vandenberg, L. N., Adams, D. S., &amp; Levin, M.</strong> (2012). Normalized shape and location of perturbed craniofacial structures in the <em>Xenopus</em> tadpole reveal an innate ability to achieve correct morphology. <em>Developmental Dynamics</em>, 241(5), 863–878. https://doi.org/10.1002/dvdy.23770 (PMID 22411736) [Sample sizes approximately $n = 10$ per group.]</li>
+                </ul>
+
+            </div>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-6 w-auto opacity-75">
+                <span class="text-slate-500 font-mono text-xs font-bold mt-0.5">Labs</span>
+            </div>
+            <div class="flex space-x-6 text-sm">
+                <a href="https://github.com/lodgeit-labs" class="text-slate-500 hover:text-white transition">GitHub</a>
+                <a href="https://lodgeit.net.au" class="text-slate-500 hover:text-white transition">LodgeiT Commercial</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

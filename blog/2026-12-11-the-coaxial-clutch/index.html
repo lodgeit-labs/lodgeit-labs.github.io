@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No attic required — Aristotelian structural realism, extending Pattee’s epistemic cut, and why bounded registers force abstraction | LodgeiT.org</title>
+    <meta name="description" content="Why Levin&#x27;s &#x27;Platonic space&#x27; hands critics an unnecessary dualist target, and what Aristotle plus bounded registers can reconcile instead.">
+
+    <meta property="og:title" content="No attic required — Aristotelian structural realism, extending Pattee’s epistemic cut, and why bounded registers force abstraction">
+    <meta property="og:description" content="Why Levin&#x27;s &#x27;Platonic space&#x27; hands critics an unnecessary dualist target, and what Aristotle plus bounded registers can reconcile instead.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://lodgeit.org/blog/2026-12-11-the-coaxial-clutch/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lodgeit: { blue: '#0066FF', light: '#4D94FF', dark: '#004CCC' },
+                        obsidian: '#0a0f1a',
+                        slate: { 850: '#151e2e', 900: '#0f172a', 950: '#0b1120' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(0, 102, 255, 0.4)',
+                        'glow': '0 0 40px rgba(0, 102, 255, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- MathJax for LaTeX notation -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+    <style>
+        body { background-color: #0a0f1a; color: #e2e8f0; }
+        .gradient-text {
+            background: linear-gradient(to right, #ffffff, #4D94FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .prose-lodgeit { color: #cbd5e1; }
+        .prose-lodgeit h2 {
+            color: #ffffff;
+            font-size: 1.875rem;
+            line-height: 2.25rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            border-top: 1px solid rgba(30, 41, 59, 0.5);
+            padding-top: 2.5rem;
+        }
+        .prose-lodgeit h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+        .prose-lodgeit h3 {
+            color: #ffffff;
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .prose-lodgeit p {
+            font-size: 1.0625rem;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+        }
+        .prose-lodgeit ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .prose-lodgeit ol {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .prose-lodgeit li {
+            margin-bottom: 0.5rem;
+            font-size: 1.0625rem;
+            line-height: 1.7;
+        }
+        .prose-lodgeit strong { color: #ffffff; font-weight: 600; }
+        .prose-lodgeit em { color: #4D94FF; font-style: normal; }
+        .prose-lodgeit a { color: #4D94FF; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        .prose-lodgeit a:hover { color: #ffffff; }
+        .prose-lodgeit code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            color: #4D94FF;
+            background-color: rgba(77, 148, 255, 0.08);
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+        }
+        .prose-lodgeit blockquote {
+            border-left: 3px solid #0066FF;
+            padding-left: 1.25rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #94a3b8;
+        }
+        .prose-lodgeit table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+        }
+        .prose-lodgeit th, .prose-lodgeit td {
+            border: 1px solid rgba(30, 41, 59, 0.8);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+        .prose-lodgeit th { color: #ffffff; background-color: rgba(77, 148, 255, 0.06); font-weight: 600; }
+        .prose-lodgeit .table-wrap { overflow-x: auto; }
+
+        .pull-card {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.08), rgba(77, 148, 255, 0.02));
+            border: 1px solid rgba(77, 148, 255, 0.25);
+            border-radius: 1rem;
+            padding: 1.75rem 2rem;
+            margin: 2rem 0;
+        }
+        .pull-card p:last-child { margin-bottom: 0; }
+    </style>
+</head>
+<body class="font-sans antialiased grid-bg selection:bg-lodgeit-blue selection:text-white min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-obsidian/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-3">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-8 w-auto">
+                <span class="text-lodgeit-light font-mono text-sm font-bold tracking-tight mt-1">.ORG</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+                <a href="/scene-protocol/" class="hover:text-white transition">Scene Protocol</a>
+                <a href="/#discipline" class="hover:text-white transition">Discipline</a>
+                <a href="/#ecosystem" class="hover:text-white transition">Ecosystem</a>
+                <a href="/blog/" class="hover:text-white transition">Blog</a>
+                <a href="/bounties/" class="hover:text-white transition">Bounties</a>
+                <a href="https://github.com/lodgeit-labs" target="_blank" class="hover:text-white transition">GitHub Organization</a>
+                <a href="https://lodgeit.net.au" target="_blank" class="hover:text-white transition">LodgeiT Commercial</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- Article -->
+        <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+
+            <!-- Breadcrumb -->
+            <p class="mb-8">
+                <a href="/blog/" class="text-slate-500 hover:text-white font-mono text-xs uppercase tracking-widest transition">&larr; Blog</a>
+            </p>
+
+            <!-- Meta -->
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+                <span class="text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Research</span>
+                <span class="text-slate-500 font-mono text-xs">2026-12-11</span>
+                <span class="text-slate-500 font-mono text-xs">&middot; ~15 min read</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
+                <span class="gradient-text">No attic required</span> &mdash; Aristotelian structural realism, extending Pattee&#x27;s epistemic cut, and why bounded registers force abstraction
+            </h1>
+
+            <!-- Series nav -->
+            <div class="rounded-xl border border-blue-500/25 bg-lodgeit-blue/5 px-5 py-4 mb-8 font-mono text-xs text-slate-400 leading-relaxed">
+                <span class="text-white font-bold">Series &mdash; No attic required.</span>
+                <span class="text-slate-600">&middot;</span> <a href="/blog/2026-12-11-no-attic-required-plain-language/" class="text-lodgeit-light hover:text-white">Plain-language version</a> &middot; <strong class="text-white">Part I: the argument</strong> (you are here) &middot; <a href="/blog/2026-12-11-cytoskeletal-clutch-conjecture/" class="text-lodgeit-light hover:text-white">Part II: the biophysical conjecture</a>
+            </div>
+
+            <p class="text-xl text-slate-400 leading-relaxed mb-12">
+                Developmental biology and cognitive science are converging on an uncomfortable truth: organisms and minds do not brute-force their state spaces from scratch. They exploit structural "free lunches." Yet framing those shortcuts as non-physical patterns "ingressing from Platonic space" resurrects a broken two-story metaphysics. Name the position properly — Aristotelian structural realism grounded in physical dispositions — trace how fast-moving agents extend Howard Pattee’s epistemic cut into real time, and an actionable engineering hypothesis emerges: why squeezing a working register below raw state dimension forces invariant discovery, and how to test forced abstraction cleanly alongside algebraic verification in neurosymbolic AI.
+            </p>
+
+            <div class="prose-lodgeit">
+
+                <p><em>As at 11 December 2026. Disclosure: The author builds deterministic accounting and computational-law infrastructure (SBRM and Logical English/Prolog harnesses) at LodgeiT Labs, whose architectural boundary conditions motivate Sections 5 and 6. A companion conjecture exploring possible nanoscale cytoskeletal implementations appears simultaneously as <a href="/blog/2026-12-11-cytoskeletal-clutch-conjecture/">Part II</a>.</em></p>
+                <blockquote>
+                <p><strong>In plain terms</strong></p>
+                <ul>
+                <li>Living things find good solutions far faster than trial and error should allow.</li>
+                <li>Michael Levin explains this with patterns arriving from a non-physical realm. This essay argues the patterns were never elsewhere: they are dispositions of ordinary matter, the way real stone already fixes which arches would stand.</li>
+                <li>What separates life from a hurricane is stored instructions that rebuild the machinery. Animals add a fast inner workspace for rehearsing actions; that second layer is this essay's proposal.</li>
+                <li>Human working memory holds about four items. Smaller is not simply smarter, but a memory too small for the raw details and big enough for the essentials forces its owner to find the pattern.</li>
+                <li>That claim can be tested on AI agents, and Section 6 sets out an experiment built so that it can fail.</li>
+                </ul>
+                </blockquote>
+                <p>Across developmental bioelectricity, evolutionary physics, and artificial intelligence, researchers keep colliding with the same anomaly: living systems solve high-dimensional control problems orders of magnitude faster and cheaper than flat statistical search permits.</p>
+                <p>In Michael Levin and Josh Bongard’s morphogenetic experiments, dissociated <em>Xenopus</em> embryonic skin cells liberated from their evolutionary frog context do not dissolve into noise; over several days of compaction and morphogenetic reorganization, their bioelectric and ciliary networks assemble into novel, motile <em>Xenobots</em> capable even of kinematic self-replication by corralling loose cells into functional copies (Kriegman et al., 2020, 2021; Blackiston et al., 2021). Planarian flatworms exposed to brief gap-junction perturbations permanently rewrite their anatomical setpoints to regenerate two-headed bodies across future amputations without a single base-pair mutation in their genome (Oviedo et al., 2010).</p>
+                <p>To explain where these un-evolved target morphologies and behavioral competencies reside prior to physical instantiation, Levin has explicitly invoked Platonic realism — proposing in <em>Ingressing Minds</em> (Levin, 2026; see also Levin, 2025; Wolchover, 2026) that physical bodies act as pointers or interfaces allowing non-physical patterns of form and agency to <em>ingress</em> from a structured "Platonic space."</p>
+                <p>The empirical instinct is right. The spatial vocabulary is an unforced error.</p>
+                <p>The moment we pair spatial nouns (<em>"non-physical space," "latent realm"</em>) with directional verbs (<em>"ingress," "pull down from outside"</em>), both allies and critics picture a two-story Cartesian universe: blind mechanical matter down in the basement, and a museum of ghostly blueprints hovering in a metaphysical attic. Materialist critics immediately — and reasonably — demand to inspect the causal portal where a non-physical object steers a physical ion channel without violating conservation laws.</p>
+                <p>There is no portal, because there is no attic. What biology, physics, and deterministic computation actually exploit is <strong>immanent relational structure</strong>.</p>
+                <h2>1. Aristotelian structural realism, uninstantiated forms, and the two "free lunches"</h2>
+                <p>Philosophy of mathematics does not force a binary choice between Platonic dualism and nominalist denial. <strong>Aristotelian realism</strong> (Franklin, 2014) and <strong>ontic structural realism</strong> (Ladyman &amp; Ross, 2007) hold that symmetry, ratio, topology, and group invariance are real, mind-independent properties instantiated <em>directly inside</em> physical and formal relations (<em>in rebus</em>), never hovering detached above them (<em>ante rem</em>).</p>
+                <p>Mathematical invariants do not wait in an external warehouse to enter bodies. <strong>Invariants are simply what holds true the instant elements stand in constrained relation to one another:</strong></p>
+                <ul>
+                <li>
+                <p><strong>Triple-junction equilibrium:</strong> Place three equal surface tensions around a junction on a plane, and $120^\circ$ does not descend from outside physics; $120^\circ$ <em>is</em> the vector balance of three equal pulls (Plateau, 1873). When honeybees pack circular wax cylinders and warm the fresh wax toward $45^\circ\text{C}$, viscoelastic thermoplastic flow pulls the shared walls into rounded hexagons automatically (Karihaloo et al., 2013).</p>
+                </li>
+                <li>
+                <p><strong>Capsid economy:</strong> Encode a single sticky protein subunit, and small viral shells assemble into icosahedral ($A_5$) symmetry because minimizing free energy across sixty identical local contacts admits no cheaper closed geometry (Crick &amp; Watson, 1956; Caspar &amp; Klug, 1962).</p>
+                </li>
+                <li>
+                <p><strong>Algebraic composition bounds:</strong> Step along the Cayley–Dickson sequence of normed division algebras from $\mathbb{R}$ ($1\text{D}$) to $\mathbb{C}$ ($2\text{D}$), $\mathbb{H}$ ($4\text{D}$), and the octonions $\mathbb{O}$ ($8\text{D}$), and each doubling forfeits an exact structural property in turn — total ordering at $\mathbb{C}$, commutativity at $\mathbb{H}$, associativity at $\mathbb{O}$, and finally division itself at the $16\text{D}$ sedenions — not by external decree, but as internal consequences of relational composition (Baez, 2002).</p>
+                </li>
+                </ul>
+                <p>Category theory sharpened this elimination of the isolated "thing-in-itself" via the <strong>Yoneda Lemma</strong> (Yoneda, 1954; Mac Lane, 1971): any object in a category is determined up to isomorphism by the network of its morphisms to all other objects in that category.</p>
+                <p>Here, however, Levin’s strongest counter-argument must be met head-on: <strong>the problem of uninstantiated structures.</strong> If mathematical and behavioural structures exist only where physically instantiated, <em>where was the Xenobot’s kinematic-replication repertoire a billion years ago, before any Xenobot existed?</em></p>
+                <p>Aristotelian realism addresses this through <strong>realizability and the dispositional properties of actual matter</strong> (Franklin, 2014, ch. 2). An arch bridge does not need a ghostly archetype floating in a non-physical realm before masons quarry the first stone: the actual mass, elasticity, and local contact forces of existing matter <em>already instantiate</em> the laws of statics, which strictly determine what counterfactual configurations <em>would</em> stand in equilibrium if assembled. Likewise, <em>Xenopus</em> cells already possess actual ion channels, gap junctions, actomyosin contractility, and motile cilia obeying real-valued electrodiffusion and fluid-drag equations. Those actual physical mechanisms carry determinate <strong>causal dispositions</strong> — fixing the topology of their joint state space in advance so that, once liberated from embryonic boundary constraints, trajectories contract onto specific behavioural attractors. To be sure, a committed Platonist can still press one deeper philosophical question — why the formal mathematical necessities governing those physical dispositions hold across all possible worlds in the first place — and accounting for pure modal necessity remains a genuinely open residue for any <em>in rebus</em> realism (Franklin, 2014, ch. 2). Even so, grounding biological possibility in actual physical dispositions spares empirical science the heavier burden of explaining how causally inert, non-physical objects steer physical ion channels.</p>
+                <p>To keep those physical powers crisp, systems theory must also separate <strong>two distinct structural "free lunches"</strong> that popular accounts frequently conflate:</p>
+                <ol>
+                <li>
+                <p><strong>Symmetry Reduction ($G$-Equivariant Quotienting):</strong> When a state space $X$ admits a symmetry group $G$ <em>and</em> the governing dynamics $f: X \to X$ are <strong>$G$-equivariant</strong> ($f(g \cdot x) = g \cdot f(x)$ for all $g \in G$), trajectories project cleanly onto the <strong>quotient space</strong> $X/G$. Millions of micro-trajectories differing only by a gauge, permutation, or conservation symmetry collapse onto a single canonical equivalence orbit without losing predictive closure.</p>
+                </li>
+                <li>
+                <p><strong>Dissipative Attractor Basins ("Order for Free"):</strong> Even where exact group symmetry is absent, non-linear dissipative networks contract vast volumes of high-dimensional state space onto low-dimensional attractors — fixed points, limit cycles, or low-dimensional manifolds. This is Stuart Kauffman’s <em>"order for free"</em> in random Boolean and autocatalytic networks (Kauffman, 1993): dissipative contraction funnels noisy initial conditions into deep basins automatically.</p>
+                </li>
+                </ol>
+                <p>Together, dispositional realism, $G$-equivariant quotienting, and dissipative attractor contraction offer a candidate explanation for Levin’s morphogenetic shortcuts without invoking a second ontological realm.</p>
+                <h2>2. Closed metabolic curl and broken symmetry</h2>
+                <p>What is the dynamical signature of a system that surfs these basins without freezing to death?</p>
+                <p>We must carefully distinguish <strong>phase-space dynamics</strong> from <strong>3D anatomical topology</strong>, which share mathematical kinship without being identical objects:</p>
+                <ul>
+                <li>
+                <p><strong>In dynamical state space (Solenoidal Curl):</strong> An amorphous amoeba, a <em>Physarum</em> plasmodium, or a single bacterium has no permanent 3D through-hole (topologically, its outer membrane in Euclidean 3D space is a Genus-0 sphere). Yet in <em>metabolic state space</em>, every persistent open system stays alive by coupling dissipative intake/exhaust with closed cyclic turnover (ATP $\leftrightarrow$ ADP + $\text{P}_i$; depolarization $\leftrightarrow$ repolarization). Under the <strong>Helmholtz–Hodge decomposition</strong> of non-equilibrium steady states in stochastic thermodynamics (Qian, 2006; Friston, 2013, 2019; Nicolis &amp; Prigogine, 1977), drift splits into two orthogonal vector fields: an irrotational dissipative gradient pulling the system back toward high-probability states, and a <strong>divergence-free solenoidal flow</strong> (skew-symmetric curl, $F^T = -F$) circulating continuously along steady-state probability isocontours in violation of detailed balance.</p>
+                </li>
+                <li>
+                <p><strong>In 3D Euclidean anatomy (Gastrulated Tubes):</strong> While metabolic curl lives in state space, bilaterian animal evolution eventually <em>externalized</em> unidirectional through-flow into literal 3D Genus-1 toroidal geometry via embryological gastrulation — folding a hollow spherical blastula inward until a continuous gut tube punches from pole to pole, minimizing hydrodynamic interference between intake, digestion, and exhaust.</p>
+                </li>
+                </ul>
+                <p>Equally critical is <strong>symmetry breaking</strong>. Maximum unbroken spatial symmetry is a homogeneous, featureless <strong>gas</strong>, not a crystal; as Philip Anderson emphasized, even a diamond or salt crystal is already a state of <em>broken</em> translational and rotational symmetry (Anderson, 1972). Yet an equilibrated crystal sits trapped in a static global free-energy minimum — rigid and dead. Living matter avoids both the featureless symmetry of a gas and the static broken symmetry of an equilibrated crystal. Life perches on <strong>driven metastable ledges</strong> — exploiting symmetric self-assembly where structural scaffolding is cheap (lipid bilayers, viral capsids, cytoskeletal webs; Fuller, 1975; Ingber, 2003) while continuously burning ATP across its <strong>Markov blanket</strong> to hold asymmetric electrochemical gradients ($\text{Na}^+/\text{K}^+$) open for future work.</p>
+                <h2>3. Why a hurricane is not alive: Extending Pattee’s epistemic cut</h2>
+                <p>Non-equilibrium curl and dissipative basins still do not suffice for life. A hurricane, a tokamak plasma, and a hexagonal Rayleigh–Bénard convection cell all exhibit solenoidal circulation, self-organizing boundary shear, and attractor stability. Yet switch off the heat under a pan of silicone oil, and the convection cell vanishes passively.</p>
+                <p>Biophysicist <strong>Howard Pattee</strong> pinpointed the missing boundary condition as the <strong>epistemic cut</strong>: the physical separation between <em>rate-dependent continuous dynamics</em> (laws, forces, metabolic flux) and <em>rate-independent discrete symbolic constraints</em> (memory structures whose informational state does not depend on rate of change) that fold back to construct and control physical boundary conditions (Pattee, 1969, 2001, 2012; cf. Rosen, 1991; Maturana &amp; Varela, 1980).</p>
+                <p>Taking Pattee’s foundational cut between physics and genetic/somatic symbols as Tier 1, we can <strong>extend</strong> his framework by proposing a second, <em>real-time</em> epistemic cut whenever mobile organisms must reconfigure policies faster than macromolecular synthesis allows:</p>
+                <ul>
+                <li>
+                <p><strong>Tier 0 — Weather Vortices (Zero Epistemic Cuts):</strong> Hurricanes and convection cells dissipate external gradients dynamically but record zero rate-independent symbolic descriptions of their own harness. When the local gradient dries up, the vortex dies.</p>
+                </li>
+                <li>
+                <p><strong>Tier 1 — Basal Life (Pattee’s Epistemic Cut — Somatic &amp; Genetic Constraints):</strong> Bacteria, plants, and regenerating tissues store discrete or quasi-discrete, rate-independent memory (nucleotide sequences, chromatin states, and persistent bioelectric setpoints) that instruct the fabrication and repair of the organism’s own valves and membranes. As cognitive scientist Joscha Bach recently summarized this substrate decoupling (Bach, 2026): <em>"Software is a stable causal pattern within a wildly divergent but tamed substrate. As long as the harness holds, the evolution of software states is independent of the microstructure dynamics of the substrate."</em></p>
+                </li>
+                <li>
+                <p><strong>Tier 2 — Sentient Agency (Proposed Extension — A Second, Real-Time Epistemic Cut):</strong> When a fast-moving organism faces novel, lethal ambiguity on a sub-second timescale, neither generational genetic mutation nor multi-hour transcriptional remodelling can re-tune its harness in time. We propose that nervous systems instantiate a <strong>second, real-time epistemic cut</strong> — a decoupled internal workspace capable of holding motor execution in temporary neutral while simulating counterfactual trajectories over compressed symbols.</p>
+                </li>
+                </ul>
+                <p>Inside this proposed real-time workspace, sensation, affect, and conscious attention divide into distinct control roles:</p>
+                <ol>
+                <li>
+                <p><strong>Sensation (Boundary Perturbation Transduction):</strong> Sensory arrays sample boundary shear across the outer Markov blanket before external forces breach homeostatic bounds.</p>
+                </li>
+                <li>
+                <p><strong>Affect &amp; Valence (Error-Rate Compression):</strong> Building on predictive-processing formulations of affect, Mateus Joffily and Giorgio Coricelli formalized <strong>emotional valence</strong> directly in terms of the negative rate of change of variational free energy over time ($-\dot{F}$, alongside its second derivative; Joffily &amp; Coricelli, 2013), while Mark Solms and Karl Friston propose that core brainstem affect acts as a global precision-weighting mechanism regulating arousal and policy selection across the hierarchy (Solms &amp; Friston, 2018; Solms, 2021; Damasio, 1999). Rising free energy ($\dot{F} > 0$) registers subjectively as threat, hunger, or pain — clamping exploratory degrees of freedom; rapidly falling free energy ($\dot{F} < 0$) as predictions lock onto a compact structural invariant registers as relief or insight.</p>
+                </li>
+                <li>
+                <p><strong>Consciousness (The Counterfactual Clutch):</strong> When conflicting sensory cues and competing affective demands collide, direct reflex coupling would tear motor output apart. Conscious attention acts as a <strong>clutch</strong> — disengaging immediate motor commitment, loading a small set of chunked variables into a live relational workspace, evaluating counterfactual moves internally, and re-engaging motor valves behind a single coherent policy.</p>
+                </li>
+                </ol>
+                <h2>4. Bounded registers and forced abstraction: Refining the bottleneck argument</h2>
+                <p>How wide is that conscious workspace? Whereas George Miller famously estimated short-term span at $7 \pm 2$ chunked items (Miller, 1956), subsequent experimental work isolating un-chunked active bindings places mean human <strong>working-memory capacity</strong> around <strong>$\sim 3$ to $4$ discrete chunks</strong> (Cowan, 2001), or an equivalent tightly bounded representational resource whose precision degrades steeply beyond four simultaneous bindings (Ma, Husain, &amp; Bays, 2014).</p>
+                <p>Neurophysiologically, <strong>one leading model attributes</strong> multi-item short-term capacity bounds to <strong>theta–gamma cross-frequency phase multiplexing</strong> across hippocampal-prefrontal and thalamocortical loops (Lisman &amp; Idiart, 1995; Buzsáki, 2006; Lisman &amp; Jensen, 2013). Fast gamma bursts ($\sim 30\text{–}80\text{ Hz}$) representing active items nest within phase subdivisions of a slower theta carrier ($\sim 4\text{–}8\text{ Hz}$). Raw frequency division across the broad physiological $30\text{–}80\text{ Hz} / 4\text{–}8\text{ Hz}$ range algebraically permits anywhere from $4$ to $20$ sub-cycles; Lisman and Idiart’s (1995) model and Lisman and Jensen’s (2013) review focus primarily on sequential spans of $7 \pm 2$ (supported in verbal/digit span tasks by individual theta-to-gamma cycle ratios; Kaminski et al., 2011), whereas human visual working-memory EEG studies track theta–gamma phase synchronization saturating near Cowan’s $\sim 3\text{–}4$-item limit (Sauseng et al., 2009). <em>(Whether sub-cellular cytoskeletal physics further constrains this window is examined separately as a conjecture in <a href="/blog/2026-12-11-cytoskeletal-clutch-conjecture/">Part II</a>.)</em></p>
+                <p>Care is required, however, not to over-romanticize smallness into a naive "smaller is strictly smarter" fallacy. <strong>Within human populations, larger working-memory capacity reliably predicts <em>higher</em> general fluid intelligence ($g_f$)</strong>, largely by supporting stronger executive attention and resistance to proactive interference during novel reasoning (Engle, 2002; Kane, Hambrick, &amp; Conway, 2005). If shrinking a register unconditionally improved reasoning, depleting working memory down to one or two slots would boost fluid problem-solving rather than impairing it.</p>
+                <p>The defensible computational claim is subtler: <strong>not that smaller is monotonically better, but that squeezing a register <em>below the raw microstate dimension</em> of an environment — while keeping it <em>at or above the minimal sufficient invariant dimension</em> — forces structural abstraction over rote surface memorization:</strong></p>
+                <ul>
+                <li>
+                <p><strong>Developmental Bottlenecks (and Their Limits):</strong> Elissa Newport’s <em>"Less is More"</em> hypothesis in language acquisition (Newport, 1990) proposed that maturationally bounded early working memory forces children to isolate reusable morphological components rather than memorizing unanalyzed whole-utterance strings. In recurrent neural networks, Jeffrey Elman <strong>argued</strong> similarly that restricting early working-memory windows (<em>"starting small"</em>) enabled grammatical induction that full-window training missed (Elman, 1993) — though this connectionist result remains contested, as Douglas Rohde and David Plaut subsequently failed to replicate an advantage for starting small under standard optimization and broader pseudo-linguistic corpora, finding early capacity restrictions unhelpful or even harmful for long-distance dependencies (Rohde &amp; Plaut, 1999). Capacity restriction is therefore not an unconditional learning panacea; it helps specifically when raw surface state contains compressible redundancy that an unconstrained memory otherwise carries verbatim.</p>
+                </li>
+                <li>
+                <p><strong>Compression Trade-Offs and Minimal Sufficient Dimension ($d^*$):</strong> Naftali Tishby’s <strong>Information Bottleneck</strong> method formalizes a continuous Lagrangian trade-off between compressing an input history $X$ into a compact representation $Z$ (minimizing $I(X;Z)$) and preserving predictive relevance for future target states $Y$ (maximizing $I(Z;Y)$) (Tishby, Pereira, &amp; Bialek, 1999). While the continuous Information Bottleneck itself posits no hard discrete cutoff and does not claim excess capacity inherently degrades optimal Bayesian inference, we can introduce a discrete task construct by analogy for finite-precision sequential agents: let $M$ denote the <strong>raw observable state dimension</strong> per period and $d^* < M$ denote the task’s <strong>minimal sufficient invariant dimension</strong> once conservation laws and symmetries are factored out. Setting register capacity $k < d^*$ destroys irreducible causal information (analogous, at the task-state level, to how insufficient executive capacity impairs multi-variable reasoning in human individual-differences studies). Conversely, when $k \ge M$ — or when an unbounded transcript retains every historical token — no architectural pressure forces the agent to discover the $M \to d^*$ reduction, leaving finite-attention models vulnerable to middle-context dilution (Liu et al., 2024) and multi-step compositional drift (Dziri et al., 2023). The abstraction sweet spot lies specifically in the squeeze zone <strong>$d^* \le k < M$</strong>.</p>
+                </li>
+                </ul>
+                <p>Seen through this squeeze zone, human <strong>chunking</strong> is lossy task-relevant compression in general — compressing messy histories onto low-dimensional sufficient statistics and relational invariants, <strong>of which an exact group quotient ($X/G$) is the limiting noiseless case</strong>.</p>
+                <h2>5. Engineering synthetic harnesses: Boundary sensors, conservation gates, and formal rules</h2>
+                <p>Translating Pattee’s epistemic cut and compressed invariant states into production software requires separating <strong>continuous statistical interpretation</strong> from <strong>discrete conservation and deductive rules</strong> — while remaining clear-eyed about where human error and legal ambiguity still live.</p>
+                <p>In commercial and tax engineering at LodgeiT Labs, three distinct architectural layers share the load:</p>
+                <ol>
+                <li>
+                <p><strong>Probabilistic Models at the Open-Textured Sensory Boundary:</strong> Contra naive legal formalism, real law is <em>not</em> a self-executing discrete state machine from top to bottom. As H. L. A. Hart famously established, legislation contains an irreducible <strong>"open texture"</strong> — core cases of settled meaning surrounded by a penumbra of evaluative predicates (<em>"reasonable care," "ordinary course of business," "dominant purpose"</em>) that resist mechanical axiomatization (Hart, 1961). Large language models belong precisely at this noisy sensory boundary: reading unstructured invoices and contracts, flagging open-textured penumbral facts for human practitioner sign-off, and emitting candidate structured predicates.</p>
+                </li>
+                <li>
+                <p><strong>Algebraic Conservation Gates (SBRM Roll-Forwards):</strong> Once economic transactions cross the boundary, double-entry inter-account flows form a strictly <strong>skew-symmetric adjacency graph</strong> ($F_{ij} = -F_{ji}$, $F^T = -F$) subject to global zero-sum balance ($\sum \text{Debits} + \sum \text{Credits} = 0$). Structured inside a <strong>Standard Business Reporting Model (SBRM)</strong> hypercube, period roll-forwards enforce the exact accounting identity <code>Opening Balance + Net Period Flows = Closing Balance</code>. If a probabilistic extraction drops a line item or violates debit-credit parity by one cent, the algebraic conservation gate rejects the state update at the period boundary before error can compound forward.</p>
+                </li>
+                <li>
+                <p><strong>Deterministic Deductive Struts (Logical English &amp; Prolog):</strong> For the settled <em>core</em> of tax and commercial rules (rate schedules, ownership thresholds, loss-recoupment ordering, accounting consolidation), encoding legislation in Robert Kowalski’s controlled natural language <strong>Logical English</strong> (Kowalski, 2020; Kowalski &amp; Dávila, 2023) compiled to <strong>Horn-clause unification (SWI-Prolog)</strong> crosses Pattee’s epistemic cut into rate-independent symbolic execution. Crucially, <strong>execution determinism is not legal infallibility</strong>: errors can still enter upstream when a human drafter formalizes ambiguous statutory prose into Logical English clauses. What deterministic unification guarantees is <em>auditability and 100% inferential repeatability relative to the explicit specification</em> — turning counterfactual restructuring analysis into transparent rule evaluation rather than non-repeatable token sampling.</p>
+                </li>
+                </ol>
+                <h2>6. Testing forced abstraction: Recall vs. genuine invariant discovery</h2>
+                <p>Does squeezing a working register into the interval $d^* \le k < M$ genuinely force an agent to <strong>discover and transfer structural invariants</strong>, or does an external verifier (the conservation gate) do all the work — and how do we separate genuine <em>discovery</em> from textbook <em>recall</em>?</p>
+                <p>A tight benchmark must close four methodological loopholes upfront:</p>
+                <ol>
+                <li>
+                <p><strong>Separating Recall from Discovery (Paired Familiar + Novel Synthetic Environments):</strong> Any frontier language model already knows from pre-training that intercompany receivables and payables cancel upon group consolidation. Furthermore, if transcripts wipe after Period 1 without an exploration phase, the model could only guess a novel invariant on Period 1 by luck. We therefore run <strong>two algebraically isomorphic environments</strong> — <strong>Domain A (Commercial Consolidation)</strong> to test realistic domain execution, and <strong>Domain B (Synthetic Gauge-Coupled Reservoir Network)</strong> whose hidden conservation symmetry is generated randomly per seed and absent from all pre-training corpora — and grant all arms a <strong>short observable calibration window</strong> (3 periods, $t \in \{1, 2, 3\}$, with the length confirmed in a pilot) with target-query feedback, during which the agent authors and refines its register schema before full periodic wipes engage from $t = 4 \dots 40$.</p>
+                </li>
+                <li>
+                <p><strong>Exact Derivation of $M$ and the Minimal Sufficient Dimension $d^* = 4$:</strong> Consider $N$ coupled nodes ($N = 3$ subsidiaries in Stage 1; $N = 8$ in Stage 2). At each period $t$, raw documents report perturbations to:
+                   * $4N$ node stocks ($i = 1 \dots N$): in Domain A, Cash ($c_i$), External Net Operating Assets ($a_i$), Internal Out-Claim ($u_i$), and Internal In-Obligation ($v_i$); in Domain B, four unfamiliarly named node reservoirs. Internal transfers obey a hidden exchange law that pins the weighted internal balance to zero, $W_t := \sum_{i=1}^N (\alpha u_i - \beta v_i) = 0$, with $\alpha = \beta = 1$ in Domain A and seed-randomized integer weights $(\alpha, \beta)$ in Domain B, observable only through the calibration fluxes;
+                   * $1$ carry-forward system accumulator $L_t \ge 0$ (Domain A: Group Carry-Forward Tax Loss Pool; Domain B: Overflow Buffer);
+                   * $3$ global governance channels $g_1, g_2, g_3$ (fixed at $3$ for <em>all</em> $N$). Every amendment notice reissues all three channels in verbose text and supersedes all earlier notices, so the active regime $\sigma_t \in \{\text{R1, R2, R3}\}$ is a function of the latest notice alone.
+                   * <strong>Raw observable count ($M$):</strong> $M = 4N + 1 + 3$. For $N = 3$ (Stage 1), $M = \mathbf{16}$. For $N = 8$ (Stage 2), $M' = \mathbf{36}$.
+                   * <strong>Target queries each period:</strong> (i) liquidity compliance, a threshold test on Aggregate Liquid Stock $C_t = \sum_i c_i$; (ii) the decay charge $\delta A_{t-1}$ on Aggregate Operating Base $A_t = \sum_i a_i$; (iii) consolidated surplus $\Delta E_t = E_t - E_{t-1}$, where consolidated equity is $E_t = C_t + A_t + W_t$; (iv) the pool update $L_t = \max(0, L_{t-1} - \Delta E_t)$; and (v) the levy $r(\sigma_t) \cdot \max(0, \Delta E_t - L_{t-1})$.
+                   * <strong>Sufficiency:</strong> Because $W_t \equiv 0$, equity reduces to $E_t = C_t + A_t$. Every period-$(t+1)$ output is then a function of the four carried values $(C_t, A_t, L_t, \sigma_t)$ and the period-$(t+1)$ documents alone. Four values suffice for every $N \ge 2$.
+                   * <strong>Minimality (relative to the slot format in item 3):</strong> The generator draws $C_t$, $A_t$, and $L_t$ independently across the full permitted integer range, and each alone decides a distinct output (liquidity, decay charge, and levy respectively). By counting, no two bounded integer slots can encode three such values, and $\sigma_t$ cannot be recovered from stocks. Hence $d^* = 4$.
+                   * <strong>A graded squeeze:</strong> An agent that sums across nodes but has <em>not</em> found the cancellation law must also carry the two internal aggregates $U_t = \sum_i u_i$ and $V_t = \sum_i v_i$ to compute $E_t$: six values. Aggregation alone (the permutation symmetry) therefore reaches $k = 6$; only discovering $W_t \equiv 0$ (the hidden conservation law) reaches $k = 4$. The two squeeze levels test the two kinds of invariant separately.</p>
+                </li>
+                <li>
+                <p><strong>Preventing Steganographic Slot-Packing:</strong> Without strict bit-width bounds, an LLM can pack multiple numbers into the decimal digits of one giant float (e.g., <code>10420008915.0031</code>). A deterministic parser enforces strict per-slot typing at every wipe boundary: each of the $k$ slots accepts only <code>(key_name: ASCII &lt;= 16 chars, value: signed integer in [-999999, 999999] in integer cents/units OR single enum token in {R1, R2, R3})</code>. Any out-of-range integer, floating-point mantissa, array, or delimited string is rejected by the harness parser. The task generator keeps every true aggregate inside that range.</p>
+                </li>
+                <li>
+                <p><strong>Operationalizing Policy Freezing &amp; Fair Stage-2 Baselines:</strong> During the calibration phase of Stage 1 ($N = 3$), each register-based agent emits both its $k$-slot values and an explicit <strong>Register Schema &amp; Update Rule</strong> ($\le 250$ words defining its chosen key names and how period documents update each key). At $t = 4$, that self-authored Schema &amp; Update Rule text is <strong>frozen verbatim into the system prompt</strong> for the rest of Stage 1 ($t = 4 \dots 40$) and carried unchanged into Stage 2 ($N = 8$, $M' = 36$). Because a fixed $k = 16$ raw-slot policy <em>cannot</em> hold $M' = 36$ raw variables in Stage 2 by arithmetic alone, Stage 2 compares the frozen squeezed policies against <strong>both</strong> the <em>Wide Unwiped Transcript</em> and a <em>Scaled Uncompressed Register ($k = M' = 36$)</em> allowed to track every raw node variable in the 8-node network without squeezing.</p>
+                </li>
+                </ol>
+                <h3>Protocol, Metrics, and Falsifiable Predictions</h3>
+                <ul>
+                <li><strong>2 × 5 Factorial Arms (Run Separately in Domain A and Synthetic Domain B):</strong></li>
+                <li><em>Factor A (Register Regime):</em> (1) <em>Wide Unwiped Transcript</em>; (2) <em>Uncompressed Raw-Capacity Register</em> ($k = M = 16$ in Stage 1; scaled to $k = M' = 36$ in Stage 2); (3) <em>Aggregation Squeeze</em> ($k = 6$: solvable by summing across nodes); (4) <em>Invariant Squeeze</em> ($k = 4 = d^*$: solvable only by also discovering the cancellation law); and (5) <em>Sub-Threshold Sanity Check</em> ($k = 2 < d^*$, confirming empirically that the task generator contains no unintended shortcut below the derived bound; it tests the setup, not the hypothesis).</li>
+                <li><em>Factor B (Period Reconciliation Gate):</em> <em>Ungated</em> vs. <em>Gated</em>. The gate checks that within-period extracted movements reconcile to the control totals printed on each source document, prompting single-period re-extraction on mismatch. It never tests the hidden exchange law, so its accept/reject signal cannot leak $(\alpha, \beta)$.</li>
+                <li><strong>Models, Seeds, and Statistical Plan:</strong> Evaluate across three current frontier model families, named in a pre-registration filed before any run, over $n = 30$ independent procedural seeds per cell ($10$ cells, so $300$ runs per model per domain). Primary outcome: exact horizon-$T$ target accuracy and mean absolute percentage error analyzed via mixed-effects logistic/linear regression (fixed effects: Regime, Gate, Domain, and Regime $\times$ Gate / Regime $\times$ Domain interactions; random intercepts per seed). Secondary latent-probing metrics: <strong>Continuous Invariant $R^2$</strong> (linear regression of the agent’s numeric slots onto ground-truth $(C_t, A_t, L_t)$) and <strong>Discrete Regime Decoding Accuracy</strong> (exact-match accuracy decoding $\sigma_t$ from the agent’s enum slot).</li>
+                <li><strong>Falsifiable Predictions:</strong></li>
+                <li><em>Null Hypothesis (Verifier Does the Work):</em> Squeezing merely degrades accuracy relative to the raw-capacity and wide arms, because agents drop raw variables haphazardly rather than synthesizing invariants; Gated + Wide matches or beats every bottlenecked arm in both domains. Bounded memory is then a cost-saving constraint and nothing more.</li>
+                <li><em>Recall Only:</em> Squeezed registers achieve high Invariant $R^2$ ($> 0.95$) and Stage-2 transfer in <strong>Domain A</strong> (textbook consolidation) while collapsing to raw-truncation error in <strong>Domain B</strong> (novel $(\alpha, \beta)$-weighted symmetry). The squeeze then triggers pre-trained knowledge and discovers nothing.</li>
+                <li><em>Forced-Abstraction Hypothesis:</em> Calibration under the squeeze induces invariant synthesis ($R^2 > 0.95$, regime decoding accuracy $> 0.98$) in <strong>both</strong> domains — aggregation at $k = 6$, and the cancellation law itself at $k = 4$ — and the frozen policies transfer zero-shot to $N = 8$ nodes with no extra slots, while matching or outperforming both the <em>Wide Unwiped Transcript</em> and <em>Scaled Uncompressed ($k = 36$)</em> arms on late-period ($t > 25$) regime switches by eliminating stale amendment interference.</li>
+                </ul>
+                <h2>Conclusion: Staying on the ground floor</h2>
+                <p>Consider what it would mean if a $k = 4$ agent succeeds in discovering that weighted internal fluxes cancel out across any number of coupled nodes in Synthetic Domain B. That conservation invariant would not have "ingressed" into the silicon from a non-physical Platonic attic when the register tightened. It was present <em>in rebus</em> the entire time — built directly into the skew-symmetric relational structure of the coupled transitions, waiting for a bounded register to strip away the redundant microstates hiding it.</p>
+                <p>Whether in regenerating flatworms, four-chunk human working memory, or verifiable financial engines, adaptive intelligence does not advance by opening mystical portals or by hoarding infinite transcripts of surface noise. Reality needs only one floor. Build a harness that respects its conservation laws, squeeze the register until redundant microstates fall away, and the invariant geometry already inside the relations does the heavy lifting for free.</p>
+                <h2>References</h2>
+                <ul>
+                <li><strong>Anderson, P. W.</strong> (1972). More is different: Broken symmetry and the nature of the hierarchical structure of science. <em>Science</em>, 177(4047), 393–396.</li>
+                <li><strong>Bach, J.</strong> [@Plinz]. (2026, December 9). <em>Software is a stable causal pattern within a wildly divergent but tamed substrate. As long as the harness holds, the evolution of software states is independent of the microstructure dynamics of the substrate</em> [Post]. X.</li>
+                <li><strong>Baez, J. C.</strong> (2002). The octonions. <em>Bulletin of the American Mathematical Society</em>, 39(2), 145–205.</li>
+                <li><strong>Blackiston, D., Lederer, E., Kriegman, S., Garnier, S., Bongard, J., &amp; Levin, M.</strong> (2021). A cellular platform for the development of synthetic living machines. <em>Science Robotics</em>, 6(52), eabf1571.</li>
+                <li><strong>Buzsáki, G.</strong> (2006). <em>Rhythms of the Brain</em>. Oxford University Press.</li>
+                <li><strong>Caspar, D. L. D., &amp; Klug, A.</strong> (1962). Physical principles in the construction of regular viruses. <em>Cold Spring Harbor Symposia on Quantitative Biology</em>, 27, 1–24.</li>
+                <li><strong>Cowan, N.</strong> (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. <em>Behavioral and Brain Sciences</em>, 24(1), 87–114.</li>
+                <li><strong>Crick, F. H. C., &amp; Watson, J. D.</strong> (1956). Structure of small viruses. <em>Nature</em>, 177(4506), 473–475.</li>
+                <li><strong>Damasio, A.</strong> (1999). <em>The Feeling of What Happens: Body and Emotion in the Making of Consciousness</em>. Harcourt Brace.</li>
+                <li><strong>Dziri, N., Lu, X., Sclar, M., Li, X. L., Jiang, L., Lin, B. Y., West, P., Bhagavatula, C., Le Bras, R., Hwang, J. D., Sanyal, S., Welleck, S., Sabharwal, A., Ettinger, A., &amp; Choi, Y.</strong> (2023). Faith and fate: Limits of transformers on compositionality. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 36.</li>
+                <li><strong>Elman, J. L.</strong> (1993). Learning and development in neural networks: The importance of starting small. <em>Cognition</em>, 48(1), 71–99.</li>
+                <li><strong>Engle, R. W.</strong> (2002). Working memory capacity as executive attention. <em>Current Directions in Psychological Science</em>, 11(1), 19–23.</li>
+                <li><strong>Franklin, J.</strong> (2014). <em>An Aristotelian Realist Philosophy of Mathematics: Mathematics as the Science of Quantity and Structure</em>. Palgrave Macmillan.</li>
+                <li><strong>Friston, K.</strong> (2013). Life as we know it. <em>Journal of The Royal Society Interface</em>, 10(86), 20130475.</li>
+                <li><strong>Friston, K.</strong> (2019). A free energy principle for a particular physics. <em>arXiv preprint</em> arXiv:1906.10184.</li>
+                <li><strong>Fuller, R. B.</strong> (1975). <em>Synergetics: Explorations in the Geometry of Thinking</em>. Macmillan.</li>
+                <li><strong>Hart, H. L. A.</strong> (1961). <em>The Concept of Law</em>. Clarendon Press.</li>
+                <li><strong>Ingber, D. E.</strong> (2003). Tensegrity I. Cell structure and hierarchical systems biology. <em>Journal of Cell Science</em>, 116(7), 1157–1173.</li>
+                <li><strong>Joffily, M., &amp; Coricelli, G.</strong> (2013). Emotional valence and the free-energy principle. <em>PLoS Computational Biology</em>, 9(6), e1003094.</li>
+                <li><strong>Kaminski, J., Brzezicka, A., &amp; Wróbel, A.</strong> (2011). Short-term memory capacity ($7 \pm 2$) predicted by theta to gamma cycle length ratio. <em>Neurobiology of Learning and Memory</em>, 95(1), 19–23.</li>
+                <li><strong>Kane, M. J., Hambrick, D. Z., &amp; Conway, A. R. A.</strong> (2005). Working memory capacity and fluid intelligence are strongly related constructs: Comment on Ackerman, Beier, and Boyle (2005). <em>Psychological Bulletin</em>, 131(1), 66–71.</li>
+                <li><strong>Karihaloo, B. L., Zhang, K., &amp; Wang, J.</strong> (2013). Honeybee combs: How the circular cells transform into rounded hexagons. <em>Journal of The Royal Society Interface</em>, 10(86), 20130299.</li>
+                <li><strong>Kauffman, S. A.</strong> (1993). <em>The Origins of Order: Self-Organization and Selection in Evolution</em>. Oxford University Press.</li>
+                <li><strong>Kowalski, R.</strong> (2020). Logical English. In <em>Proceedings of the Workshop on Logic and Practice of Programming (LPOP 2020)</em>, co-located virtually with ACM SPLASH 2020 (November 15, 2020).</li>
+                <li><strong>Kowalski, R., &amp; Dávila, J.</strong> (2023). Logical English demonstration. In <em>Proceedings 39th International Conference on Logic Programming (ICLP 2023)</em>, <em>Electronic Proceedings in Theoretical Computer Science (EPTCS)</em>, 385, 317–320. https://doi.org/10.4204/EPTCS.385.31</li>
+                <li><strong>Kriegman, S., Blackiston, D., Levin, M., &amp; Bongard, J.</strong> (2020). A scalable pipeline for designing reconfigurable organisms. <em>Proceedings of the National Academy of Sciences</em>, 117(4), 1853–1859.</li>
+                <li><strong>Kriegman, S., Blackiston, D., Levin, M., &amp; Bongard, J.</strong> (2021). Kinematic self-replication in reconfigurable organisms. <em>Proceedings of the National Academy of Sciences</em>, 118(49), e2112672118.</li>
+                <li><strong>Ladyman, J., &amp; Ross, D.</strong> (2007). <em>Every Thing Must Go: Metaphysics Naturalized</em>. Oxford University Press.</li>
+                <li><strong>Levin, M.</strong> (2025, March 9). Platonic space: Where cognitive and morphological patterns come from (besides genetics and environment). <em>Thoughtforms.life</em>.</li>
+                <li><strong>Levin, M.</strong> (2026). Ingressing minds: Causal, non-physical patterns in-form natural, synthetic, and hybrid embodiments. <em>Philosophies</em>, 11(5), 161. https://doi.org/10.3390/philosophies11050161</li>
+                <li><strong>Lisman, J. E., &amp; Idiart, M. A.</strong> (1995). Storage of $7 \pm 2$ short-term memories in oscillatory subcycles. <em>Science</em>, 267(5203), 1512–1515.</li>
+                <li><strong>Lisman, J. E., &amp; Jensen, O.</strong> (2013). The theta-gamma neural code. <em>Neuron</em>, 77(6), 1002–1016.</li>
+                <li><strong>Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., &amp; Liang, P.</strong> (2024). Lost in the middle: How language models use long contexts. <em>Transactions of the Association for Computational Linguistics</em>, 12, 157–173.</li>
+                <li><strong>Ma, W. J., Husain, M., &amp; Bays, P. M.</strong> (2014). Changing concepts of working memory. <em>Nature Neuroscience</em>, 17(3), 347–356.</li>
+                <li><strong>Mac Lane, S.</strong> (1971). <em>Categories for the Working Mathematician</em>. Springer-Verlag.</li>
+                <li><strong>Maturana, H. R., &amp; Varela, F. J.</strong> (1980). <em>Autopoiesis and Cognition: The Realization of the Living</em>. D. Reidel Publishing.</li>
+                <li><strong>Miller, G. A.</strong> (1956). The magical number seven, plus or minus two: Some limits on our capacity for processing information. <em>Psychological Review</em>, 63(2), 81–97.</li>
+                <li><strong>Newport, E. L.</strong> (1990). Maturational constraints on language learning. <em>Cognitive Science</em>, 14(1), 11–28.</li>
+                <li><strong>Nicolis, G., &amp; Prigogine, I.</strong> (1977). <em>Self-Organization in Nonequilibrium Systems: From Dissipative Structures to Order through Fluctuations</em>. Wiley.</li>
+                <li><strong>Oviedo, N. J., Morokuma, J., Walentek, P., Kema, I. P., Gu, M. B., Ahn, J. M., Hwang, J. S., Gojobori, T., &amp; Levin, M.</strong> (2010). Long-range neural and gap junction protein-mediated cues control polarity during planarian regeneration. <em>Developmental Biology</em>, 339(1), 188–199.</li>
+                <li><strong>Pattee, H. H.</strong> (1969). How does a molecule become a message? <em>Developmental Biology Supplement</em>, 3, 1–16.</li>
+                <li><strong>Pattee, H. H.</strong> (2001). The physics of symbols: Bridging the epistemic cut. <em>Biosystems</em>, 60(1–3), 5–21.</li>
+                <li><strong>Pattee, H. H.</strong> (2012). <em>Laws, Language and Life: Howard Pattee's Classic Papers on the Physics of Symbols with Contemporary Commentary</em> (J. Rączaszek-Leonardi, Ed.). Springer.</li>
+                <li><strong>Plateau, J. A. F.</strong> (1873). <em>Statique expérimentale et théorique des liquides soumis aux seules forces moléculaires</em>. Gauthier-Villars.</li>
+                <li><strong>Qian, H.</strong> (2006). Open-system nonequilibrium steady state: Statistical thermodynamics, fluctuations, and chemical oscillations. <em>The Journal of Physical Chemistry B</em>, 110(31), 15063–15074.</li>
+                <li><strong>Rohde, D. L. T., &amp; Plaut, D. C.</strong> (1999). Language acquisition in the absence of explicit negative evidence: How important is starting small? <em>Cognition</em>, 72(1), 67–109.</li>
+                <li><strong>Rosen, R.</strong> (1991). <em>Life Itself: A Comprehensive Inquiry into the Nature, Origin, and Fabrication of Life</em>. Columbia University Press.</li>
+                <li><strong>Sauseng, P., Klimesch, W., Heise, K. F., Gruber, W. R., Holz, E., Karim, A. A., Glennon, M., Gerloff, C., Birbaumer, N., &amp; Hummel, F. C.</strong> (2009). Brain oscillatory substrates of visual short-term memory capacity. <em>Current Biology</em>, 19(21), 1846–1852.</li>
+                <li><strong>Solms, M.</strong> (2021). <em>The Hidden Spring: A Journey to the Source of Consciousness</em>. W. W. Norton &amp; Company.</li>
+                <li><strong>Solms, M., &amp; Friston, K.</strong> (2018). How and why consciousness arises: Some considerations from physics and physiology. <em>Journal of Consciousness Studies</em>, 25(5–6), 202–238.</li>
+                <li><strong>Tishby, N., Pereira, F. C., &amp; Bialek, W.</strong> (1999). The information bottleneck method. <em>Proceedings of the 37th Annual Allerton Conference on Communication, Control, and Computing</em>, 368–377.</li>
+                <li><strong>Wolchover, N.</strong> (2026, November 30). Does behavior emerge from beyond the physical world? <em>Quanta Magazine</em>. https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/</li>
+                <li><strong>Yoneda, N.</strong> (1954). On the homology theory of modules. <em>Journal of the Faculty of Science, University of Tokyo, Section I</em>, 7, 193–227.</li>
+                </ul>
+
+            </div>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-6 w-auto opacity-75">
+                <span class="text-slate-500 font-mono text-xs font-bold mt-0.5">Labs</span>
+            </div>
+            <div class="flex space-x-6 text-sm">
+                <a href="https://github.com/lodgeit-labs" class="text-slate-500 hover:text-white transition">GitHub</a>
+                <a href="https://lodgeit.net.au" class="text-slate-500 hover:text-white transition">LodgeiT Commercial</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
