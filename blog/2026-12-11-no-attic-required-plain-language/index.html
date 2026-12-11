@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No attic required: a plain-language version | LodgeiT.org</title>
+    <meta name="description" content="Living things find good solutions far faster than trial and error should allow, because the structure is already present in ordinary matter.">
+
+    <meta property="og:title" content="No attic required: a plain-language version">
+    <meta property="og:description" content="Living things find good solutions far faster than trial and error should allow, because the structure is already present in ordinary matter.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://lodgeit.org/blog/2026-12-11-no-attic-required-plain-language/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lodgeit: { blue: '#0066FF', light: '#4D94FF', dark: '#004CCC' },
+                        obsidian: '#0a0f1a',
+                        slate: { 850: '#151e2e', 900: '#0f172a', 950: '#0b1120' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(0, 102, 255, 0.4)',
+                        'glow': '0 0 40px rgba(0, 102, 255, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- MathJax for LaTeX notation -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+    <style>
+        body { background-color: #0a0f1a; color: #e2e8f0; }
+        .gradient-text {
+            background: linear-gradient(to right, #ffffff, #4D94FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .prose-lodgeit { color: #cbd5e1; }
+        .prose-lodgeit h2 {
+            color: #ffffff;
+            font-size: 1.875rem;
+            line-height: 2.25rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            border-top: 1px solid rgba(30, 41, 59, 0.5);
+            padding-top: 2.5rem;
+        }
+        .prose-lodgeit h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+        .prose-lodgeit h3 {
+            color: #ffffff;
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .prose-lodgeit p {
+            font-size: 1.0625rem;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+        }
+        .prose-lodgeit ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .prose-lodgeit ol {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .prose-lodgeit li {
+            margin-bottom: 0.5rem;
+            font-size: 1.0625rem;
+            line-height: 1.7;
+        }
+        .prose-lodgeit strong { color: #ffffff; font-weight: 600; }
+        .prose-lodgeit em { color: #4D94FF; font-style: normal; }
+        .prose-lodgeit a { color: #4D94FF; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        .prose-lodgeit a:hover { color: #ffffff; }
+        .prose-lodgeit code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            color: #4D94FF;
+            background-color: rgba(77, 148, 255, 0.08);
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+        }
+        .prose-lodgeit blockquote {
+            border-left: 3px solid #0066FF;
+            padding-left: 1.25rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #94a3b8;
+        }
+        .prose-lodgeit table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+        }
+        .prose-lodgeit th, .prose-lodgeit td {
+            border: 1px solid rgba(30, 41, 59, 0.8);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+        .prose-lodgeit th { color: #ffffff; background-color: rgba(77, 148, 255, 0.06); font-weight: 600; }
+        .prose-lodgeit .table-wrap { overflow-x: auto; }
+
+        .pull-card {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.08), rgba(77, 148, 255, 0.02));
+            border: 1px solid rgba(77, 148, 255, 0.25);
+            border-radius: 1rem;
+            padding: 1.75rem 2rem;
+            margin: 2rem 0;
+        }
+        .pull-card p:last-child { margin-bottom: 0; }
+    </style>
+</head>
+<body class="font-sans antialiased grid-bg selection:bg-lodgeit-blue selection:text-white min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-obsidian/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-3">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-8 w-auto">
+                <span class="text-lodgeit-light font-mono text-sm font-bold tracking-tight mt-1">.ORG</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+                <a href="/scene-protocol/" class="hover:text-white transition">Scene Protocol</a>
+                <a href="/#discipline" class="hover:text-white transition">Discipline</a>
+                <a href="/#ecosystem" class="hover:text-white transition">Ecosystem</a>
+                <a href="/blog/" class="hover:text-white transition">Blog</a>
+                <a href="/bounties/" class="hover:text-white transition">Bounties</a>
+                <a href="https://github.com/lodgeit-labs" target="_blank" class="hover:text-white transition">GitHub Organization</a>
+                <a href="https://lodgeit.net.au" target="_blank" class="hover:text-white transition">LodgeiT Commercial</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- Article -->
+        <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+
+            <!-- Breadcrumb -->
+            <p class="mb-8">
+                <a href="/blog/" class="text-slate-500 hover:text-white font-mono text-xs uppercase tracking-widest transition">&larr; Blog</a>
+            </p>
+
+            <!-- Meta -->
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+                <span class="text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Research</span>
+                <span class="text-slate-500 font-mono text-xs">2026-12-11</span>
+                <span class="text-slate-500 font-mono text-xs">&middot; </span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
+                <span class="gradient-text">No attic required: a plain-language version</span>
+            </h1>
+
+            <!-- Series nav -->
+            <div class="rounded-xl border border-blue-500/25 bg-lodgeit-blue/5 px-5 py-4 mb-8 font-mono text-xs text-slate-400 leading-relaxed">
+                <span class="text-white font-bold">Series &mdash; No attic required.</span>
+                <span class="text-slate-600">&middot;</span> <strong class="text-white">Plain-language version</strong> (you are here) &middot; <a href="/blog/2026-12-11-the-coaxial-clutch/" class="text-lodgeit-light hover:text-white">Part I: the argument</a> &middot; <a href="/blog/2026-12-11-cytoskeletal-clutch-conjecture/" class="text-lodgeit-light hover:text-white">Part II: the biophysical conjecture</a>
+            </div>
+
+            <div class="prose-lodgeit">
+
+                <p>Living things and minds find good solutions far faster than trial and error should allow. This essay argues that the shortcut comes from structure already present in ordinary matter, not from a separate non-physical realm. It then draws a practical lesson: a small working memory forces a mind, or a machine, to find the pattern instead of hoarding the details.</p>
+                <p>This is a plain-language version of a longer technical essay. The author builds accounting and tax-law software at LodgeiT Labs, and that work shapes the two engineering sections near the end.</p>
+                <h2>The puzzle, and why there is no attic</h2>
+                <p>Two experiments from Michael Levin's lab set up the puzzle.</p>
+                <ul>
+                <li><strong>Xenobots.</strong> Skin cells taken from a frog embryo do not die or sit idle. Over several days they organise into small swimming bodies, which can even sweep loose cells into new copies of themselves. No frog ancestor ever did this.</li>
+                <li><strong>Two-headed flatworms.</strong> Briefly disrupt the signalling between a flatworm's cells and it regrows with two heads. It keeps regrowing two heads after later cuts, although its DNA has not changed.</li>
+                </ul>
+                <p>Where do these forms and behaviours come from, if evolution never selected for them? Levin's answer is that patterns live in a non-physical "Platonic space" and "ingress" into bodies, which act as receivers.</p>
+                <p>The observation is sound, but the picture causes trouble. It suggests a two-storey universe: matter downstairs, ghostly blueprints in an attic upstairs. Critics then fairly ask how something non-physical can push on a physical cell.</p>
+                <p>There is an older and simpler view, which philosophers call Aristotelian realism. Patterns are real, but they live <em>in</em> things and their relationships, not above them. Three examples:</p>
+                <ul>
+                <li>Three soap films that meet always meet at 120 degrees. Nothing sends that angle in from outside. It is simply what three equal pulls balance at.</li>
+                <li>Honeycomb cells start round. Warm wax flows, the shared walls straighten, and hexagons appear.</li>
+                <li>Many virus shells form the same twenty-sided shape because identical sticky parts have no cheaper way to close up.</li>
+                </ul>
+                <h3>The strongest objection</h3>
+                <p>If patterns exist only in actual things, where was the xenobot's behaviour a billion years ago, before any xenobot existed?</p>
+                <p>The answer is that it was a <em>disposition</em> of real matter. A stone arch needs no ghostly blueprint before the first stone is cut. The weight and strength of real stone already fix which arches would stand if anyone built them. In the same way, frog cells already have real pumps, junctions and cilia, and those parts already fix what the cells would do if freed from the embryo.</p>
+                <p>One question stays open. A Platonist can still ask why the mathematics governing those dispositions holds at all. This view does not answer that. It does spare biology from explaining how a non-physical object steers a cell.</p>
+                <h2>Two different free lunches</h2>
+                <p>Nature gets order cheaply in two distinct ways, and they are often confused.</p>
+                <ol>
+                <li><strong>Sameness.</strong> Many situations differ only by a relabelling. Swap two identical parts and nothing that matters has changed. A system whose rules respect that sameness only has to handle one representative case, not millions of copies of it.</li>
+                <li><strong>Settling.</strong> Drop a marble anywhere on a hillside and it ends up in one of a few valleys. Systems that lose energy behave the same way. Many messy starting points funnel into a small number of stable outcomes. The biologist Stuart Kauffman called this "order for free".</li>
+                </ol>
+                <p>Together with dispositions, these two effects offer a candidate explanation for Levin's results. Freed frog cells do not search every possible arrangement. They roll into valleys their own parts already define.</p>
+                <h2>Why a hurricane is not alive</h2>
+                <p>Life sits between two dead extremes. A gas is perfectly uniform and does nothing. A crystal is ordered but frozen. A living cell burns fuel continuously to hold itself in an unstable, useful state, like a charged battery.</p>
+                <p>That alone is not enough. A hurricane also burns energy, holds a shape and keeps itself going for a while. Turn off the warm ocean beneath it and it simply stops.</p>
+                <p>The physicist Howard Pattee named the missing ingredient: <strong>stored instructions</strong>. A living thing keeps a record, such as DNA, that does not depend on how fast anything is moving. It uses that record to build and repair the machinery that keeps it running. A hurricane has no recipe for itself.</p>
+                <p>The essay extends Pattee's idea with a second layer. This extension is the author's proposal, not Pattee's.</p>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Level</th>
+                <th>Example</th>
+                <th>What it has</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>0. Weather</td>
+                <td>Hurricane, convection cell</td>
+                <td>Energy flow and shape, but no stored instructions</td>
+                </tr>
+                <tr>
+                <td>1. Basic life (Pattee)</td>
+                <td>Bacteria, plants, regrowing tissue</td>
+                <td>Stored instructions that rebuild the body, on a timescale of hours to generations</td>
+                </tr>
+                <tr>
+                <td>2. Fast agents (proposed)</td>
+                <td>Animals with nervous systems</td>
+                <td>A second, real-time workspace for trying out actions before committing to them</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <h2>The second layer: senses, feelings and a clutch</h2>
+                <p>An animal facing a predator cannot wait hours for its genes to respond. The proposal is that nervous systems add a fast inner workspace, where the animal can rehearse a move before making it. Inside that workspace, three familiar things have distinct jobs.</p>
+                <ul>
+                <li><strong>Senses</strong> report disturbances at the body's edge before they do damage.</li>
+                <li><strong>Feelings</strong> summarise how things are going. One published model (Joffily and Coricelli) ties feeling bad to prediction errors rising and feeling good to errors falling. Mark Solms and Karl Friston propose that basic feelings also set how alert and cautious the whole brain is.</li>
+                <li><strong>Attention</strong> works like a clutch in a car. It disconnects thought from action for a moment, lets a few options be compared, then re-engages behind one choice.</li>
+                </ul>
+                <p>These are proposals built on existing theories. They are not settled findings.</p>
+                <h2>Why a small working memory forces abstraction</h2>
+                <p>Human working memory holds about four items at once. George Miller's famous 1956 estimate was seven, and later work by Nelson Cowan brought it down to about four. One leading brain-rhythm model explains the limit by timing: each item gets a fast pulse inside a slower wave, and only a few pulses fit.</p>
+                <p>It is tempting to say that smaller is smarter. That is wrong. People with larger working memories reliably score higher on reasoning tests.</p>
+                <p>The defensible claim is narrower. A memory that is <strong>too small to hold the raw details, but big enough to hold the essentials</strong>, forces its owner to summarise. You cannot remember every transaction in a bank account, so you remember the balance.</p>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Size of memory</th>
+                <th>What happens</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Too small for the essentials</td>
+                <td>Needed information is lost and reasoning fails</td>
+                </tr>
+                <tr>
+                <td>Big enough for the essentials, too small for the raw details</td>
+                <td>The only way through is to find the pattern</td>
+                </tr>
+                <tr>
+                <td>Big enough for everything</td>
+                <td>Nothing forces a summary, so the details are carried along</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>The supporting evidence is mixed, and the essay says so. Elissa Newport proposed that children learn language well partly because their small memories force them to break sentences into reusable parts. Jeffrey Elman argued the same for early neural networks, but Douglas Rohde and David Plaut later failed to reproduce his result.</p>
+                <p>This matters for AI. Today's language models can hold a million words of context, and nothing pushes them to summarise. Studies show they lose track of material in the middle of long inputs (Liu and colleagues) and drift on long multi-step problems (Dziri and colleagues).</p>
+                <h2>What this means for building reliable AI</h2>
+                <p>The engineering lesson is to give each kind of work to the tool suited to it. In accounting and tax software, that means three layers.</p>
+                <ol>
+                <li><strong>A language model reads the messy inputs.</strong> It handles invoices, contracts and plain-English requests, and proposes structured facts. Law contains judgement calls such as "reasonable care", a point the legal philosopher H. L. A. Hart made in 1961. The model flags those for a human to decide.</li>
+                <li><strong>A bookkeeping check guards the numbers.</strong> Double-entry accounting requires every debit to have a matching credit, and the opening balance plus the period's movements to equal the closing balance. If the model's output breaks either rule by one cent, the system rejects it before the error can spread.</li>
+                <li><strong>A logic engine applies the settled rules.</strong> Rate tables, thresholds and ordering rules are written in Logical English, a controlled form of English designed by Robert Kowalski, and run by a logic program. The same question always gets the same answer, and every step can be audited.</li>
+                </ol>
+                <p>The third layer has a limit. It guarantees the program follows the written rules exactly. It does not guarantee the rules were written correctly, because a person still has to translate the law.</p>
+                <h2>A fair test of the idea</h2>
+                <p>The claim can be tested on AI agents. The question is whether a small notepad makes an agent find the underlying pattern, or whether the bookkeeping check does all the useful work.</p>
+                <h3>The task</h3>
+                <p>An AI agent keeps the books for a company group with three subsidiaries over 40 periods. Each period produces 15 raw facts, but only 5 summary figures are needed to answer the questions. The other facts are redundant, because money moved between subsidiaries cancels out at group level.</p>
+                <p>In most versions, the agent's memory is wiped after each period. It keeps only a notepad with a fixed number of lines, and it decides for itself what to write there.</p>
+                <h3>The versions compared</h3>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Version</th>
+                <th>Memory carried forward</th>
+                <th>Purpose</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Full transcript</td>
+                <td>Everything, never wiped</td>
+                <td>The "big context" approach</td>
+                </tr>
+                <tr>
+                <td>Roomy notepad</td>
+                <td>15 lines, enough for every raw fact</td>
+                <td>Wiped, but no pressure to summarise</td>
+                </tr>
+                <tr>
+                <td>Squeezed notepad</td>
+                <td>5 or 7 lines</td>
+                <td>Can only succeed by finding the pattern</td>
+                </tr>
+                <tr>
+                <td>Too-small notepad</td>
+                <td>3 lines</td>
+                <td>A setup check, expected to fail</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>Each version runs twice: once with the bookkeeping check and once without. That separates the effect of the notepad from the effect of the check.</p>
+                <p>Then comes a transfer test. The agent's note-taking method is reused on a group with eight subsidiaries. A method built on group totals should carry over unchanged. A method built on copying raw facts should not.</p>
+                <h3>Safeguards that keep the test honest</h3>
+                <ul>
+                <li><strong>A second task with an invented pattern.</strong> Cancelling inter-company balances is textbook accounting, which AI models already know. A made-up task with a pattern found in no textbook shows whether the agent discovers a pattern or just recalls one.</li>
+                <li><strong>Fair comparisons in the transfer test.</strong> The squeezed notepad is compared with the full transcript, and with a notepad large enough for all the new raw facts. Comparing it with a 15-line notepad that cannot hold the larger task would prove nothing.</li>
+                <li><strong>One short number per line.</strong> Digits and length are capped so several values cannot be packed into one line.</li>
+                <li><strong>A clear definition of what is reused.</strong> The reused "method" is the agent's own line labels plus its own written update rule.</li>
+                <li><strong>A proof that five figures suffice.</strong> This is shown on paper before any run, not inferred from the too-small notepad failing.</li>
+                <li><strong>A fixed plan.</strong> The models, the number of repeat runs and the analysis are set in advance.</li>
+                </ul>
+                <h3>What each result would mean</h3>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Result</th>
+                <th>Conclusion</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>The squeezed agent just drops facts and does worse, and the full transcript with the check does as well as anything</td>
+                <td>The idea is wrong. The check does the work, and small memory only saves cost.</td>
+                </tr>
+                <tr>
+                <td>Only the squeezed agent invents group-level figures, and its method carries over to eight subsidiaries and to the invented task</td>
+                <td>The idea is supported. Pressure on memory produces abstraction.</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <h2>One floor is enough</h2>
+                <p>Suppose the squeezed agent does work out that money owed between subsidiaries cancels across the group. That fact would not have arrived from a non-physical realm when the notepad shrank. It was in the relationships between the companies all along, and the small notepad only removed the clutter hiding it.</p>
+                <p>The same reading applies to regrowing flatworms and to a human mind holding four things at once. None of them needs an attic of blueprints, and none needs an endless record of details. The structure is already in how the parts relate, and a tight limit is what brings it out.</p>
+                <h2>How firm each claim is</h2>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Claim</th>
+                <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Xenobots and two-headed flatworms behave as described</td>
+                <td>Published experiments</td>
+                </tr>
+                <tr>
+                <td>Soap films, honeycomb and virus shells get their shapes from local forces</td>
+                <td>Established science</td>
+                </tr>
+                <tr>
+                <td>Patterns live in things, not in a separate realm</td>
+                <td>A long-standing philosophical position, still debated</td>
+                </tr>
+                <tr>
+                <td>Life needs stored instructions (Pattee)</td>
+                <td>An established theoretical view</td>
+                </tr>
+                <tr>
+                <td>A second, real-time layer in animals</td>
+                <td>The author's proposal</td>
+                </tr>
+                <tr>
+                <td>Feelings track rising or falling prediction error</td>
+                <td>A published model, not settled</td>
+                </tr>
+                <tr>
+                <td>Working memory holds about four items</td>
+                <td>Well supported</td>
+                </tr>
+                <tr>
+                <td>Brain rhythms explain that limit</td>
+                <td>One leading model among several</td>
+                </tr>
+                <tr>
+                <td>A squeezed memory forces abstraction</td>
+                <td>A hypothesis with mixed evidence, to be tested</td>
+                </tr>
+                <tr>
+                <td>The three-layer software design</td>
+                <td>In use at LodgeiT Labs</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <h2>Sources</h2>
+                <p>The technical version carries the full reference list. Levin's hypothesis is described for general readers in <a href="https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/">Quanta Magazine, 30 November 2026</a>.</p>
+
+            </div>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-6 w-auto opacity-75">
+                <span class="text-slate-500 font-mono text-xs font-bold mt-0.5">Labs</span>
+            </div>
+            <div class="flex space-x-6 text-sm">
+                <a href="https://github.com/lodgeit-labs" class="text-slate-500 hover:text-white transition">GitHub</a>
+                <a href="https://lodgeit.net.au" class="text-slate-500 hover:text-white transition">LodgeiT Commercial</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
