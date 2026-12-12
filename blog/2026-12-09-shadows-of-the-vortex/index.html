@@ -57,6 +57,16 @@
         }
 
         .prose-lodgeit { color: #cbd5e1; }
+        /* MathJax + Tailwind preflight fix.
+           Tailwind preflight ships `svg{display:block}`; MathJax v3 defines no
+           display rule for an inline container, so an inline mjx-container ends up
+           holding a block svg and the line box splits around every formula.
+           Restore inline flow. Do not set vertical-align here: MathJax writes
+           svg.style.verticalAlign at runtime and owns baseline alignment. */
+        .prose-lodgeit mjx-container { display: inline-block; }
+        .prose-lodgeit mjx-container > svg { display: inline-block; }
+        .prose-lodgeit mjx-container[display="true"] { display: block; }
+        .prose-lodgeit .math-display { text-align: center; overflow-x: auto; overflow-y: hidden; }
         .prose-lodgeit h2 {
             color: #ffffff;
             font-size: 1.875rem;
@@ -209,10 +219,10 @@
                 <hr />
                 <h2>2. The Lo Shu miniature: hiding a vortex inside a $3 \times 3$ table</h2>
                 <p>To see how a flat table of numbers can secretly encode a zero-sum rotational vortex, look at one of the oldest tabular objects in human history: the $3 \times 3$ <strong>Lo Shu</strong> magic square.</p>
-                <p style="text-align:center">$$\begin{pmatrix} 4 & 9 & 2 \\ 3 & 5 & 7 \\ 8 & 1 & 6 \end{pmatrix}$$</p>
+                <p class="math-display">$$\begin{pmatrix} 4 & 9 & 2 \\ 3 & 5 & 7 \\ 8 & 1 & 6 \end{pmatrix}$$</p>
                 <p>Most people meet this grid as an arithmetic parlour trick where every row, column, and diagonal adds to $15$. Looked at on the surface, $15$ is just a static tally.</p>
                 <p>Now do what Buckminster Fuller’s <em>Synergetics</em> and modern linear algebra tell us to do — strip away the uniform background rank-1 field by subtracting the central hub ($5$) from every cell:</p>
-                <p style="text-align:center">$$\begin{pmatrix} 4 & 9 & 2 \\ 3 & 5 & 7 \\ 8 & 1 & 6 \end{pmatrix} - 5 = \begin{pmatrix} -1 & +4 & -3 \\ -2 & 0 & +2 \\ +3 & -4 & +1 \end{pmatrix}$$</p>
+                <p class="math-display">$$\begin{pmatrix} 4 & 9 & 2 \\ 3 & 5 & 7 \\ 8 & 1 & 6 \end{pmatrix} - 5 = \begin{pmatrix} -1 & +4 & -3 \\ -2 & 0 & +2 \\ +3 & -4 & +1 \end{pmatrix}$$</p>
                 <p>The parlour trick vanishes, and the underlying machine snaps into view:</p>
                 <ul>
                 <li><strong>The still eye ($0$):</strong> The centre drops to zero. Every row, column, and diagonal now sums to <strong>zero</strong>.</li>
@@ -224,9 +234,9 @@
                 <h2>3. The other zero-sum engine: Pacioli’s ledger</h2>
                 <p>When Luca Pacioli codified double-entry bookkeeping alongside Leonardo da Vinci in Venice, he did not invent a clerical filing system. He engineered an algebraic brake for economic vortices.</p>
                 <p>In single-entry counting, people stare at positive bank balances and invoice totals the way novices stare at the $15$s in an un-centred magic square. The moment Pacioli paired every debit ($+v$) with an equal and opposite credit ($-v$), he shifted commerce onto a <strong>zero-sum coordinate manifold</strong>:</p>
-                <p style="text-align:center">$$\sum \text{Debits} + \sum \text{Credits} = 0$$</p>
+                <p class="math-display">$$\sum \text{Debits} + \sum \text{Credits} = 0$$</p>
                 <p>Write inter-account flows across an entity as an adjacency matrix $F$, and that matrix is strictly <strong>skew-symmetric</strong>:</p>
-                <p style="text-align:center">$$F_{ij} = -F_{ji}, \qquad F^T = -F$$</p>
+                <p class="math-display">$$F_{ij} = -F_{ji}, \qquad F^T = -F$$</p>
                 <p>In continuum physics and Lie algebra ($\mathfrak{so}(n)$), a skew-symmetric matrix is not a static list — it is the exact mathematical generator of <strong>rotation and vorticity</strong>. Every journal entry is an infinitesimal twist in economic state space. And just as discrete Hodge theory splits any flow across a graph into two orthogonal components, every ledger resolves cleanly into:</p>
                 <ol>
                 <li><strong>Divergence-free circulation loops</strong> — working capital whipping from cash to inventory to receivables and back to cash, doing the daily metabolic work of the firm like the $1\text{–}2\text{–}4\text{–}8\text{–}7\text{–}5$ loop while leaving the global sum untouched at zero.</li>
