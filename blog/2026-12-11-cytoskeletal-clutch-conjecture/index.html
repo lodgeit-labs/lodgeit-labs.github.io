@@ -57,6 +57,16 @@
         }
 
         .prose-lodgeit { color: #cbd5e1; }
+        /* MathJax + Tailwind preflight fix.
+           Tailwind preflight ships `svg{display:block}`; MathJax v3 defines no
+           display rule for an inline container, so an inline mjx-container ends up
+           holding a block svg and the line box splits around every formula.
+           Restore inline flow. Do not set vertical-align here: MathJax writes
+           svg.style.verticalAlign at runtime and owns baseline alignment. */
+        .prose-lodgeit mjx-container { display: inline-block; }
+        .prose-lodgeit mjx-container > svg { display: inline-block; }
+        .prose-lodgeit mjx-container[display="true"] { display: block; }
+        .prose-lodgeit .math-display { text-align: center; overflow-x: auto; overflow-y: hidden; }
         .prose-lodgeit h2 {
             color: #ffffff;
             font-size: 1.875rem;
@@ -211,7 +221,7 @@
                 <p>To keep the boundary honest, let us state clearly what <strong>classical neuroscience already explains</strong>, where an <strong>unsolved physical gap</strong> genuinely remains, and what must be <em>calculated</em> rather than asserted if cytoskeletal physics plays any role at all.</p>
                 <h2>1. The double-explanation trap, and two mutually exclusive hypotheses</h2>
                 <p>In systems neuroscience, <strong>one leading model attributes</strong> working-memory capacity bounds to <strong>theta–gamma cross-frequency phase multiplexing</strong> (Lisman &amp; Idiart, 1995; Lisman &amp; Jensen, 2013):</p>
-                <p style="text-align:center">$$ N_{\text{slots}} \approx \frac{f_{\gamma}}{f_{\theta}} $$</p>
+                <p class="math-display">$$ N_{\text{slots}} \approx \frac{f_{\gamma}}{f_{\theta}} $$</p>
                 <p>With a cortical/hippocampal theta carrier of $f_{\theta} \approx 6\text{–}8\text{ Hz}$ ($\sim 125\text{–}165\text{ ms}$ per cycle) and gamma sub-cycles of $f_{\gamma} \approx 30\text{–}40\text{ Hz}$ ($\tau_{\gamma} \approx 25\text{–}33\text{ ms}$), frequency division yields $N \approx 4\text{–}7$ phase-separated slots, spanning Cowan's $\sim 4$-chunk core limit and Miller's $7 \pm 2$ span (Cowan, 2001). Wider physiological gamma bands permit considerably more, so the match is indicative rather than tight.</p>
                 <p><strong>The constraint this imposes on any quantum addition:</strong> if $f_{\gamma}/f_{\theta}$ already fixes slot count $N$, then invoking Penrose and Hameroff's <strong>Orchestrated Objective Reduction (Orch-OR)</strong> to <em>also</em> derive a $4$-to-$7$ item limit is redundant unless the two mechanisms govern <em>different variables</em>. There are exactly two ways a gravitational self-collapse lifetime ($\tau \approx \hbar / E_G$) can interface with theta–gamma working memory, and <strong>they are mutually exclusive</strong>:</p>
                 <ul>
@@ -262,23 +272,23 @@
                 </ul>
                 <h3>The arithmetic</h3>
                 <p>With that foundation stated, take the lifetime criterion (Penrose, 1994, 1996; Hameroff &amp; Penrose, 2014):</p>
-                <p style="text-align:center">$$ \tau \approx \frac{\hbar}{E_G} $$</p>
+                <p class="math-display">$$ \tau \approx \frac{\hbar}{E_G} $$</p>
                 <p>where $\hbar \approx 1.055 \times 10^{-34}\text{ J}\cdot\text{s}$. The units are consistent: joule-seconds divided by joules yields seconds.</p>
                 <p>For a target window of $\tau = 25\text{ ms}$, the gravitational self-energy required across the superposed ensemble is:</p>
-                <p style="text-align:center">$$ E_G = \frac{\hbar}{\tau} \approx \frac{1.055 \times 10^{-34}\text{ J}\cdot\text{s}}{0.025\text{ s}} \approx 4.2 \times 10^{-33}\text{ J} $$</p>
+                <p class="math-display">$$ E_G = \frac{\hbar}{\tau} \approx \frac{1.055 \times 10^{-34}\text{ J}\cdot\text{s}}{0.025\text{ s}} \approx 4.2 \times 10^{-33}\text{ J} $$</p>
                 <p>Using a per-tubulin self-energy in the range implied by Hameroff and Penrose's (2014) nuclear-displacement estimate ($e_{\text{tub}} \approx 2 \times 10^{-43}\text{ J}$ to $10^{-42}\text{ J}$ per coherently displaced $110\text{ kDa}$ dimer), reaching $E_G \approx 4.2 \times 10^{-33}\text{ J}$ requires roughly:</p>
-                <p style="text-align:center">$$ N_{\text{tub}}(\tau = 25\text{ ms}) \sim 4 \times 10^{9}\text{ to }2 \times 10^{10}\text{ coherently coupled tubulins} $$</p>
+                <p class="math-display">$$ N_{\text{tub}}(\tau = 25\text{ ms}) \sim 4 \times 10^{9}\text{ to }2 \times 10^{10}\text{ coherently coupled tubulins} $$</p>
                 <p>How many neurons that represents depends on two numbers that are not known. With $\sim 10^{9}$ tubulins per large pyramidal neuron and a coherent participation fraction of $0.01\%\text{–}0.1\%$, $10^{10}$ tubulins corresponds to $10^{4}\text{–}10^{5}$ neurons; with $10^{8}$ tubulins per neuron the same fractions give $10^{5}\text{–}10^{6}$. The agreement between the lower figure and the size of a sparse cortical assembly is therefore <strong>a choice of parameter, not a result</strong>.</p>
                 <h3>The scaling sketch</h3>
                 <p>Suppose an organism holds $k$ spatially distinct assemblies (one per chunk) in simultaneous unresolved superposition. If the joint state is a <strong>single two-branch superposition entangled across all $k$ assemblies</strong>, the relevant mass-difference distribution is the sum of the $k$ local differences. Each local difference carries zero net mass, so cross-terms between assemblies separated by macroscopic distances are negligible against intra-assembly self-energy, and the self-energies add approximately linearly:</p>
-                <p style="text-align:center">$$ E_G(k) \approx k \cdot E_G^{(1)} \implies \tau(k) \approx \frac{\hbar}{E_G(k)} \approx \frac{\tau_1}{k} $$</p>
+                <p class="math-display">$$ E_G(k) \approx k \cdot E_G^{(1)} \implies \tau(k) \approx \frac{\hbar}{E_G(k)} \approx \frac{\tau_1}{k} $$</p>
                 <p>Add two further suppositions:</p>
                 <ol>
                 <li><strong>A per-item signal floor.</strong> One minimally viable cortical symbol requires an assembly large enough that its post-collapse axonal readout clears thermal synaptic background — taken here as a single-item lifetime $\tau_1 \approx 120\text{–}150\text{ ms}$, corresponding to $N_1 \sim 10^9\text{–}4 \times 10^9$ tubulins at the per-tubulin energies above.</li>
                 <li><strong>A conduction requirement.</strong> Global relational binding needs the joint state to survive at least one trans-cortical conduction and recurrent phase-locking delay, $\tau_{\text{cond}} \approx 10\text{–}25\text{ ms}$.</li>
                 </ol>
                 <p>Joint binding then fails once $\tau(k) < \tau_{\text{cond}}$, giving a ceiling:</p>
-                <p style="text-align:center">$$ k_{\max} \approx \frac{\tau_1}{\tau_{\text{cond}}} $$</p>
+                <p class="math-display">$$ k_{\max} \approx \frac{\tau_1}{\tau_{\text{cond}}} $$</p>
                 <p>With $\tau_1 = 125\text{ ms}$, loading $k = 4\text{–}5$ assemblies shortens the lifetime to $\tau \approx 25\text{–}31\text{ ms}$, about one gamma cycle; loading $k = 15\text{–}30$ shortens it to $4\text{–}8\text{ ms}$, below any plausible $\tau_{\text{cond}}$, so local patches would self-collapse independently before distant assemblies could exchange a single phase-locking volley. Chunking escapes the ceiling by encoding an entire relational tree inside <em>one</em> invariant assembly ($k = 1$).</p>
                 <h3>Six assumptions this sketch cannot discharge</h3>
                 <p>The sketch above is <strong>parameter-tuned</strong>. Two of its inputs were chosen to land near the observed capacity, and six of its premises would each need an independent argument. Stating them plainly is the only way the sketch earns any standing at all.</p>

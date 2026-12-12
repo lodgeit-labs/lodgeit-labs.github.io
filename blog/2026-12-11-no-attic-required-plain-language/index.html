@@ -57,6 +57,16 @@
         }
 
         .prose-lodgeit { color: #cbd5e1; }
+        /* MathJax + Tailwind preflight fix.
+           Tailwind preflight ships `svg{display:block}`; MathJax v3 defines no
+           display rule for an inline container, so an inline mjx-container ends up
+           holding a block svg and the line box splits around every formula.
+           Restore inline flow. Do not set vertical-align here: MathJax writes
+           svg.style.verticalAlign at runtime and owns baseline alignment. */
+        .prose-lodgeit mjx-container { display: inline-block; }
+        .prose-lodgeit mjx-container > svg { display: inline-block; }
+        .prose-lodgeit mjx-container[display="true"] { display: block; }
+        .prose-lodgeit .math-display { text-align: center; overflow-x: auto; overflow-y: hidden; }
         .prose-lodgeit h2 {
             color: #ffffff;
             font-size: 1.875rem;
