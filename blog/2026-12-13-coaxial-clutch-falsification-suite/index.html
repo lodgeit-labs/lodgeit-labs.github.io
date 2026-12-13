@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The coaxial clutch — an empirical falsification suite | LodgeiT.org</title>
+    <meta name="description" content="Five experiments that could kill the coaxial-clutch thesis, four of which can falsify it and one of which probably already breaks a load-bearing piece.">
+
+    <meta property="og:title" content="The coaxial clutch — an empirical falsification suite">
+    <meta property="og:description" content="Five experiments that could kill the coaxial-clutch thesis, four of which can falsify it and one of which probably already breaks a load-bearing piece.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://lodgeit.org/blog/2026-12-13-coaxial-clutch-falsification-suite/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lodgeit: { blue: '#0066FF', light: '#4D94FF', dark: '#004CCC' },
+                        obsidian: '#0a0f1a',
+                        slate: { 850: '#151e2e', 900: '#0f172a', 950: '#0b1120' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(0, 102, 255, 0.4)',
+                        'glow': '0 0 40px rgba(0, 102, 255, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- MathJax for LaTeX notation -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+    <style>
+        body { background-color: #0a0f1a; color: #e2e8f0; }
+        .gradient-text {
+            background: linear-gradient(to right, #ffffff, #4D94FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .prose-lodgeit { color: #cbd5e1; }
+        /* MathJax + Tailwind preflight fix.
+           Tailwind preflight ships `svg{display:block}`; MathJax v3 defines no
+           display rule for an inline container, so an inline mjx-container ends up
+           holding a block svg and the line box splits around every formula.
+           Restore inline flow. Do not set vertical-align here: MathJax writes
+           svg.style.verticalAlign at runtime and owns baseline alignment. */
+        .prose-lodgeit mjx-container { display: inline-block; }
+        .prose-lodgeit mjx-container > svg { display: inline-block; }
+        .prose-lodgeit mjx-container[display="true"] { display: block; }
+        .prose-lodgeit .math-display { text-align: center; overflow-x: auto; overflow-y: hidden; }
+        .prose-lodgeit h2 {
+            color: #ffffff;
+            font-size: 1.875rem;
+            line-height: 2.25rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            border-top: 1px solid rgba(30, 41, 59, 0.5);
+            padding-top: 2.5rem;
+        }
+        .prose-lodgeit h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+        .prose-lodgeit h3 {
+            color: #ffffff;
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .prose-lodgeit p {
+            font-size: 1.0625rem;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+        }
+        .prose-lodgeit ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .prose-lodgeit ol {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .prose-lodgeit li {
+            margin-bottom: 0.5rem;
+            font-size: 1.0625rem;
+            line-height: 1.7;
+        }
+        .prose-lodgeit strong { color: #ffffff; font-weight: 600; }
+        .prose-lodgeit em { color: #4D94FF; font-style: normal; }
+        .prose-lodgeit a { color: #4D94FF; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        .prose-lodgeit a:hover { color: #ffffff; }
+        .prose-lodgeit code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            color: #4D94FF;
+            background-color: rgba(77, 148, 255, 0.08);
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+        }
+        .prose-lodgeit blockquote {
+            border-left: 3px solid #0066FF;
+            padding-left: 1.25rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #94a3b8;
+        }
+        .prose-lodgeit table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+        }
+        .prose-lodgeit th, .prose-lodgeit td {
+            border: 1px solid rgba(30, 41, 59, 0.8);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+        .prose-lodgeit th { color: #ffffff; background-color: rgba(77, 148, 255, 0.06); font-weight: 600; }
+        .prose-lodgeit .table-wrap { overflow-x: auto; }
+
+        .pull-card {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.08), rgba(77, 148, 255, 0.02));
+            border: 1px solid rgba(77, 148, 255, 0.25);
+            border-radius: 1rem;
+            padding: 1.75rem 2rem;
+            margin: 2rem 0;
+        }
+        .pull-card p:last-child { margin-bottom: 0; }
+    </style>
+</head>
+<body class="font-sans antialiased grid-bg selection:bg-lodgeit-blue selection:text-white min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-obsidian/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-3">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-8 w-auto">
+                <span class="text-lodgeit-light font-mono text-sm font-bold tracking-tight mt-1">.ORG</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+                <a href="/scene-protocol/" class="hover:text-white transition">Scene Protocol</a>
+                <a href="/#discipline" class="hover:text-white transition">Discipline</a>
+                <a href="/#ecosystem" class="hover:text-white transition">Ecosystem</a>
+                <a href="/blog/" class="hover:text-white transition">Blog</a>
+                <a href="/bounties/" class="hover:text-white transition">Bounties</a>
+                <a href="https://github.com/lodgeit-labs" target="_blank" class="hover:text-white transition">GitHub Organization</a>
+                <a href="https://lodgeit.net.au" target="_blank" class="hover:text-white transition">LodgeiT Commercial</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- Article -->
+        <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+
+            <!-- Breadcrumb -->
+            <p class="mb-8">
+                <a href="/blog/" class="text-slate-500 hover:text-white font-mono text-xs uppercase tracking-widest transition">&larr; Blog</a>
+            </p>
+
+            <!-- Meta -->
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+                <span class="text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Research</span>
+                <span class="text-slate-500 font-mono text-xs">2026-12-13</span>
+                <span class="text-slate-500 font-mono text-xs">&middot; ~22 min read</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
+                <span class="gradient-text">The coaxial clutch</span> &mdash; an empirical falsification suite
+            </h1>
+
+            <!-- Series nav -->
+            <div class="rounded-xl border border-blue-500/25 bg-lodgeit-blue/5 px-5 py-4 mb-8 font-mono text-xs text-slate-400 leading-relaxed">
+                <span class="text-white font-bold">Series &mdash; No attic required.</span>
+                <span class="text-slate-600">&middot;</span> <a href="/blog/2026-12-11-no-attic-required-plain-language/" class="text-lodgeit-light hover:text-white">Plain-language version</a> &middot; <a href="/blog/2026-12-11-the-coaxial-clutch/" class="text-lodgeit-light hover:text-white">Part I: the argument</a> &middot; <a href="/blog/2026-12-11-cytoskeletal-clutch-conjecture/" class="text-lodgeit-light hover:text-white">Part II: the biophysical conjecture</a> &middot; <strong class="text-white">Part III: the falsification suite</strong> (you are here)
+            </div>
+
+            <div class="prose-lodgeit">
+
+                <p><em><a href="/blog/2026-12-11-the-coaxial-clutch/">Part I</a> argued that organisms and minds avoid brute-force search not by querying a Platonic attic but through symmetries instantiated</em> in rebus <em>— in the dispositions of actual matter — and that a register too narrow to hold raw microstate forces compression onto invariants. <a href="/blog/2026-12-11-cytoskeletal-clutch-conjecture/">Part II</a> took the obvious next step, asked whether cytoskeletal physics sets the width of that register, and concluded against itself: the scaling that produces a small-integer ceiling is parameter-tuned, resting on six assumptions none of which has been discharged. This part stops arguing. Below are five experimental discriminators. Four of them can kill the thesis. One of them — the cheapest — may have killed a load-bearing piece of Part II already.</em></p>
+                <p><em>As at 13 December 2026. <strong>Epistemic status:</strong> experimental design, not results. Three of the five protocols require facilities we do not have, and are published as specifications for laboratories that do. Where a prediction is quantitative, the number is a commitment, not an illustration.</em></p>
+                <blockquote>
+                <p><strong>In plain terms</strong></p>
+                <ul>
+                <li>Parts I and II made a claim: narrow working memory is not a defect but a compression device, and living tissue may implement it with a two-layer electromechanical fabric.</li>
+                <li>A claim that cannot fail is not science. This part specifies what would have to be observed for the claim to be wrong.</li>
+                <li>One observation already cuts against it. Honeybees, crows and humans all cap out at three or four tracked items, across five orders of magnitude of brain size. If signal travel time set the ceiling, those numbers could not match.</li>
+                <li>Four of the five experiments are, we think, worth a laboratory's time. The fifth is not, and we say why rather than quietly dropping it.</li>
+                </ul>
+                </blockquote>
+                <hr />
+                <h2>1. What survived Parts I and II, and what did not</h2>
+                <p>Part I's structural claim stands independent of any biophysics. When a state space $X$ carries a symmetry group $G$ and the dynamics are $G$-equivariant, trajectories project onto the quotient $X/G$ without loss of predictive closure. A register bounded below the raw observable dimension $M$ but at or above the minimal sufficient invariant dimension $d^{*}$ cannot carry raw state forward and must therefore discover the projection. That is an architectural claim about any sequential agent, biological or silicon, and Experiment 1 tests it directly.</p>
+                <p>Part II's biophysical claim did not fare as well. The gravitational scaling $\tau(k) \approx \tau_{1}/k$ reproduces a small-integer ceiling only by tuning the single-item lifetime $\tau_{1}$ and the coherent tubulin participation fraction, and it requires a joint entangled state across $k$ assemblies rather than $k$ independent product states — for independent products, $E_{G}$ does not scale with $k$ at all and the ceiling evaporates. We said so in Part II and repeat it here, because what follows must not be read as building on a settled foundation.</p>
+                <p>There is also a datum that neither part confronted squarely, and it is the most informative single fact in this literature.</p>
+                <h3>1.1 The cross-species invariant, and what it costs us</h3>
+                <p>Active tracking of discrete items saturates near $k \approx 3\text{–}4$ in honeybees, in zebrafish, in cephalopods, in corvids, and in humans. Carrion crows reach that ceiling in the nidopallium caudolaterale, a nuclear structure with no layered cortex at all (Balakhonov &amp; Rose, 2017; Hahn et al., 2021). The span across those taxa covers roughly five orders of magnitude in neuron count and in physical brain dimension — from a milligram of insect neuropil to fourteen hundred grams of human cortex.</p>
+                <p>Any model in which the ceiling is set by a <em>distance-dependent</em> quantity has to explain that. Part II's Hypothesis B proposed exactly such a model: $k_{\max} \approx \tau_{1}/\tau_{\mathrm{cond}}$, where $\tau_{\mathrm{cond}}$ is trans-cortical conduction and phase-locking delay. Conduction delay scales with path length. A honeybee's longest intra-brain path is sub-millimetre; a human frontoparietal path is tens of centimetres. If $\tau_{\mathrm{cond}}$ set the ceiling, the two could not both land near four.</p>
+                <p><strong>We therefore record, before any experiment is run, that the cross-species invariant counts against Part II's Hypothesis B.</strong> The conduction-pinch version of the gravitational account is in serious trouble on evidence already in the literature. Experiment 4 tests the same dependence within our own species, where path length varies measurably between individuals, and it is the cheapest discriminator in the suite for that reason. If capacity turns out to be invariant to conduction delay within humans as well, Hypothesis B is finished and the surviving candidate is local — resonance, phase-coding precision, or gating, not travel time.</p>
+                <p>That leaves the central physical question of this part in a more honest form than Part II posed it:</p>
+                <blockquote>
+                <p>How does living matter hold $k \approx 4$ competing constraints at once, settle them into a single committed state, clear the register without carrying drift forward, and reuse the same material for morphogenetic repair on a timescale a million times slower?</p>
+                </blockquote>
+                <hr />
+                <h2>2. The architecture under test</h2>
+                <p>The proposal is a two-layer coupled fabric. An outer bioelectric envelope — resting membrane potential $V_{\mathrm{mem}}$, gap-junction coupling, and the slow spatial patterning Levin's laboratory has mapped in some detail — carries boundary conditions and long-range positional information. An inner cytoskeletal lattice carries mechanical load as a tensegrity structure, and, on the stronger reading, acts as a periodic dielectric and phononic medium whose $8\text{ nm}$ tubulin dimer spacing supports collective modes.</p>
+                <p>The weak reading of this architecture is uncontroversial and well supported: microtubules bear compressive load against actomyosin tension, they traffic the channels that set $V_{\mathrm{mem}}$, and mechanical state and electrical state are therefore coupled by ordinary cell biology. <strong>The weak reading is sufficient for Experiments 2 and 3.</strong> The strong reading — that the lattice supports collective excitations with functional lifetimes relevant to computation — is the one Part II could not support, and only Experiment 4's Part B bears on it even indirectly.</p>
+                <h3>2.1 Three orthodoxies, stated fairly</h3>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th></th>
+                <th>Locus of control</th>
+                <th>What it predicts about anaesthesia</th>
+                <th>What would embarrass it</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><strong>Outer-membrane (Levin)</strong></td>
+                <td>$V_{\mathrm{mem}}$ patterns and gap-junction networks carry the morphogenetic and cognitive setpoint; cytoskeleton is scaffolding and transport</td>
+                <td>Impairment tracks disruption of membrane potential and junctional coupling</td>
+                <td>Impairment with $V_{\mathrm{mem}}$ and coupling demonstrably intact, inside stated detection bounds</td>
+                </tr>
+                <tr>
+                <td><strong>Intraneuronal (Hameroff)</strong></td>
+                <td>Collective states in the tubulin lattice do the computational work; membranes carry the result</td>
+                <td>Anaesthetics act at hydrophobic sites in tubulin; membrane targets are secondary</td>
+                <td>A selective membrane-target cocktail reproducing the full deficit with no cytoskeletal action</td>
+                </tr>
+                <tr>
+                <td><strong>Substrate-independent (Bach)</strong></td>
+                <td>Control is a software pattern over a tamed substrate; the biophysics is implementation detail</td>
+                <td>Anaesthesia is one of many ways to break a substrate; nothing specific follows</td>
+                <td>A capacity ceiling that is invariant across substrates but <em>not</em> derivable from the task, implying a physical rather than computational bound</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>We hold no brief for any of the three. Experiments 2 and 3 are constructed so that the membrane orthodoxy wins by default — it is the null hypothesis, and the burden is on the cytoskeletal claim to displace it.</p>
+                <h3>2.2 On naming things</h3>
+                <p>Two editorial notes, because this is written for scientists and the alternative is worse.</p>
+                <p>First, the arbitration function described in Part I — holding competing options offline, settling them, then committing — is functionally adjacent to <strong>global workspace theory</strong> (Baars; Dehaene and colleagues). We are not going to avoid the term. A reader who knows that literature will ask how this differs, and the answer belongs in the open: global workspace models are largely agnostic about <em>why</em> the workspace is narrow, treating capacity as an empirical parameter, whereas the claim here is that narrowness is load-bearing and that its width should be derivable from the task's invariant structure. That is a real difference, and it is testable in Experiment 1. Suppressing the comparison would only make a reviewer find it unaided.</p>
+                <p>Second, Experiment 5 below involves nested binaural acoustic drive. The waveform resembles protocols marketed commercially under the Hemi-Sync trademark, and that lineage is stated here rather than scrubbed. Concealing a method's provenance behind unfamiliar vocabulary is not a terminology upgrade; it is the kind of thing that, once noticed, retroactively discredits the four experiments that did not need it.</p>
+                <hr />
+                <h2>3. Experiment 1 — The quotient-compression benchmark</h2>
+                <h3>(a) Mechanism tested</h3>
+                <p>Whether a bounded register forces discovery of a task's invariant structure, or merely truncates. The claim is that <strong>a narrow register alone does nothing</strong>; it is the conjunction of a hard periodic wipe and a hard algebraic gate that converts narrowness into compression. A soft self-check — asking the model to verify its own arithmetic — should not substitute, because it inherits the same error distribution it is meant to catch.</p>
+                <h3>(b) Protocol and orthogonal controls</h3>
+                <p>A $2 \times 2 \times k$ factorial over $T = 1{,}000$ sequential transitions on a noisy non-abelian group-structured ledger.</p>
+                <ul>
+                <li><strong>Factor A — register regime.</strong> Unwiped growing transcript versus hard periodic full-transcript wipe at every period boundary, with only the register passing forward.</li>
+                <li><strong>Factor B — verification.</strong> Soft probabilistic self-check (the model re-reads and attests) versus hard algebraic conservation gate (external deterministic parity and roll-forward check, with single-period re-extraction on failure).</li>
+                <li><strong>Factor C — register width</strong> $k \in \{2, 4, 8, 16, 64\}$, slots strictly typed as one key plus one bounded integer or enum, with digit-packing rejected by parser.</li>
+                </ul>
+                <p>Evaluation is zero-shot out-of-distribution: the same group structure under a token permutation never seen in-context, so that surface memorisation transfers nothing and only the recovered invariant does.</p>
+                <p><strong>The correction to the original specification.</strong> The brief this paper was built from predicted a transfer peak at $k \in [3,5]$. <strong>That prediction is unmotivated and we do not make it.</strong> For an arbitrary task the peak sits at $d^{*}$ — the task's minimal sufficient invariant dimension — and $d^{*}$ is a property of the group you chose, not a universal constant. Build the ledger over a group whose quotient needs seven generators and the peak lands at seven. Predicting four for a generic benchmark smuggles the human working-memory number into a software experiment where it has no standing, and a reviewer will say so.</p>
+                <p>What the experiment can honestly claim is the <em>shape</em>, not the location. So: <strong>$d^{*}$ is derived on paper from the chosen group before any run, pre-registered, and the prediction is indexed to it.</strong> We suggest constructing the task at $d^{*} = 4$ — not because four is special, but because it permits direct comparison with the biological arms, and the comparison is only legitimate if the derivation is published alongside.</p>
+                <h3>(c) Primary readouts</h3>
+                <p>Out-of-distribution exact-match accuracy at $T = 1{,}000$; trajectory validity as a function of horizon; and an invariant-recovery probe regressing the agent's self-chosen slot contents onto the ground-truth quotient coordinates, with decoding accuracy reported separately for any discrete slot.</p>
+                <h3>(d) Falsification verdict</h3>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Observation</th>
+                <th>Verdict</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Accuracy rises monotonically with $k$ and saturates</td>
+                <td><strong>Thesis dies.</strong> The register is a truncation bottleneck and nothing more; wider is simply better.</td>
+                </tr>
+                <tr>
+                <td>Gated-and-wide matches gated-and-narrow at every horizon</td>
+                <td><strong>Thesis dies.</strong> The verifier does all the work and bounded memory is a cost saving, not a compression device.</td>
+                </tr>
+                <tr>
+                <td>Inverted U peaking at $d^{*}$, present only under hard wipe <em>and</em> hard gate</td>
+                <td><strong>Thesis survives this round.</strong> Narrowness does independent work, but only in conjunction.</td>
+                </tr>
+                <tr>
+                <td>Inverted U appears under soft self-check too</td>
+                <td>Partial. Compression is real but external algebraic verification is not required for it.</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>The third row is the only result that supports the architecture, and note that it requires the interaction, not a main effect. A main effect of $k$ alone would be consistent with ordinary context dilution, which is already well documented and needs no new theory.</p>
+                <hr />
+                <h2>4. Experiment 2 — Pre-neural morphogenetic repair in <em>Xenopus</em></h2>
+                <h3>(a) Mechanism tested</h3>
+                <p>Whether the same two-layer fabric operates where there is no nervous system at all. <em>Xenopus laevis</em> tadpoles with scrambled craniofacial arrangements normalise landmark position over subsequent development (Vandenberg, Adams &amp; Levin, 2012), and that correction proceeds in pre-metamorphic animals through thyroid-hormone-independent tissue remodelling (Pinet, Deolankar, Leung &amp; McLaughlin, 2019). The question is whether an anaesthetic can stall that geometric repair while the outer bioelectric layer remains demonstrably intact — the clutch slipping while the engine still turns.</p>
+                <h3>(b) Protocol and orthogonal controls</h3>
+                <p>Six arms, not five. The brief specified isoflurane <em>or</em> sevoflurane as the anaesthetic contrast; <strong>both are GABAergic volatiles, so running them against each other discriminates nothing.</strong> The point of a second anaesthetic is to break the GABA$_{\mathrm{A}}$ dependency, which requires an agent that does not act there.</p>
+                <ol>
+                <li><strong>Vehicle baseline.</strong></li>
+                <li><strong>Isoflurane</strong> — GABA$_{\mathrm{A}}$ potentiation, $\text{K}_{2\mathrm{P}}$ activation, NMDA inhibition; predicted downward shift of the tubulin collective mode near $613\text{ THz}$ in the Craddock et al. (2017) simulations.</li>
+                <li><strong>Xenon</strong> — NMDA inhibition and $\text{K}_{2\mathrm{P}}$ activation with little GABA$_{\mathrm{A}}$ potentiation. <strong>Agreement between arms 2 and 3 is what excludes a purely GABAergic route.</strong> Requires pressurised closed delivery.</li>
+                <li><strong>F6 (1,2-dichlorohexafluorocyclobutane)</strong> — lipid-matched non-immobiliser; predicted <em>upward</em> mode shift, opposite in sign to the anaesthetics.</li>
+                <li><strong>Perfluoropentane</strong> — a second, structurally unrelated non-immobiliser. F6 is not inert: it produces amnesia below its predicted immobilising concentration, convulsions above it, and potentiates $\alpha_{5}$-containing GABA$_{\mathrm{A}}$ receptors. A single non-immobiliser arm cannot distinguish "no tubulin action" from "F6's own receptor profile". Very low aqueous solubility makes verified tissue exposure the main technical risk here.</li>
+                <li><strong>Membrane phenocopy</strong> — GABA$_{\mathrm{A}}$ positive allosteric modulator plus a TREK-1 two-pore $\text{K}^{+}$ opener, dosed to match isoflurane's membrane profile without tubulin binding. <strong>This is the decisive classical control.</strong> If it reproduces the arrest, the membrane orthodoxy wins outright.</li>
+                <li><strong>Rescue cross</strong> — isoflurane plus nanomolar epothilone B, at a concentration verified in advance to show zero main effect on mitotic index, polymerisation velocity, or baseline convergence rate.</li>
+                </ol>
+                <p><strong>Dosing.</strong> The brief specified "sub-lethal clinical MAC". MAC is a mammalian immobility endpoint and does not transfer to tadpoles. Dose instead as a fraction of an <strong>in-house tadpole loss-of-righting-reflex $\mathrm{EC}_{50}$</strong>, measured at the same stage and facility, with non-immobilisers at the matched fraction of their Meyer–Overton-predicted value. Bath and headspace concentrations verified by gas chromatography in sealed chambers throughout; terminal tissue concentrations in a subset.</p>
+                <p><strong>Window.</strong> The brief specified tailbud to stage 45. That is roughly four days post-fertilisation, and the founding characterisation tracked correction over far longer. Run a convergence-rate pilot first to find the shortest pre-metamorphic interval over which the trajectory is measurable above landmark-digitisation noise, and deliver exposure in intermittent daily blocks. If no such interval exists, this assay is the wrong one and should be abandoned rather than stretched.</p>
+                <p><strong>Every compound is also given to unperturbed animals</strong> on the identical schedule, so that impaired <em>correction</em> is separable from impaired <em>development</em>.</p>
+                <h3>(c) Primary readouts</h3>
+                <p>Rate of decline in Procrustes distance to a stage-matched unperturbed consensus, scored blind. Paired DiBAC$_4$(3) voltage imaging and GCaMP6s calcium imaging. Gap-junction coupling by dye transfer and FRAP recovery. EB3 comet velocity and phospho-histone H3 as cytoskeletal and mitotic covariates.</p>
+                <p><strong>The null claims carry detection floors.</strong> The whole prediction rests on $V_{\mathrm{mem}}$ gradients <em>persisting</em> under isoflurane, and a null is only informative if the assay could have detected a change. Each measure therefore carries a positive control — a threshold dose of a known gap-junction blocker, a depolarising agent, a polymerisation inhibitor — and a pre-specified equivalence bound. Voltage-sensitive dye imaging does not resolve shifts of a few millivolts; that floor is reported alongside every claim of invariance.</p>
+                <h3>Prediction</h3>
+                <p>Isoflurane and xenon both stall geometric repair in proportion to verified dose while outer $V_{\mathrm{mem}}$ patterning and junctional coupling remain inside equivalence bounds. F6, perfluoropentane and the membrane phenocopy permit normal repair. Epothilone B right-shifts the isoflurane arrest curve.</p>
+                <h3>(d) Falsification verdict</h3>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Observation</th>
+                <th>Verdict</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Membrane phenocopy reproduces the arrest</td>
+                <td><strong>Thesis dies.</strong> Classical targets suffice.</td>
+                </tr>
+                <tr>
+                <td>Isoflurane and xenon diverge</td>
+                <td><strong>Thesis dies.</strong> The effect is agent-specific, not anaesthetic-class.</td>
+                </tr>
+                <tr>
+                <td>Arrest appears only alongside $V_{\mathrm{mem}}$ or coupling changes outside bounds</td>
+                <td><strong>Thesis dies.</strong> Ordinary bioelectric disruption.</td>
+                </tr>
+                <tr>
+                <td>F6 or perfluoropentane arrests repair at verified tissue exposure</td>
+                <td><strong>Thesis dies.</strong> Lipid partitioning, not target binding.</td>
+                </tr>
+                <tr>
+                <td>Epothilone B fails to right-shift at a sub-antimitotic dose</td>
+                <td><strong>Thesis dies.</strong></td>
+                </tr>
+                <tr>
+                <td>Full predicted pattern</td>
+                <td>Establishes a receptor-independent, microtubule-dependent contribution to morphogenetic error-correction. <strong>Nothing about coherence, collapse, or $\tau(k)$.</strong></td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>That last row is the ceiling on what this experiment can deliver, and it is worth stating plainly: rescue by a microtubule stabiliser narrows the mechanism to <em>microtubule-dependent</em>. It does not identify dipole dynamics, because stabilising the lattice also alters anchoring and trafficking of the very channels the membrane orthodoxy cares about.</p>
+                <hr />
+                <h2>5. Experiment 3 — Population topology under graded anaesthesia</h2>
+                <h3>(a) Mechanism tested</h3>
+                <p>Whether anaesthesia dismantles <strong>global population structure</strong> before it silences individual neurons — and whether a microtubule stabiliser delays that dismantling.</p>
+                <p>This is the experiment whose framing we have changed most from the brief, and the change matters. Gardner and colleagues (2022) demonstrated, using persistent cohomology on Vietoris–Rips filtrations of grid-cell population activity, that medial entorhinal grid modules occupy a toroidal manifold with Betti numbers $(b_{0}, b_{1}, b_{2}) = (1, 2, 1)$. That result is real, replicated in the sense that the method is now standard, and it is the correct tool here.</p>
+                <p><strong>But a grid-cell torus is a spatial-coding manifold.</strong> Its toroidal topology reflects the periodicity of spatial tuning, not a working-memory register and not a clutch. Observing that it tears under anaesthesia does not evidence the coaxial architecture, and we will not claim that it does. What it evidences — which is independently valuable and sufficient to justify the experiment — is a <strong>dissociation between levels of organisation</strong>: that the quantity which fails at loss of consciousness is global and relational rather than local and rate-based. Part I's whole argument is that relational structure is where the content lives. A demonstration that relational structure is also what anaesthesia destroys, while the units keep firing, is a direct test of that framing even though it says nothing about $k$.</p>
+                <p>The mPFC extension in the brief is exploratory. No toroidal manifold is established there, and applying a method validated on MEC to a region with no known topology is hypothesis-generating at best. We retain it, labelled as such.</p>
+                <h3>(b) Protocol and orthogonal controls</h3>
+                <p>High-density Neuropixels recording, $300+$ simultaneously isolated units in rat MEC grid modules, with mPFC as an exploratory second target. Graded isoflurane titration from $0.2\times$ to $1.0\times$ the loss-of-righting-reflex concentration, against F6 at matched lipid partitioning and against epothilone B pre-treatment plus isoflurane.</p>
+                <p>The epothilone B dose and route should follow the published rodent protocol that reported delayed anaesthetic induction (Khan et al., 2024). <strong>We have not independently verified the dosing figure quoted in the source brief and it should be read from the paper before use, not from this one.</strong></p>
+                <p>Controls: the F6 arm establishes that lipid partitioning at matched concentration does not tear the manifold. A pure synaptic comparator — a benzodiazepine at equisedative dose — should be added, because without it a topological tear is attributable to loss of consciousness by any route rather than to anything cytoskeletal.</p>
+                <h3>(c) Primary readouts</h3>
+                <p>Betti barcodes $(b_{0}, b_{1}, b_{2})$ across the titration, with persistence-lifetime thresholds pre-registered. Single-unit firing rates and pairwise correlations over the same window. Time-resolved onset latency of topological change relative to behavioural loss of righting.</p>
+                <h3>(d) Falsification verdict</h3>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Observation</th>
+                <th>Verdict</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Firing rates and topology degrade together, proportionally</td>
+                <td>Null. Anaesthesia suppresses activity; nothing specific to structure.</td>
+                </tr>
+                <tr>
+                <td>Topology tears abruptly while rates drop under $20\%$</td>
+                <td><strong>Supports the levels-dissociation claim.</strong> Relational structure fails first.</td>
+                </tr>
+                <tr>
+                <td>F6 at matched partitioning also tears the torus</td>
+                <td>Lipid effect; cytoskeletal reading dies.</td>
+                </tr>
+                <tr>
+                <td>Benzodiazepine comparator tears it identically</td>
+                <td>Tear is a correlate of unconsciousness generally, not of cytoskeletal action.</td>
+                </tr>
+                <tr>
+                <td>Epothilone B delays tearing <em>and</em> loss of righting together</td>
+                <td>Consistent, but confounded — the stabiliser may simply be delaying anaesthetic onset systemically.</td>
+                </tr>
+                <tr>
+                <td>Epothilone B delays tearing <em>more</em> than it delays righting loss</td>
+                <td>The only result that separates structural protection from pharmacokinetic delay.</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>That final row is the one to power for. The brief's prediction — that epothilone B "delays topological tearing alongside LORR" — is the <em>confounded</em> version, and as stated it would not discriminate.</p>
+                <hr />
+                <h2>6. Experiment 4 — Human capacity against conduction delay</h2>
+                <p>This is the strongest discriminator in the suite, the cheapest to run, and the one most likely to return a negative. It should be run first.</p>
+                <h3>(a) Mechanism tested</h3>
+                <p><strong>Part A</strong> asks whether individual working-memory capacity depends on axonal conduction delay, as Part II's Hypothesis B requires, or is invariant to it and tracks local phase-coding precision instead.</p>
+                <p><strong>Part B</strong> asks whether a sub-hypnotic volatile anaesthetic compresses the capacity ceiling itself, or instead degrades the <em>gate</em> that keeps distractors out of an unchanged ceiling. These are different failure modes with different signatures, and the existing literature does not separate them.</p>
+                <h3>(b) Protocol and orthogonal controls</h3>
+                <p><strong>Part A.</strong> $N = 80$, diffusion imaging plus 64-channel EEG or MEG. Estimate frontoparietal conduction delay $\Delta t_{\mathrm{axon}}$ from superior longitudinal fasciculus path length and g-ratio. Measure individual $\gamma/\theta$ frequency ratio and theta–gamma phase-amplitude coupling precision during load. Regress capacity $k$ on both, with the competing models pre-registered as distinct coefficient patterns.</p>
+                <p><strong>Part B.</strong> Within-subject double-blind crossover: placebo; $0.25$ MAC awake sevoflurane; and equisedative low-dose midazolam as a <strong>pure synaptic GABA$_{\mathrm{A}}$ control</strong>. Lateralised change-detection with contralateral delay activity measured across set sizes one to six (Vogel &amp; Machizawa, 2004), plus a colour-cued distractor-intrusion condition indexing gate leakage.</p>
+                <p>Awake sub-MAC volatile administration in humans requires anaesthesiology supervision and the corresponding ethics approval; this is not a protocol for a psychology laboratory alone.</p>
+                <h3>(c) Primary readouts</h3>
+                <p>Part A: partial regression coefficients for $\Delta t_{\mathrm{axon}}$ and for PAC precision against capacity, with the full model pre-registered. Part B: the CDA asymptotic plateau level and the set size at which it saturates; distractor intrusion rate at fixed load.</p>
+                <h3>(d) Falsification verdict</h3>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Observation</th>
+                <th>Verdict</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Capacity scales inversely with $\Delta t_{\mathrm{axon}}$</td>
+                <td>Hypothesis B survives within species — though it still owes an explanation of the honeybee.</td>
+                </tr>
+                <tr>
+                <td>Capacity invariant to $\Delta t_{\mathrm{axon}}$, tracks PAC precision</td>
+                <td><strong>Part II's Hypothesis B is finished.</strong> The ceiling is local, not a travel-time pinch.</td>
+                </tr>
+                <tr>
+                <td>CDA plateau drops from $\approx 4$ to $\approx 2.5$ under sevoflurane, intrusion rate unchanged</td>
+                <td>Resonator-mode compression: the ceiling itself narrows.</td>
+                </tr>
+                <tr>
+                <td>CDA plateau unchanged, intrusion rate rises</td>
+                <td>Gate leakage: the register is intact and the filter fails.</td>
+                </tr>
+                <tr>
+                <td>Midazolam reproduces the sevoflurane pattern</td>
+                <td>Both are sedation; no volatile-specific mechanism.</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>Note the asymmetry. The second row kills a published claim of our own, and we expect it: the cross-species invariant in §1.1 already points that way. Publishing the predicted refutation of one's own prior position before the data arrive is the only way the rest of this suite is worth reading.</p>
+                <hr />
+                <h2>7. Experiment 5 — Nested dichotic entrainment, and why we are not recommending it</h2>
+                <p>The brief specifies a four-arm double-blind crossover with fifteen minutes of acoustic drive: pink-noise sham; flat $6\text{ Hz}$ dichotic theta; flat $40\text{ Hz}$ dichotic gamma; and a nested waveform of four $40\text{ Hz}$ bursts phase-locked into the excitatory half-cycle of a $6\text{ Hz}$ envelope, followed by an enforced $83\text{ ms}$ silent window. Readouts are proactive-interference false alarms on a Recent-Probes task, frontal-midline PAC modulation index, and post-trial alpha reset latency.</p>
+                <p><strong>The waveform design is the best idea in the brief.</strong> It is a direct physical operationalisation of theta–gamma multiplexing: four slots inside the excitatory phase, then a hard clear. If the architecture is real, driving it should perturb it in a way that flat entrainment at either frequency does not, and the nested-versus-flat contrast is genuinely orthogonal. The arithmetic checks — $83\text{ ms}$ is a half-cycle of $6\text{ Hz}$.</p>
+                <p><strong>We still think it should not be run yet, for three reasons.</strong></p>
+                <p>First, the causal chain has unsupported links. $40\text{ Hz}$ auditory steady-state response is robust and well characterised. Entrainment of <em>frontal-midline</em> theta by $6\text{ Hz}$ dichotic drive is not, and the step from auditory cortex entrainment to frontoparietal working-memory gating is the one the experiment needs and the one least supported. A null result would be uninterpretable: nothing would distinguish "the architecture is wrong" from "the drive never reached the structure".</p>
+                <p>Second, the Pagnoni et al. (2008) default-mode return-to-baseline finding in Zen practitioners is a correlational observation in trained meditators. Repurposing it as a "state-wipe metric" in a fifteen-minute acoustic paradigm in untrained subjects assumes a construct identity that has not been established.</p>
+                <p>Third, the brief instructs that the term "Hemi-Sync" never appear. We have declined that instruction and named the lineage in §2.2. Binaural-beat entrainment has a large commercial literature and a mixed-to-negative controlled one for cognitive enhancement. A pre-registered test with proper sham is a perfectly respectable thing to run — but only if it is introduced as what it is. Presented in unfamiliar vocabulary with the provenance removed, it becomes the single detail a hostile reader uses to dismiss the four experiments that do not need it.</p>
+                <p><strong>Recommendation:</strong> hold Experiment 5 until Experiment 4 Part A has returned. If capacity tracks local phase-coding precision rather than conduction delay, the nested-drive manipulation acquires a specific target and a reason to exist. If it does not, there is nothing for the waveform to lock to.</p>
+                <hr />
+                <h2>8. Summary falsification matrix</h2>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>#</th>
+                <th>Experiment</th>
+                <th>Tests</th>
+                <th>Kills the thesis if</th>
+                <th>Cost</th>
+                <th>Run order</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>4A</td>
+                <td>Human capacity vs. conduction delay</td>
+                <td>Whether the ceiling is a travel-time pinch</td>
+                <td>Capacity is invariant to $\Delta t_{\mathrm{axon}}$ — <strong>expected</strong></td>
+                <td>Low</td>
+                <td><strong>First</strong></td>
+                </tr>
+                <tr>
+                <td>1</td>
+                <td>Quotient-compression benchmark</td>
+                <td>Whether narrowness compresses or merely truncates</td>
+                <td>Accuracy is monotonic in $k$, or gating alone explains it</td>
+                <td>Low</td>
+                <td>Second</td>
+                </tr>
+                <tr>
+                <td>4B</td>
+                <td>Sub-hypnotic CDA crossover</td>
+                <td>Ceiling compression vs. gate leakage</td>
+                <td>Midazolam reproduces the volatile pattern</td>
+                <td>Medium</td>
+                <td>Third</td>
+                </tr>
+                <tr>
+                <td>2</td>
+                <td><em>Xenopus</em> morphogenetic repair</td>
+                <td>Whether the fabric predates neurons</td>
+                <td>Membrane phenocopy reproduces the arrest</td>
+                <td>High</td>
+                <td>Fourth</td>
+                </tr>
+                <tr>
+                <td>3</td>
+                <td>Population topology under anaesthesia</td>
+                <td>Whether relational structure fails before units do</td>
+                <td>Rates and topology degrade together</td>
+                <td>High</td>
+                <td>Fifth</td>
+                </tr>
+                <tr>
+                <td>5</td>
+                <td>Nested dichotic entrainment</td>
+                <td>Whether the slot structure can be driven</td>
+                <td>Uninterpretable as specified</td>
+                <td>Medium</td>
+                <td><strong>Hold</strong></td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>The ordering is deliberate and it is not the brief's ordering. The two cheapest experiments are the two most likely to return a negative, and one of them targets a claim we published ourselves two days ago. A suite that front-loads the expensive biological work and leaves the cheap refutation until last is not a falsification programme; it is a budget.</p>
+                <h2>9. What we declined to include, and why</h2>
+                <p>Four items from the source brief do not appear above.</p>
+                <p><strong>The $k \in [3,5]$ software prediction.</strong> Replaced with a prediction indexed to $d^{*}$, derived and pre-registered per task. See §3(b). A universal small-integer peak in a software benchmark would be numerology.</p>
+                <p><strong>Ayumu.</strong> The brief offered the chimpanzee eidetic-memory result as illustrating a trade-off between photographic span and recursive symbolic depth. The underlying finding has been substantially contested — the practice differential between the chimpanzee and the human comparison group was large, and subsequent work reported humans matching the performance given equivalent training. Citing it as a settled demonstration of a cognitive trade-off would be citing a disputed result as established, in the one paragraph where a sceptical reader is deciding whether to continue.</p>
+                <p><strong>The ban on "global workspace".</strong> Declined, with reasons in §2.2. The nearest well-developed theory should be named and differentiated, not avoided.</p>
+                <p><strong>Scrubbing the binaural lineage.</strong> Declined, with reasons in §2.2 and §7.</p>
+                <p>We note one further thing the brief got right and that neither Part I nor Part II had stated plainly: the cross-species capacity invariant is the sharpest constraint in this entire literature, and it points <em>against</em> the position we took in Part II. That observation came from the brief, and it is the reason §1.1 exists.</p>
+                <h2>10. The boundary</h2>
+                <p>What a complete positive result across Experiments 1 through 4 would establish: that bounded registers paired with hard clearing and algebraic verification produce invariant compression in artificial agents; that morphogenetic error-correction has a receptor-independent, microtubule-dependent component; that relational population structure fails before single-unit activity under anaesthesia; and that human capacity is set locally rather than by signal travel time.</p>
+                <p>What it would not establish: anything about quantum coherence, about objective reduction, or about the $\tau(k)$ scaling in Part II. Those require direct spectroscopic measurement of coherence lifetimes in intact tissue, and no pharmacological or behavioural assay substitutes for one.</p>
+                <p>The unclutched state — whatever it is like to hold nothing in the register — is left alone here. Not because it is unimportant, but because we have no measurement for it, and the fastest way to discredit four runnable experiments is to attach a fifth claim that cannot be checked. Part I's argument was that structure lives in relations rather than in an attic. The corresponding methodological discipline is to stop where the relations stop being measurable.</p>
+                <hr />
+                <h2>References</h2>
+                <ul>
+                <li><strong>Baars, B. J.</strong> (1988). <em>A Cognitive Theory of Consciousness</em>. Cambridge University Press.</li>
+                <li><strong>Babcock, N. S., Montes-Cabrera, G., Oberhofer, K. E., Chergui, M., Celardo, G. L., &amp; Kurian, P.</strong> (2024). Ultraviolet superradiance from mega-networks of tryptophan in biological architectures. <em>The Journal of Physical Chemistry B</em>, 128(17), 4035–4046.</li>
+                <li><strong>Baier, B., Karnath, H.-O., Dieterich, M., Birklein, F., Heinze, C., &amp; Müller, N. G.</strong> (2010). Keeping memory clear and stable — the contribution of human basal ganglia and prefrontal cortex to working memory. <em>The Journal of Neuroscience</em>, 30(29), 9788–9792.</li>
+                <li><strong>Balakhonov, D., &amp; Rose, J.</strong> (2017). Crows rival monkeys in cognitive capacity. <em>Scientific Reports</em>, 7(1), 8809.</li>
+                <li><strong>Chatham, C. H., Frank, M. J., &amp; Badre, D.</strong> (2014). Corticostriatal output gating during selection from working memory. <em>Neuron</em>, 81(4), 930–942.</li>
+                <li><strong>Cowan, N.</strong> (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. <em>Behavioral and Brain Sciences</em>, 24(1), 87–114.</li>
+                <li><strong>Craddock, T. J. A., Kurian, P., Preto, J., Sahu, K., Hameroff, S. R., Klobukowski, M., &amp; Tuszynski, J. A.</strong> (2017). Anesthetic alterations of collective terahertz oscillations in tubulin correlate with clinical potency. <em>Scientific Reports</em>, 7(1), 9877.</li>
+                <li><strong>Dehaene, S., &amp; Changeux, J.-P.</strong> (2011). Experimental and theoretical approaches to conscious processing. <em>Neuron</em>, 70(2), 200–227.</li>
+                <li><strong>Gardner, R. J., Hermansen, E., Pachitariu, M., Burak, Y., Baas, N. A., Dunn, B. A., Moser, M.-B., &amp; Moser, E. I.</strong> (2022). Toroidal topology of population activity in grid cells. <em>Nature</em>, 602(7895), 123–128.</li>
+                <li><strong>Hahn, L. A., Balakhonov, D., Fongaro, E., Nieder, A., &amp; Rose, J.</strong> (2021). Working memory capacity of crows and monkeys arises from similar neuronal computations. <em>eLife</em>, 10, e72783.</li>
+                <li><strong>Kalra, A. P., Benny, A., Travis, S. M., Zizzi, E. A., Morales-Sanchez, A., Oblinsky, D. G., Craddock, T. J. A., Hameroff, S. R., MacIver, M. B., Tuszyński, J. A., Petry, S., Penrose, R., &amp; Scholes, G. D.</strong> (2023). Electronic energy migration in microtubules. <em>ACS Central Science</em>, 9(3), 352–361.</li>
+                <li><strong>Khan, S., Huang, Y., Timuçin, D., Bailey, S., Lee, S., Lopes, J., Gaunce, E., Mosberger, J., Zhan, M., Abdelrahman, B., Zeng, X., &amp; Wiest, M. C.</strong> (2024). Microtubule-stabilizer epothilone B delays anesthetic-induced unconsciousness in rats. <em>eNeuro</em>, 11(8), ENEURO.0291-24.2024.</li>
+                <li><strong>Pagnoni, G., Cekic, M., &amp; Guo, Y.</strong> (2008). "Thinking about not-thinking": Neural correlates of conceptual processing during Zen meditation. <em>PLoS ONE</em>, 3(9), e3083.</li>
+                <li><strong>Pinet, K., Deolankar, M., Leung, B., &amp; McLaughlin, K. A.</strong> (2019). Adaptive correction of craniofacial defects in pre-metamorphic <em>Xenopus laevis</em> tadpoles involves thyroid hormone-independent tissue remodeling. <em>Development</em>, 146(14), dev175893.</li>
+                <li><strong>Vandenberg, L. N., Adams, D. S., &amp; Levin, M.</strong> (2012). Normalized shape and location of perturbed craniofacial structures in the <em>Xenopus</em> tadpole reveal an innate ability to achieve correct morphology. <em>Developmental Dynamics</em>, 241(5), 863–878.</li>
+                <li><strong>Vogel, E. K., &amp; Machizawa, M. G.</strong> (2004). Neural activity predicts individual differences in visual working memory capacity. <em>Nature</em>, 428(6984), 748–751.</li>
+                </ul>
+                <p><em>Part I and Part II carry the fuller reference lists for the structural-realism and biophysics arguments respectively.</em></p>
+
+            </div>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-6 w-auto opacity-75">
+                <span class="text-slate-500 font-mono text-xs font-bold mt-0.5">Labs</span>
+            </div>
+            <div class="flex space-x-6 text-sm">
+                <a href="https://github.com/lodgeit-labs" class="text-slate-500 hover:text-white transition">GitHub</a>
+                <a href="https://lodgeit.net.au" class="text-slate-500 hover:text-white transition">LodgeiT Commercial</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
