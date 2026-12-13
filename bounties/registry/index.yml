@@ -198,6 +198,12 @@ open:
     status: open
     note: 'Open, seeking reviewer. Australian legal practitioners. No verdict yet.'
 
+  - bounty: bounty-17-quotient-register-benchmark
+    prize_aud: 2000
+    status: open
+    label: 'research benchmark, not a tax review'
+    note: 'Open, seeking implementer. Not a tax bounty: a software and inference benchmark, open to anyone who can run it. $2,000 AUD ex GST, compute reimbursed at invoice. No verdict yet.'
+
 in_review:
   - bounty: bounty-14-cgt-a1-le-rules
     status: in_review

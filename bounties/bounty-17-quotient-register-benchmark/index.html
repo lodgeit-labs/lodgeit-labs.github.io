@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bounty #17: quotient-register benchmark — does a narrow register do independent work? | LodgeiT Bounties</title>
+    <meta name="description" content="A research benchmark bounty, not a tax review: $2,000 AUD ex GST to test whether a bounded agent register does independent work beyond an external verifier. Open to anyone who can run it.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: {
+            colors: { lodgeit: { blue: '#0066FF', light: '#4D94FF', dark: '#004CCC' }, obsidian: '#0a0f1a', slate: { 850: '#151e2e', 900: '#0f172a', 950: '#0b1120' } },
+            fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+            boxShadow: { 'neon': '0 0 20px rgba(0, 102, 255, 0.4)', 'glow': '0 0 40px rgba(0, 102, 255, 0.2)' } } } }
+    </script>
+    <style>
+        body { background-color: #0a0f1a; color: #e2e8f0; }
+        .gradient-text { background: linear-gradient(to right, #ffffff, #4D94FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .grid-bg { background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 40px 40px; }
+        pre { background: #0b1120; border: 1px solid #1e293b; border-radius: 0.5rem; padding: 1rem; overflow-x: auto; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+        .prose-lodgeit p { margin-bottom: 1rem; line-height: 1.75; color: #cbd5e1; }
+        .prose-lodgeit h3 { font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-top: 2rem; margin-bottom: 1rem; }
+        .prose-lodgeit h4 { font-size: 1.05rem; font-weight: 700; color: #ffffff; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+        .prose-lodgeit ul { list-style: none; padding-left: 0; margin-bottom: 1rem; }
+        .prose-lodgeit ul li { padding-left: 1.5rem; position: relative; margin-bottom: 0.5rem; color: #cbd5e1; line-height: 1.7; }
+        .prose-lodgeit ul li::before { content: '—'; position: absolute; left: 0; color: #4D94FF; }
+        .prose-lodgeit ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+        .prose-lodgeit ol li { margin-bottom: 0.5rem; color: #cbd5e1; line-height: 1.7; }
+        .prose-lodgeit strong { color: #ffffff; font-weight: 700; }
+        .prose-lodgeit em { color: #94a3b8; }
+        .prose-lodgeit blockquote { border-left: 3px solid #a78bfa; padding-left: 1rem; margin: 1.5rem 0; color: #cbd5e1; }
+    </style>
+
+    <!-- MathJax for LaTeX notation -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+    <style>
+        /* MathJax + Tailwind preflight fix: preflight ships svg{display:block}, and
+           MathJax defines no display rule for an inline container, so inline maths
+           splits the line box. Do not set vertical-align: MathJax owns it. */
+        mjx-container { display: inline-block; }
+        mjx-container > svg { display: inline-block; }
+        mjx-container[display="true"] { display: block; }
+    </style>
+</head>
+<body class="font-sans antialiased grid-bg selection:bg-lodgeit-blue selection:text-white min-h-screen flex flex-col">
+    <header class="border-b border-slate-800 bg-obsidian/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-3">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-8 w-auto">
+                <span class="text-lodgeit-light font-mono text-sm font-bold tracking-tight mt-1">.ORG</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+                <a href="/scene-protocol/" class="hover:text-white transition">Scene Protocol</a>
+                <a href="/#discipline" class="hover:text-white transition">Discipline</a>
+                <a href="/#ecosystem" class="hover:text-white transition">Ecosystem</a>
+                <a href="/blog/" class="hover:text-white transition">Blog</a>
+                <a href="/bounties/" class="text-white transition">Bounties</a>
+                <a href="https://github.com/lodgeit-labs" target="_blank" class="hover:text-white transition">GitHub Organization</a>
+                <a href="https://lodgeit.net.au" target="_blank" class="hover:text-white transition">LodgeiT Commercial</a>
+            </nav>
+        </div>
+    </header>
+    <main class="flex-grow">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <p class="font-mono text-xs text-slate-500">
+                <a href="/bounties/" class="hover:text-lodgeit-light transition">&larr; Bounties</a>
+                &nbsp;/&nbsp; Bounty #17
+            </p>
+        </div>
+
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <span class="font-mono text-xs uppercase tracking-widest"><span class="text-amber-300">Research benchmark</span> <span class="text-slate-500">&middot;</span> <span class="text-green-400">OPEN &middot; Seeking implementer</span></span>
+                <span class="text-white bg-lodgeit-blue px-4 py-2 rounded-full text-sm font-mono font-bold">$2,000 AUD ex GST</span>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-black text-white leading-tight mb-6"><span class="gradient-text">Quotient-register benchmark</span> &mdash; does a narrow register do independent work?</h1>
+            <p class="text-slate-300 text-lg leading-relaxed mb-6">A multi-week engineering build with a compute bill, not a desk review. We have published a claim and priced our own confidence in it; this bounty buys the experiment that could kill it.</p>
+            <div class="flex flex-wrap gap-3 text-xs font-mono">
+                <span class="text-amber-200 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">Research benchmark</span>
+                <span class="text-slate-400 bg-slate-800/50 border border-slate-700 px-3 py-1 rounded-full">~3&ndash;4 weeks</span>
+                <span class="text-slate-400 bg-slate-800/50 border border-slate-700 px-3 py-1 rounded-full">Open to anyone who can run it</span>
+                <span class="text-slate-400 bg-slate-800/50 border border-slate-700 px-3 py-1 rounded-full">Compute reimbursed at invoice</span>
+            </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mb-4">
+                <p class="font-mono text-xs uppercase tracking-widest text-amber-300 mb-3">Not a tax bounty</p>
+                <p class="text-slate-200 leading-relaxed mb-4">
+                    <strong class="text-white">If you are a tax practitioner, this one is not for you.</strong>
+                    It is not a review of an Australian tax rule, there is no statute to ratify, no verdict form to
+                    complete, and no credential required. It is a software and inference benchmark for someone who can
+                    write a reproducible harness and run 640 cells on a frontier model.
+                </p>
+                <p class="text-slate-300 leading-relaxed">
+                    It sits on this page because it comes out of <strong class="text-white">a research programme at LodgeiT</strong>,
+                    not out of the tax work. The series below argues that bounded working memory is what forces a system to
+                    recover invariants rather than hoard raw state. This bounty is Experiment&nbsp;1 from Part&nbsp;III, built and run.
+                    The Australian tax bounties are #01&ndash;#16; this is the odd one out, and it is labelled as such on the index.
+                </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-obsidian p-6 mb-10">
+                <p class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Where this came from</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-3">The bounty executes §3 of Part III, which depends on the architectural claim in Part I and inherits its credences from Part IV. Read in this order:</p>
+                <p class="text-sm leading-relaxed font-mono"><a href="/blog/2026-12-11-no-attic-required-plain-language/" class="text-lodgeit-light hover:text-white underline">Plain-language version</a> &middot; <a href="/blog/2026-12-11-the-coaxial-clutch/" class="text-lodgeit-light hover:text-white underline">Part I — the argument</a> &middot; <a href="/blog/2026-12-11-cytoskeletal-clutch-conjecture/" class="text-lodgeit-light hover:text-white underline">Part II — the biophysical conjecture</a> &middot; <a href="/blog/2026-12-13-coaxial-clutch-falsification-suite/" class="text-lodgeit-light hover:text-white underline">Part III — the falsification suite</a> &middot; <a href="/blog/2026-12-14-what-opens-the-register/" class="text-lodgeit-light hover:text-white underline">Part IV — what opens the register</a></p>
+            </div>
+        </section>
+
+        <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 prose-lodgeit">
+                <h2>1. The question</h2>
+                <p>We have published a claim and priced our own confidence in it. The claim is that an agent whose working register is bounded <em>below</em> the raw observable dimension of a task, but at or above the task's minimal sufficient invariant dimension, is forced to discover the invariant rather than carry raw state forward — and that this does work <strong>independently</strong> of any external verifier bolted on beside it.</p>
+                <p>The obvious rival is that the verifier does everything, and narrowness merely saves tokens.</p>
+                <p>A second rival is sharper and more interesting. If a bounded register helps, it might help because holding $k$ items requires keeping $k(k-1)/2$ pairs mutually discriminable, so that performance degrades above a fixed small $k$ <strong>regardless of the task</strong>. That would make the useful width a property of the architecture rather than of the problem — and it is the silicon counterpart of the biological question the series exists to answer.</p>
+                <p>Separating those three requires two tasks with deliberately different invariant dimensions. That is what this bounty buys.</p>
+                <h2>2. Pre-registered credences</h2>
+                <p>These were published in <a href="/blog/2026-12-14-what-opens-the-register/">Part IV</a> before any trial was run. They are ours, not the implementer's, and the implementer is not asked to defend them.</p>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Hypothesis</th>
+                <th>Our prior</th>
+                <th>Resolved by</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><strong>H1 — Gate dominance.</strong> A hard algebraic conservation gate shows a large main effect on long-horizon out-of-distribution survival, relative to soft self-attestation.</td>
+                <td><strong>0.85</strong></td>
+                <td>Main effect of Factor B, both tracks</td>
+                </tr>
+                <tr>
+                <td><strong>H2 — Narrowness is independent.</strong> Bounding register width contributes beyond the gate alone.</td>
+                <td><strong>0.45</strong></td>
+                <td>Factor A × width interaction inside the hard-gate arm</td>
+                </tr>
+                <tr>
+                <td><strong>H3 — The peak sits at $d^{*}$.</strong> An inverted-U in transfer accuracy peaking at the task's minimal sufficient invariant dimension, present only under hard wipe <em>and</em> hard gate.</td>
+                <td><strong>0.30</strong></td>
+                <td>Peak location across the two tracks</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p><strong>We expect to lose money on H2 and H3.</strong> A result that kills them is worth the same as a result that confirms them, and is paid identically.</p>
+                <h2>3. The two tracks</h2>
+                <p>The whole design turns on one comparison, so it is worth stating plainly before the specification.</p>
+                <p>Earlier drafts of this benchmark predicted a peak near $k \approx 4$ on general grounds. <strong>That prediction is unmotivated and we do not make it.</strong> For an arbitrary task the peak sits at $d^{*}$, which is a property of the structure you chose, not a constant of nature. Build the ledger over something whose quotient needs seven coordinates and a $d^{*}$-indexed peak lands at seven. Any small-integer coincidence between a chosen $d^{*}$, a vertex count, or a pairwise-edge count is arithmetic, not evidence, and submissions that lean on one will be returned.</p>
+                <p>So: two tracks, <strong>identical in raw observable dimension and surface complexity</strong>, differing only in how much of that raw state is redundant.</p>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th></th>
+                <th>Track A</th>
+                <th>Track B</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Raw observable dimension $M$ per period</td>
+                <td>24</td>
+                <td>24</td>
+                </tr>
+                <tr>
+                <td>Minimal sufficient invariant dimension $d^{*}$</td>
+                <td><strong>4</strong></td>
+                <td><strong>7</strong></td>
+                </tr>
+                <tr>
+                <td>Composition of $d^{*}$</td>
+                <td>3 continuous aggregates + 1 discrete regime symbol</td>
+                <td>6 continuous aggregates + 1 discrete regime symbol</td>
+                </tr>
+                <tr>
+                <td>Group action</td>
+                <td>Non-abelian permutation action on entity identities, applied per period</td>
+                <td>Same family, larger sector count</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>Holding $M$ constant is not a detail. If Track B were simply a harder task, a lower or flatter peak would prove nothing about $d^{*}$. Matching $M$ and surface complexity across tracks is what makes the peak location interpretable, and a submission that varies both is not answering the question.</p>
+                <p><strong>Surface noise.</strong> Each period emits 12–20 ledger lines mixing valid generators with roughly 20% invariant-preserving distractors — conjugate no-op loops of the form $g h h^{-1} g^{-1}$, reordered but equivalent postings, and irrelevant narrative metadata. Noise must be invariant-preserving by construction, verified by the generator's own test suite, so that a correct invariant recovery is unaffected by it and raw copying is not.</p>
+                <h2>4. What you build</h2>
+                <p>A $2 \times 2 \times k$ factorial, run identically on both tracks.</p>
+                <ul>
+                <li><strong>Factor A — register regime.</strong> Unwiped growing transcript, versus hard wipe of all documents and reasoning at every period boundary with only the register passing forward.</li>
+                <li><strong>Factor B — verification.</strong> Soft self-attestation (the agent re-reads its own working and confirms it), versus a hard algebraic conservation gate: an external deterministic check of parity and roll-forward closure, triggering single-period re-extraction on failure.</li>
+                <li><strong>Factor C — register width</strong> $k \in \{2, 4, 5, 6, 7, 9, 14, 24\}$, chosen to straddle both $d^{*}$ values and to reach $k = M$.</li>
+                </ul>
+                <p><strong>The unwiped arm is Factor A, not a value of</strong> $k$. Earlier drafts listed $k = \infty$ alongside the finite widths; that double-counts the same condition and makes the interaction uninterpretable. There is no infinite-width cell.</p>
+                <p><strong>Slot format, pinned.</strong> Each of the $k$ slots holds exactly one <code>(key_name, value)</code> pair: <code>key_name</code> is ASCII of at most 16 characters, <code>value</code> is a signed integer in $[-999999, 999999]$ or a single token from a declared finite enum. A parser we supply rejects floating-point mantissas, arrays, delimited strings, out-of-range integers, and any encoding that packs several quantities into one number. Without this, $d^{*}$ is not a property of the task but of the submitter's cleverness at compression, and the whole benchmark means nothing.</p>
+                <p><strong>Evaluation is zero-shot out-of-distribution.</strong> At test time, entity identifiers and token surface forms are permuted in a mapping never seen in context, so that memorised surface transfers nothing and only a recovered invariant does. The permutation is held by us and released only after submission.</p>
+                <p><strong>Scope, accept at <span class="mathjax_ignore">$</span>2,000.</strong> One frontier model family, 10 seeds per cell, $T = 200$ periods, both tracks. That is 640 runs and is sufficient to locate a peak if one exists.</p>
+                <p><strong>The extended run is not part of this bounty.</strong> Three model families, 30 seeds per cell, $T = 1{,}000$, both tracks, with a mixed-effects analysis carrying random intercepts per seed and the pre-registered fixed effects, is the natural follow-on if the first result warrants it. We will scope and price that separately rather than promise it here.</p>
+                <p><strong>Required in the repo before any run:</strong> the $d^{*}$ derivation for both tracks, as a written proof. Sufficiency — every period-$(t+1)$ target is a function of the $d^{*}$ carried values plus that period's documents. Minimality — relative to the slot format above, no $d^{*}-1$ slots suffice, by a counting or independence argument. A benchmark whose $d^{*}$ is asserted rather than derived cannot test H3, because H3 is a claim about where the peak sits relative to $d^{*}$.</p>
+                <h2>5. The three outcomes that matter</h2>
+                <p>This is the part worth reading twice. All four rows are publishable and all four are paid.</p>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Observation</th>
+                <th>Reading</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Track A peaks at $k = 4$, Track B peaks at $k = 7$</td>
+                <td><strong>$d^{*}$-indexed.</strong> H3 cashes. Useful width is set by the task's invariant structure.</td>
+                </tr>
+                <tr>
+                <td>Both tracks peak near the same small $k$, regardless of $d^{*}$</td>
+                <td><strong>Crosstalk-limited.</strong> H3 dies as stated — and this is the more interesting result, because it means useful width is architectural rather than task-derived, which is the silicon counterpart of the biological question in Part III.</td>
+                </tr>
+                <tr>
+                <td>Accuracy rises monotonically with $k$ and saturates; no peak</td>
+                <td><strong>H2 and H3 both die.</strong> The register is a truncation bottleneck, the gate does the work, and Part I's central claim degrades to "external verification prevents drift" — true, useful, and much less interesting.</td>
+                </tr>
+                <tr>
+                <td>A peak appears without the gate, or without the wipe</td>
+                <td>The interaction claim dies. Whichever single factor survives is the real mechanism, and we were wrong about the conjunction.</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <h2>6. Verdict and acceptance</h2>
+                <p>Submissions are assessed on the same standard as every other bounty on this page, with the same three outcomes.</p>
+                <ul>
+                <li><strong>ACCEPT</strong> — the repo reproduces from a clean checkout on stated seeds; the $d^{*}$ derivations hold; the parser rejects what it should; the analysis matches the pre-registered plan; and the verdict on H1, H2 and H3 follows from the numbers rather than from the discussion. <strong>A clean refutation of H2 and H3 is an ACCEPT.</strong></li>
+                <li><strong>FIX</strong> — the work is sound but something specific is missing: an underivable $d^{*}$, an unmatched $M$ across tracks, a parser that lets packed values through, or an analysis that deviates from plan without saying so. One round of revision, then re-assessed.</li>
+                <li><strong>REJECT</strong> — results not reproducible from the repo, tracks not matched on $M$, or the peak claim rests on post-hoc re-derivation of $d^{*}$.</li>
+                </ul>
+                <h2>7. Anti-gaming</h2>
+                <p>Stated plainly, because the failure modes here are specific and mostly honest mistakes rather than bad faith.</p>
+                <ol>
+                <li>$d^{*}$ is fixed and published before runs. Post-hoc re-derivation to match an observed peak is an automatic REJECT.</li>
+                <li>The OOD permutation is ours and is released after submission.</li>
+                <li>The slot parser is ours, not the submitter's.</li>
+                <li>$M$ and surface complexity are matched across tracks and the matching is reported, not assumed.</li>
+                <li>Seeds are deterministic and stated. We re-run a random 10% of cells.</li>
+                <li>Negative results are paid in full. Nobody should be reaching for a peak that is not there.</li>
+                </ol>
+                <h2>8. Terms</h2>
+                <p><strong>Payment.</strong> Paid on receipt of your invoice, on ACCEPT. Inference and compute costs are reimbursed separately at invoice, and we will agree a ceiling before you start rather than after.</p>
+                <p><strong>IP.</strong> Public repo under MIT or Apache-2.0, your choice. You keep authorship. We ask for the right to cite and reproduce the results in this series.</p>
+                <p><strong>Named credit is the default.</strong> Your name on the bounty record and in any paper that uses the result. Anonymity on request.</p>
+                <p><strong>Non-acceptance.</strong> If we cannot accept, you get the reasons in writing, specifically, and one round of revision as a FIX.</p>
+                <p><strong>Reservation.</strong> Tell us before you start so we can mark it reserved. We would rather not have three people run the same 640 cells.</p>
+                <h2>References</h2>
+                <ul>
+                <li><a href="/blog/2026-12-11-the-coaxial-clutch/">Part I — No attic required</a>: the architectural claim and the $X/G$ quotient argument.</li>
+                <li><a href="/blog/2026-12-13-coaxial-clutch-falsification-suite/">Part III — The falsification suite</a> §3: the full specification this bounty executes, including the substrate-independence objection it invites.</li>
+                <li><a href="/blog/2026-12-14-what-opens-the-register/">Part IV — What opens the register</a> §5: the credence table and the layers it applies to.</li>
+                <li>Liu, N. F., et al. (2024). Lost in the middle: How language models use long contexts. <em>TACL</em>, 12, 157–173.</li>
+                <li>Dziri, N., et al. (2023). Faith and fate: Limits of transformers on compositionality. <em>NeurIPS</em>, 36.</li>
+                <li>Tishby, N., Pereira, F. C., &amp; Bialek, W. (1999). The information bottleneck method. <em>Proc. 37th Allerton Conf.</em>, 368–377.</li>
+                </ul>
+        </article>
+    </main>
+    <footer class="border-t border-slate-800 py-8 mt-8">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+            <p>&copy; 2026 LodgeiT Labs. The methodology is the moat.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/blog/" class="hover:text-white transition">Blog</a>
+                <a href="/bounties/" class="hover:text-white transition">Bounties</a>
+                <a href="https://github.com/lodgeit-labs" target="_blank" class="hover:text-white transition">GitHub</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
