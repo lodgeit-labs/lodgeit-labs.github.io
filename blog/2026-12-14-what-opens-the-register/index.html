@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What opens the register — gradient alarms, the pruning table, and the nested rings | LodgeiT.org</title>
+    <meta name="description" content="Parts I-III said what the register does, never what opens it. Gradients do: explicit credences for every experiment, and the nested physiology underneath.">
+
+    <meta property="og:title" content="What opens the register — gradient alarms, the pruning table, and the nested rings">
+    <meta property="og:description" content="Parts I-III said what the register does, never what opens it. Gradients do: explicit credences for every experiment, and the nested physiology underneath.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://lodgeit.org/blog/2026-12-14-what-opens-the-register/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lodgeit: { blue: '#0066FF', light: '#4D94FF', dark: '#004CCC' },
+                        obsidian: '#0a0f1a',
+                        slate: { 850: '#151e2e', 900: '#0f172a', 950: '#0b1120' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(0, 102, 255, 0.4)',
+                        'glow': '0 0 40px rgba(0, 102, 255, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- MathJax for LaTeX notation -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+    <style>
+        body { background-color: #0a0f1a; color: #e2e8f0; }
+        .gradient-text {
+            background: linear-gradient(to right, #ffffff, #4D94FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .prose-lodgeit { color: #cbd5e1; }
+        /* MathJax + Tailwind preflight fix.
+           Tailwind preflight ships `svg{display:block}`; MathJax v3 defines no
+           display rule for an inline container, so an inline mjx-container ends up
+           holding a block svg and the line box splits around every formula.
+           Restore inline flow. Do not set vertical-align here: MathJax writes
+           svg.style.verticalAlign at runtime and owns baseline alignment. */
+        .prose-lodgeit mjx-container { display: inline-block; }
+        .prose-lodgeit mjx-container > svg { display: inline-block; }
+        .prose-lodgeit mjx-container[display="true"] { display: block; }
+        .prose-lodgeit .math-display { text-align: center; overflow-x: auto; overflow-y: hidden; }
+        .prose-lodgeit h2 {
+            color: #ffffff;
+            font-size: 1.875rem;
+            line-height: 2.25rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            border-top: 1px solid rgba(30, 41, 59, 0.5);
+            padding-top: 2.5rem;
+        }
+        .prose-lodgeit h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+        .prose-lodgeit h3 {
+            color: #ffffff;
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .prose-lodgeit p {
+            font-size: 1.0625rem;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+        }
+        .prose-lodgeit ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .prose-lodgeit ol {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .prose-lodgeit li {
+            margin-bottom: 0.5rem;
+            font-size: 1.0625rem;
+            line-height: 1.7;
+        }
+        .prose-lodgeit strong { color: #ffffff; font-weight: 600; }
+        .prose-lodgeit em { color: #4D94FF; font-style: normal; }
+        .prose-lodgeit a { color: #4D94FF; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        .prose-lodgeit a:hover { color: #ffffff; }
+        .prose-lodgeit code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            color: #4D94FF;
+            background-color: rgba(77, 148, 255, 0.08);
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+        }
+        .prose-lodgeit blockquote {
+            border-left: 3px solid #0066FF;
+            padding-left: 1.25rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #94a3b8;
+        }
+        .prose-lodgeit table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+        }
+        .prose-lodgeit th, .prose-lodgeit td {
+            border: 1px solid rgba(30, 41, 59, 0.8);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+        .prose-lodgeit th { color: #ffffff; background-color: rgba(77, 148, 255, 0.06); font-weight: 600; }
+        .prose-lodgeit .table-wrap { overflow-x: auto; }
+
+        .pull-card {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.08), rgba(77, 148, 255, 0.02));
+            border: 1px solid rgba(77, 148, 255, 0.25);
+            border-radius: 1rem;
+            padding: 1.75rem 2rem;
+            margin: 2rem 0;
+        }
+        .pull-card p:last-child { margin-bottom: 0; }
+    </style>
+</head>
+<body class="font-sans antialiased grid-bg selection:bg-lodgeit-blue selection:text-white min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-obsidian/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-3">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-8 w-auto">
+                <span class="text-lodgeit-light font-mono text-sm font-bold tracking-tight mt-1">.ORG</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+                <a href="/scene-protocol/" class="hover:text-white transition">Scene Protocol</a>
+                <a href="/#discipline" class="hover:text-white transition">Discipline</a>
+                <a href="/#ecosystem" class="hover:text-white transition">Ecosystem</a>
+                <a href="/blog/" class="hover:text-white transition">Blog</a>
+                <a href="/bounties/" class="hover:text-white transition">Bounties</a>
+                <a href="https://github.com/lodgeit-labs" target="_blank" class="hover:text-white transition">GitHub Organization</a>
+                <a href="https://lodgeit.net.au" target="_blank" class="hover:text-white transition">LodgeiT Commercial</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- Article -->
+        <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+
+            <!-- Breadcrumb -->
+            <p class="mb-8">
+                <a href="/blog/" class="text-slate-500 hover:text-white font-mono text-xs uppercase tracking-widest transition">&larr; Blog</a>
+            </p>
+
+            <!-- Meta -->
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+                <span class="text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Research</span>
+                <span class="text-slate-500 font-mono text-xs">2026-12-14</span>
+                <span class="text-slate-500 font-mono text-xs">&middot; ~17 min read</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
+                <span class="gradient-text">What opens the register</span> &mdash; gradient alarms, the pruning table, and the nested rings
+            </h1>
+
+            <!-- Series nav -->
+            <div class="rounded-xl border border-blue-500/25 bg-lodgeit-blue/5 px-5 py-4 mb-8 font-mono text-xs text-slate-400 leading-relaxed">
+                <span class="text-white font-bold">Series &mdash; No attic required.</span>
+                <span class="text-slate-600">&middot;</span> <a href="/blog/2026-12-11-no-attic-required-plain-language/" class="text-lodgeit-light hover:text-white">Plain-language version</a> &middot; <a href="/blog/2026-12-11-the-coaxial-clutch/" class="text-lodgeit-light hover:text-white">Part I: the argument</a> &middot; <a href="/blog/2026-12-11-cytoskeletal-clutch-conjecture/" class="text-lodgeit-light hover:text-white">Part II: the biophysical conjecture</a> &middot; <a href="/blog/2026-12-13-coaxial-clutch-falsification-suite/" class="text-lodgeit-light hover:text-white">Part III: the falsification suite</a> &middot; <strong class="text-white">Part IV: what opens it</strong> (you are here)
+            </div>
+
+            <div class="prose-lodgeit">
+
+                <p><em>Three parts have described a narrow register that compresses raw state onto invariants, and specified four experiments that could show no such thing exists. None of them answered a prior question: what opens the register in the first place? Logic does not wake itself up. Gradients do. This part closes that gap on ordinary physiology, then does something a paper in this series has not yet done — states explicit numerical credences for every claim and every experiment, so that later results can score them.</em></p>
+                <p><em>As at 14 December 2026. <strong>Epistemic status:</strong> synthesis plus one new experiment. §5 contains the author's probability estimates, offered as falsifiable commitments rather than as evidence.</em></p>
+                <blockquote>
+                <p><strong>In plain terms</strong></p>
+                <ul>
+                <li>A mind does not decide to start thinking. Something drifts out of range — oxygen, glucose, temperature, an expectation violated — and chemistry throws a switch.</li>
+                <li>Feelings are what those drift alarms are. Attention is the narrow bench where the alarm gets resolved into one action.</li>
+                <li>That bench needs a live sensory feed to stay calibrated. Cut the feed and it does not go quiet; it starts inventing patterns out of noise.</li>
+                <li>We give our own odds below. The general picture we back at about four to one. The specific molecular mechanism we back at about one in eight, and say so.</li>
+                <li>Underneath all of it: the body is a stack of about a dozen coupled biological clocks, and the mathematics of coupled clocks is a torus. That is not a metaphor — and §7 is a cheap experiment to measure it.</li>
+                </ul>
+                </blockquote>
+                <hr />
+                <h2>1. The missing step</h2>
+                <p>Parts I through III described an arbitration register, argued that its narrowness forces compression onto invariants, and specified the experiments that could kill the claim. Throughout, the register was treated as though it were simply running.</p>
+                <p>It is not. Most of what a nervous system does never reaches it. The register engages occasionally, briefly, and expensively, and something has to decide when. That decision is not made by the register — it cannot be, since the register is what the decision switches on — and it is not made by anything resembling inference. It is made thermodynamically.</p>
+                <p>This is not a new idea and we claim no originality for it. It is the common ground between Friston's free-energy formulation, Damasio's somatic grounding of affect, Sterling's allostasis, and Maturana and Varela's autopoiesis. What Parts I–III add is the register itself; what this part adds is the coupling between the two, and an account of what the whole assembly is mounted on.</p>
+                <hr />
+                <h2>2. What opens the gate: gradients, not logic</h2>
+                <p>Beneath every state we call an emotion there is a physical or chemical quantity drifting off its setpoint. Arterial $\mathrm{CO}_2$ rising. Glucose or ATP falling. Osmolality, temperature, tissue shear. Or — the case that matters most for cognition — a statistical mismatch between predicted and actual sensory input, which is a gradient in the same formal sense even though nothing material is being consumed.</p>
+                <p>Interoception is the measurement channel for the first kind (Craig, 2002), and the brain treats those measurements predictively rather than reactively: it anticipates the drift and acts before it arrives, which is what allostasis means and what distinguishes it from homeostatic error-correction (Sterling, 2012; Barrett &amp; Simmons, 2015).</p>
+                <p>Drift above threshold triggers neuromodulator release, and two systems do the mechanical work:</p>
+                <ul>
+                <li><strong>Norepinephrine from the locus coeruleus</strong> functions as an interrupt. Phasic LC bursts reset ongoing cortical network states and reorganise functional connectivity — the "network reset" account (Bouret &amp; Sara, 2005) — while tonic levels set the gain that trades exploitation against exploration (Aston-Jones &amp; Cohen, 2005). This is the clearing mechanism the register needs: Part I's architecture requires that state be wiped between cycles, and this is a physiological candidate for the wipe.</li>
+                <li><strong>Dopamine acting on the striatum</strong> operates the gate itself. Corticostriatal loops implement selective input and output gating over prefrontal working memory — deciding what is admitted and what is released to motor effectors (O'Reilly &amp; Frank, 2006; Chatham, Frank &amp; Badre, 2014).</li>
+                </ul>
+                <p>So the sequence is: gradient drifts → neuromodulator fires → gate engages → register loads → arbitration → commit → clear. Affect is not a decoration on this process and it is not a report about it. <strong>Affect is the gradient measurement in the form the gate can act on</strong> — a scalar urgency derived from a high-dimensional interoceptive state, which is itself a compression of exactly the kind Part I described, applied to the body rather than to the world.</p>
+                <p>When every gradient sits inside its band, there is nothing to discriminate. The gate does not engage, and the organism is awake without being, in the relevant sense, deliberating.</p>
+                <hr />
+                <h2>3. Why the register needs a live feed</h2>
+                <p>Calling the register "working memory" imports the wrong intuition. Memory accumulates. This does the opposite: it discards almost everything presented to it and passes forward only what bears load. A pruning table, not a store.</p>
+                <p>A pruning table needs material to prune. The prediction that follows is sharp and has already been tested, inadvertently, for seventy years: <strong>remove structured sensory input from an awake system and it should not fall silent — it should decalibrate.</strong> With no incoming pattern to set the threshold between signal and noise, gain rises until noise clears the bar.</p>
+                <p>That is what happens. Unstructured uniform visual fields produce hallucinated form, motion and sometimes voices within tens of minutes in ordinary subjects (Wackermann, Pütz &amp; Allefeld, 2008), and short periods of sensory deprivation produce perceptual distortion and psychotomimetic phenomena in healthy volunteers (Mason &amp; Brady, 2009). The same logic covers deafferentation syndromes: visual loss producing formed hallucination in Charles Bonnet syndrome, amputation producing phantom sensation. In each case the generative machinery keeps running against a missing constraint.</p>
+                <p>This is a point in favour of the architecture, but a weak one — these phenomena are compatible with most predictive-processing accounts and discriminate between few of them. We record it as consistent evidence, not as support.</p>
+                <hr />
+                <h2>4. The boundary, named properly</h2>
+                <p>A control loop never contacts the world. Every photon, pressure wave, gut stretch and muscle load terminates at a surface of receptors; every action leaves through a surface of effectors. Inside that surface, the regulator has no access to its own constituent machinery — it cannot resolve individual proteins, and does not represent them. It has access only to integrated state.</p>
+                <p>The statistical-physics term for such a surface is a <strong>Markov blanket</strong>: a boundary whose interior interacts with the exterior only through sensory and active states. The system is <strong>causally closed</strong> in the specific sense that its internal dynamics are conditionally independent of the external world given the blanket. This is also, precisely, Pattee's epistemic cut viewed from the inside, which is why Part I needed it.</p>
+                <p>That closure does explain something real: why integrated state is available to the system while its own substrate is not, and therefore why the inside of a regulator presents as seamless and elemental rather than as billions of parts. A rock has no such closure and no such interior.</p>
+                <p>It does not explain why there is anything it is like to be inside the blanket. The asymmetry of access is a structural fact; the hard problem is untouched by it, and we are not going to pretend otherwise in order to make the series look more complete than it is.</p>
+                <hr />
+                <h2>5. Credences</h2>
+                <p>A series that has spent three parts demanding falsifiability owes its own numbers. What follows are one reviewer's probability estimates, written before any experiment in the suite has been run, so that they can be scored afterwards. They are commitments, not evidence. Where they are badly wrong, that will be visible.</p>
+                <h3>5.1 The thesis, by layer</h3>
+                <p>The argument is not one claim but four, nested, and they are very far from equally supported. Conflating them is the main way this series could mislead.</p>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Layer</th>
+                <th>Claim</th>
+                <th>Credence</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><strong>L1</strong></td>
+                <td>Invariants are instantiated <em>in rebus</em> in the dispositions of matter; no separate realm is needed to explain morphogenetic or cognitive "free lunches"</td>
+                <td><strong>0.85</strong></td>
+                </tr>
+                <tr>
+                <td><strong>L2</strong></td>
+                <td>A register bounded below raw state dimension but at or above $d^{*}$ forces compression onto invariants, and this is architecturally load-bearing rather than incidental</td>
+                <td><strong>0.55</strong></td>
+                </tr>
+                <tr>
+                <td><strong>L3</strong></td>
+                <td>The conserved $k \approx 4$ is set at a sub-network physical scale — which is why it did not scale with brain size</td>
+                <td><strong>0.12</strong></td>
+                </tr>
+                <tr>
+                <td><strong>L4</strong></td>
+                <td>That scale is cytoskeletal, and the mechanism involves collective quantum states</td>
+                <td><strong>0.03</strong></td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>L1 is philosophy with good standing, and the dispositional answer to uninstantiated structures is respectable rather than novel. L2 is the interesting claim and the one Experiment 1 tests; it is genuinely uncertain. <strong>L3 is the weak link in the entire series.</strong> The conservation across five orders of magnitude is real and striking, but two explanations are more parsimonious than ours: that the environment's relational structure compresses to about four slots and every lineage converged on the task rather than on a mechanism, and that crosstalk between $k$ simultaneously held items scales as $k(k-1)/2$ in any substrate. We do not have an argument that defeats either. L4 was already conceded in Part II and the number reflects that.</p>
+                <p>A low prior is a design specification, not a dismissal. Experiments 2, 3 and 4B in Part III are built so that the cytoskeletal mechanism can take the 0.12 away from us: the membrane orthodoxy is the null hypothesis in each, the burden of displacement sits on the cytoskeletal claim, and each has a stated result pattern that would move the number sharply upward. Pricing a hypothesis low and then building a test strong enough to overturn the price is ordinary practice. Pricing it high and testing it weakly is what this series exists to avoid.</p>
+                <h3>5.2 The experiments</h3>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Experiment</th>
+                <th>Outcome</th>
+                <th>Credence</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><strong>1</strong> Quotient benchmark</td>
+                <td>Conservation gate shows a large main effect</td>
+                <td>0.85</td>
+                </tr>
+                <tr>
+                <td></td>
+                <td>Register narrowness contributes <em>independently</em> of the gate</td>
+                <td>0.45</td>
+                </tr>
+                <tr>
+                <td></td>
+                <td>Clean inverted-U peaking at pre-registered $d^{*}$, present only under wipe <strong>and</strong> gate</td>
+                <td>0.30</td>
+                </tr>
+                <tr>
+                <td><strong>2</strong> <em>Xenopus</em></td>
+                <td>Anaesthetics impair craniofacial repair at sub-anaesthetic dose</td>
+                <td>0.60</td>
+                </tr>
+                <tr>
+                <td></td>
+                <td>Impairment with $V_{\mathrm{mem}}$ and coupling intact inside equivalence bounds</td>
+                <td>0.20</td>
+                </tr>
+                <tr>
+                <td></td>
+                <td>Membrane phenocopy fails to reproduce the arrest</td>
+                <td>0.35</td>
+                </tr>
+                <tr>
+                <td></td>
+                <td><strong>Full predicted conjunction across all six arms</strong></td>
+                <td><strong>0.03</strong></td>
+                </tr>
+                <tr>
+                <td><strong>3</strong> Topology</td>
+                <td>Manifold tears while single-unit rates hold above 80%</td>
+                <td>0.55</td>
+                </tr>
+                <tr>
+                <td></td>
+                <td>Epothilone B delays tearing <em>more</em> than it delays loss of righting</td>
+                <td>0.15</td>
+                </tr>
+                <tr>
+                <td><strong>4A</strong> Conduction delay</td>
+                <td>Capacity invariant to $\Delta t_{\mathrm{axon}}$, tracking local phase-coding precision</td>
+                <td><strong>0.80</strong></td>
+                </tr>
+                <tr>
+                <td><strong>4B</strong> CDA crossover</td>
+                <td>Ceiling compression (plateau drops)</td>
+                <td>0.35</td>
+                </tr>
+                <tr>
+                <td></td>
+                <td>Gate leakage (plateau holds, intrusions rise)</td>
+                <td>0.40</td>
+                </tr>
+                <tr>
+                <td></td>
+                <td>Indistinguishable from midazolam</td>
+                <td>0.25</td>
+                </tr>
+                <tr>
+                <td><strong>5</strong> Physiological torus (§7)</td>
+                <td>Effective dimension falls stepwise, cognitive rings decoupling before vegetative</td>
+                <td>0.65</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>Three of these deserve comment.</p>
+                <p><strong>Experiment 2 at 0.03 is not a reason to skip it.</strong> The full conjunction is six conditions deep and conjunctions are brutal; the partial results carry most of the information, and a clean negative on the membrane phenocopy arm alone would settle more than the series has settled so far. But a 3% prior should be stated before a laboratory commits a year to it, not discovered afterwards.</p>
+                <p><strong>Experiment 4A at 0.80 refutes a position of our own, and it is worth being exact about which one.</strong> Part II developed Hypothesis B — that the ceiling is set by trans-cortical conduction delay, $k_{\max} \approx \tau_{1}/\tau_{\mathrm{cond}}$ — as its own contribution, not as a foil to knock down. We expect it to fail, because the cross-species invariant already indicates it does. What falls with it is an L3/L4 mechanism already priced at 0.12 and 0.03. <strong>L1 and L2 are untouched</strong>, since neither makes any claim about where the width comes from. Publishing that expectation before the data is the only thing that makes the rest of these numbers worth reading.</p>
+                <p><strong>Experiment 1's spread is the honest shape of L2.</strong> We think the gate almost certainly works (0.85) and are close to a coin flip on whether narrowness adds anything beyond it (0.45). If the answer is no, Part I's central claim degrades from "bounded registers force abstraction" to "external verification prevents drift" — true, useful, and much less interesting.</p>
+                <h3>5.3 Does this hold together?</h3>
+                <p>Taking the layers at their stated credences: the <strong>direction</strong> of the thesis — cognition as embodied thermodynamic control, invariants recovered from relational structure, no second ontological realm, a bounded arbitration stage — we would back at roughly <strong>0.8</strong>. The <strong>specific mechanism</strong> by which the register's width is set we would back at <strong>0.12</strong>, and its strongest form at <strong>0.03</strong>.</p>
+                <p>That is an uncomfortable but coherent position, and it has a consequence for what follows. The next section rests on L1 and L2 and on standard dynamical systems. <strong>It does not rest on L3 or L4, and nothing in it should be read as support for them.</strong> If Experiment 4A comes back as expected and L3 falls, §6 stands unchanged.</p>
+                <hr />
+                <h2>6. The nested rings</h2>
+                <p>Here is what the register is mounted on.</p>
+                <p>A living body is not one oscillator. It is a stack of them, spanning roughly seven orders of magnitude in frequency, each a genuine limit cycle with an identified generator and a delayed-feedback mechanism that produces it.</p>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Ring</th>
+                <th>Approximate rate</th>
+                <th>Generator</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Circadian</td>
+                <td>$\sim 11.6\ \mu\mathrm{Hz}$ (24 h)</td>
+                <td>SCN transcription–translation feedback loop (Takahashi, 2017)</td>
+                </tr>
+                <tr>
+                <td>Segmentation clock</td>
+                <td>$\sim 0.14\ \mathrm{mHz}$ (2 h)</td>
+                <td>Hes1 delayed negative feedback (Hirata et al., 2002)</td>
+                </tr>
+                <tr>
+                <td>NF-$\kappa$B signalling</td>
+                <td>$\sim 0.17\ \mathrm{mHz}$ (100 min)</td>
+                <td>I$\kappa$B feedback (Nelson et al., 2004)</td>
+                </tr>
+                <tr>
+                <td>Cortisol pulsatility</td>
+                <td>$\sim 0.2\text{–}0.3\ \mathrm{mHz}$ (60–90 min)</td>
+                <td>HPA feedforward–feedback delay (Walker, Terry &amp; Lightman, 2010)</td>
+                </tr>
+                <tr>
+                <td>p53 response</td>
+                <td>$\sim 0.05\ \mathrm{mHz}$ (5.5 h)</td>
+                <td>Mdm2 feedback (Lahav et al., 2004)</td>
+                </tr>
+                <tr>
+                <td>Insulin secretion</td>
+                <td>$\sim 2\text{–}3\ \mathrm{mHz}$ (5–10 min)</td>
+                <td>$\beta$-cell metabolic/calcium coupling</td>
+                </tr>
+                <tr>
+                <td>Gastric slow wave</td>
+                <td>$\sim 0.05\ \mathrm{Hz}$ (3 cpm)</td>
+                <td>Interstitial cells of Cajal</td>
+                </tr>
+                <tr>
+                <td>Mayer wave</td>
+                <td>$\sim 0.1\ \mathrm{Hz}$</td>
+                <td>Baroreflex loop delay</td>
+                </tr>
+                <tr>
+                <td>Respiration</td>
+                <td>$\sim 0.2\text{–}0.3\ \mathrm{Hz}$</td>
+                <td>preBötzinger complex</td>
+                </tr>
+                <tr>
+                <td>Cardiac</td>
+                <td>$\sim 1\ \mathrm{Hz}$</td>
+                <td>Sinoatrial node</td>
+                </tr>
+                <tr>
+                <td>Theta</td>
+                <td>$4\text{–}8\ \mathrm{Hz}$</td>
+                <td>Septo-hippocampal and thalamocortical loops</td>
+                </tr>
+                <tr>
+                <td>Gamma</td>
+                <td>$30\text{–}80\ \mathrm{Hz}$</td>
+                <td>Fast-spiking interneuron networks</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p><strong>Not all of these are measurable in one sitting, and §7 depends on which.</strong> A ring contributes to a measurable torus only if it completes several cycles inside the recording window. Cardiac, respiratory, Mayer, gastric, theta and gamma all do within minutes. Cortisol and NF-$\kappa$B need a full night. The circadian ring, the segmentation clock and the p53 response cycle too slowly for any feasible session: across a single recording they act as slow parameters setting the operating point of the faster rings, not as rings whose phase can be locked. They stay in the table because they are part of the architecture, and are excluded from §7 because one cycle cannot establish phase-locking.</p>
+                <h3>6.1 Why this is a torus, and in what sense</h3>
+                <p>The mathematics here is exact and requires no interpretation. A sustained oscillation is a closed orbit in phase space — topologically a circle, $S^{1}$. Two oscillators running together occupy the product of their circles, $S^{1} \times S^{1} = T^{2}$: a two-dimensional torus. Couple $n$ of them and the joint state moves on $T^{n}$.</p>
+                <p>So the claim "physiological state lives on a torus" is not a metaphor and not a mystical geometry. It is what the product of $n$ limit cycles <em>is</em>.</p>
+                <p><strong>But the interesting physics is in the qualification, and this is where loose versions of the idea go wrong.</strong> The trajectory fills $T^{n}$ densely only while the oscillators remain mutually incommensurate. As coupling strengthens, or as frequency ratios approach rationals, the oscillators phase-lock: the trajectory collapses onto a closed orbit <em>on</em> the torus and the effective dimension drops. The regions of parameter space where this happens are Arnold tongues, and the whole apparatus is standard (Pikovsky, Rosenblum &amp; Kurths, 2001).</p>
+                <p>Physiological rings do lock. Cardiac and respiratory rhythms show genuine $n{:}m$ phase synchronization — distinct from respiratory sinus arrhythmia, which is frequency modulation rather than locking — with synchronized epochs lasting up to twenty minutes during quiet spontaneous breathing (Schäfer, Rosenblum, Kurths &amp; Abel, 1998; Schäfer et al., 1999). Respiration entrains limbic oscillations in humans: intracranial recordings show breathing-locked activity in piriform cortex, amygdala and hippocampus, with measurable consequences for emotional discrimination and recall, and the effect is specific to nasal breathing (Zelano et al., 2016). Cardiac phase modulates visual detection and self-related processing (Park &amp; Tallon-Baudry, 2014). Theta and gamma are coupled by the phase–amplitude relationship Part I already used.</p>
+                <p><strong>The effective dimension of the physiological torus is therefore a variable, not a constant</strong> — and a physiologically meaningful one. Reduced heart-rate variability predicts mortality, and loss of complexity in physiological dynamics is a general marker of disease and ageing (Goldberger et al., 2002). Over-locking is pathological; complete decoupling is pathological; health occupies a partially coupled regime between them.</p>
+                <p>That is a considerably better claim than "the body is a torus", because it is measurable and it can be wrong.</p>
+                <h3>6.2 What birth actually does</h3>
+                <p>A tempting story says the rings ignite at birth: lungs inflate, the foramen ovale closes, the gut begins, sensory gradients hit the skin, and the organism closes its own thermodynamic loop for the first time.</p>
+                <p><strong>The timing is wrong and the claim should not be made.</strong> The heart beats from around the fifth week. Fetal breathing movements occur in utero. Enteric and circadian rhythms are running prenatally, the latter entrained to maternal signals. The fetus is already an autopoietic system with most of its rings turning.</p>
+                <p>What birth changes is the <strong>coupling topology</strong>, and that change is dramatic enough without exaggeration. Several rings that were slaved to maternal physiology — gas exchange, thermoregulation, nutrient delivery — become autonomously closed within minutes, and the circulatory graph is physically rewired as the shunts shut. Birth adds rings and re-routes the couplings. It does not start the engine.</p>
+                <p>We make the correction here because the overstated version is the kind of thing that, printed once, is quoted back at the series forever.</p>
+                <hr />
+                <h2>7. Experiment 5 — Effective dimension of the physiological torus</h2>
+                <p>Part III cut its fifth experiment, an acoustic entrainment protocol, on the grounds that no outcome would have killed anything. This replaces it. It is the cheapest experiment in the series, it is non-invasive apart from one arm, and it uses the same persistent-homology toolkit as Experiment 3.</p>
+                <h3>(a) Mechanism tested</h3>
+                <p>Whether the nested-ring picture in §6 is real, and whether the rings decouple in a <strong>layered order</strong> — cognitive before vegetative — as the architecture requires. Parts I–III assert that the arbitration register sits on top of a stack of slower homeostatic loops and can be disengaged without disengaging them. That is exactly what anaesthesia appears to do clinically, and it has never been measured as a change in the dimension of the joint state.</p>
+                <h3>(b) Protocol and orthogonal controls</h3>
+                <p>$N \approx 40$. Simultaneous continuous recording of: ECG; respiratory flow and effort; electrogastrography; continuous non-invasive blood pressure for Mayer waves; and 64-channel EEG for theta and gamma. Two conditions, run separately:</p>
+                <ol>
+                <li><strong>Graded sedation.</strong> Stepped target-controlled propofol infusion from fully awake to loss of responsiveness, with a benzodiazepine comparator arm at equisedative dose to separate general sedation from agent-specific effects.</li>
+                <li><strong>Natural sleep.</strong> The same montage across a full night, scored conventionally, which requires no drug at all and should show the same layered decoupling if the architecture is right.</li>
+                </ol>
+                <p><strong>Analysis — three convergent measures, not one.</strong> Estimating the dimension of a joint attractor across six rings by persistent homology on a combined embedding does not work, and a reviewer from topological data analysis will say so immediately: recovering $b_{5}$ or $b_{6}$ from noisy, non-stationary biological series demands sample counts physiological recording cannot supply, and high-dimensional cavities are the first structure to die under noise. Dimension is therefore estimated three ways with different failure modes.</p>
+                <ol>
+                <li><strong>Pairwise and triple-wise topology.</strong> Persistent homology restricted to two- and three-ring embeddings, where $b_{1}$ and $b_{2}$ are tractable and interpretable. This is where a torus is actually visible.</li>
+                <li><strong>Synchronization matrix structure.</strong> The full $n{:}m$ phase-locking matrix over all ring pairs, with its eigenvalue spectrum read for the number of effectively independent oscillator clusters. Cheap, robust to noise, and it degrades gracefully rather than collapsing.</li>
+                <li><strong>Correlation dimension $D_{2}$</strong> (Grassberger &amp; Procaccia, 1983) on the joint embedding, as a single global scalar — reported with its known caveats, since $D_{2}$ assumes a stationarity that graded sedation violates and must be computed in short windows that pass a stationarity test.</li>
+                </ol>
+                <p>Agreement across all three is the result. Disagreement is reported as disagreement, not resolved by selecting the favourable measure. Pre-register embedding parameters, persistence thresholds and window lengths; each is a degree of freedom capable of manufacturing a finding.</p>
+                <p><strong>Controls for the obvious artefacts.</strong> Propofol depresses respiration and alters heart rate directly, which will change ring frequencies regardless of coupling. The analysis must therefore be run on phase relationships normalised for instantaneous frequency, and a surrogate-data arm — phase-randomised signals preserving each ring's spectrum — establishes the null distribution for apparent coupling.</p>
+                <h3>(c) Primary readouts</h3>
+                <p>Effective torus dimension as a function of sedation depth and sleep stage; per-pair synchronization index; and the <strong>order</strong> in which pairs decouple.</p>
+                <h3>(d) Falsification verdict</h3>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Observation</th>
+                <th>Verdict</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>No coupling above the surrogate null at any depth</td>
+                <td><strong>Picture dies.</strong> The rings are independent and there is no torus to speak of.</td>
+                </tr>
+                <tr>
+                <td>Effective dimension falls uniformly across all ring pairs</td>
+                <td><strong>Layered architecture dies.</strong> Sedation is global depression, not selective disengagement.</td>
+                </tr>
+                <tr>
+                <td>Theta–gamma and respiration–limbic coupling fall first; cardiorespiratory coupling preserved or increased</td>
+                <td><strong>Supports the layered picture.</strong> The register disengages above an intact vegetative stack.</td>
+                </tr>
+                <tr>
+                <td>Effective dimension <em>rises</em> with sedation</td>
+                <td>Falsifies the loss-of-complexity direction and would need explaining.</td>
+                </tr>
+                <tr>
+                <td>Sleep shows the pattern but propofol does not, or vice versa</td>
+                <td>Agent-specific; the architecture claim is not supported by anaesthesia alone.</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>The third row is the one the architecture predicts, at 0.65. Note that it is also the row most consistent with ordinary clinical observation — anaesthetists have watched awareness vanish while the heart and lungs continue for a century and a half — which is a reason to doubt the experiment adds much, and the main argument against running it first.</p>
+                <hr />
+                <h2>8. The boundary</h2>
+                <p>What this part adds to the series: an account of what engages the register, grounded in interoceptive gradients and the neuromodulatory systems that act on them; a reason the register needs live sensory input to stay calibrated; the correct name for the boundary that makes integrated state available while hiding the substrate; explicit credences for every claim; and a measurable version of the toroidal picture, with an experiment attached.</p>
+                <p>What it does not add: any progress on why there is experience inside the blanket. The asymmetry of access is structural and we can point at it. The hard problem is where it was.</p>
+                <p>Nor does it rescue Part II. The nested-ring picture in §6 is dynamical systems and physiology; it says nothing about the cytoskeleton, and we would be doing exactly what this series was written against if we let a correct piece of mathematics about coupled oscillators lend borrowed credibility to a conjecture we have already priced at 0.12.</p>
+                <p>Part I argued that structure lives in relations rather than in an attic. Four parts in, the discipline that follows from it is unchanged: state the layer you are claiming, price it, and say which observation would take it away.</p>
+                <hr />
+                <h2>References</h2>
+                <ul>
+                <li><strong>Aston-Jones, G., &amp; Cohen, J. D.</strong> (2005). An integrative theory of locus coeruleus–norepinephrine function: Adaptive gain and optimal performance. <em>Annual Review of Neuroscience</em>, 28, 403–450.</li>
+                <li><strong>Barrett, L. F., &amp; Simmons, W. K.</strong> (2015). Interoceptive predictions in the brain. <em>Nature Reviews Neuroscience</em>, 16(7), 419–429.</li>
+                <li><strong>Bouret, S., &amp; Sara, S. J.</strong> (2005). Network reset: A simplified overarching theory of locus coeruleus noradrenaline function. <em>Trends in Neurosciences</em>, 28(11), 574–582.</li>
+                <li><strong>Chatham, C. H., Frank, M. J., &amp; Badre, D.</strong> (2014). Corticostriatal output gating during selection from working memory. <em>Neuron</em>, 81(4), 930–942.</li>
+                <li><strong>Craig, A. D.</strong> (2002). How do you feel? Interoception: The sense of the physiological condition of the body. <em>Nature Reviews Neuroscience</em>, 3(8), 655–666.</li>
+                <li><strong>Goldberger, A. L., Amaral, L. A. N., Hausdorff, J. M., Ivanov, P. Ch., Peng, C.-K., &amp; Stanley, H. E.</strong> (2002). Fractal dynamics in physiology: Alterations with disease and aging. <em>Proceedings of the National Academy of Sciences</em>, 99(suppl. 1), 2466–2472.</li>
+                <li><strong>Grassberger, P., &amp; Procaccia, I.</strong> (1983). Measuring the strangeness of strange attractors. <em>Physica D: Nonlinear Phenomena</em>, 9(1–2), 189–208.</li>
+                <li><strong>Hirata, H., Yoshiura, S., Ohtsuka, T., Bessho, Y., Harada, T., Yoshikawa, K., &amp; Kageyama, R.</strong> (2002). Oscillatory expression of the bHLH factor Hes1 regulated by a negative feedback loop. <em>Science</em>, 298(5594), 840–843.</li>
+                <li><strong>Lahav, G., Rosenfeld, N., Sigal, A., Geva-Zatorsky, N., Levine, A. J., Elowitz, M. B., &amp; Alon, U.</strong> (2004). Dynamics of the p53-Mdm2 feedback loop in individual cells. <em>Nature Genetics</em>, 36(2), 147–150.</li>
+                <li><strong>Mason, O. J., &amp; Brady, F.</strong> (2009). The psychotomimetic effects of short-term sensory deprivation. <em>The Journal of Nervous and Mental Disease</em>, 197(10), 783–785.</li>
+                <li><strong>Nelson, D. E., Ihekwaba, A. E. C., Elliott, M., et al.</strong> (2004). Oscillations in NF-$\kappa$B signaling control the dynamics of gene expression. <em>Science</em>, 306(5696), 704–708.</li>
+                <li><strong>O'Reilly, R. C., &amp; Frank, M. J.</strong> (2006). Making working memory work: A computational model of learning in the prefrontal cortex and basal ganglia. <em>Neural Computation</em>, 18(2), 283–328.</li>
+                <li><strong>Park, H.-D., &amp; Tallon-Baudry, C.</strong> (2014). The neural subjective frame: From bodily signals to perceptual consciousness. <em>Philosophical Transactions of the Royal Society B</em>, 369(1641), 20130208.</li>
+                <li><strong>Pikovsky, A., Rosenblum, M., &amp; Kurths, J.</strong> (2001). <em>Synchronization: A Universal Concept in Nonlinear Sciences</em>. Cambridge University Press.</li>
+                <li><strong>Schäfer, C., Rosenblum, M. G., Kurths, J., &amp; Abel, H.-H.</strong> (1998). Heartbeat synchronized with ventilation. <em>Nature</em>, 392(6673), 239–240.</li>
+                <li><strong>Schäfer, C., Rosenblum, M. G., Abel, H.-H., &amp; Kurths, J.</strong> (1999). Synchronization in the human cardiorespiratory system. <em>Physical Review E</em>, 60(1), 857–870.</li>
+                <li><strong>Sterling, P.</strong> (2012). Allostasis: A model of predictive regulation. <em>Physiology &amp; Behavior</em>, 106(1), 5–15.</li>
+                <li><strong>Takahashi, J. S.</strong> (2017). Transcriptional architecture of the mammalian circadian clock. <em>Nature Reviews Genetics</em>, 18(3), 164–179.</li>
+                <li><strong>Wackermann, J., Pütz, P., &amp; Allefeld, C.</strong> (2008). Ganzfeld-induced hallucinatory experience, its phenomenology and cerebral electrophysiology. <em>Cortex</em>, 44(10), 1364–1378.</li>
+                <li><strong>Walker, J. J., Terry, J. R., &amp; Lightman, S. L.</strong> (2010). Origin of ultradian pulsatility in the hypothalamic–pituitary–adrenal axis. <em>Proceedings of the Royal Society B</em>, 277(1688), 1627–1633.</li>
+                <li><strong>Zelano, C., Jiang, H., Zhou, G., Arora, N., Schuele, S., Rosenow, J., &amp; Gottfried, J. A.</strong> (2016). Nasal respiration entrains human limbic oscillations and modulates cognitive function. <em>The Journal of Neuroscience</em>, 36(49), 12448–12467.</li>
+                </ul>
+                <p><em>Parts I–III carry the references for structural realism, the cytoskeletal conjecture, and the falsification suite respectively.</em></p>
+
+            </div>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-6 w-auto opacity-75">
+                <span class="text-slate-500 font-mono text-xs font-bold mt-0.5">Labs</span>
+            </div>
+            <div class="flex space-x-6 text-sm">
+                <a href="https://github.com/lodgeit-labs" class="text-slate-500 hover:text-white transition">GitHub</a>
+                <a href="https://lodgeit.net.au" class="text-slate-500 hover:text-white transition">LodgeiT Commercial</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
