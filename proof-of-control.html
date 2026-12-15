@@ -166,6 +166,31 @@ individual custodian, documented retention, and contractual backup obligations w
 operates the substrate. We are not claiming these are done. We are saying what they are, and that
 we know the difference between the mechanism and the deployment.</p>
 
+<h2 id="published-record">The published record</h2>
+
+<p>The acceptance described above is published as a signed Nostr event under our publisher key, so
+it can be fetched and verified without trusting this page, this server, or us:</p>
+
+<ul>
+  <li><strong>Event ID:</strong> <code>c69fad620108de65251922ba85115e0a7b990a3d5e38943b8f56fe7db7d3fa5c</code></li>
+  <li><strong>Publisher:</strong> <code>npub1u4dufwpdhkvpycku3563unspukrw93z338px3q0j8uk5zahdg56sz7usph</code></li>
+  <li><strong>Signing key:</strong> <code>e55bc4b82dbd981262dc8d351e4e01e586e2c45189c26881f23f2d4176ed4535</code></li>
+  <li><strong>Published:</strong> 2026-12-15, to our canonical relay set; confirmed retrievable
+  through a public indexer the same day.</li>
+  <li><strong>Immutable:</strong> kind 30023 addressable event, <code>d</code> tag
+  <code>lodgeit-documentary-acceptance-2026-12-15</code>. Nothing can overwrite it except a newer
+  event under the same tag from the same key.</li>
+</ul>
+
+<p>To check it without taking our word for any of this: fetch the event ID from any relay, confirm
+the signature against the publisher key, and confirm the two SHA-256 digests inside the body are the
+accepted document and the commissioning party&rsquo;s closeout. That is the same test the page asks
+of anyone else, applied to ourselves.</p>
+
+<p>When the backup work at § <a href="#deployment-limits">The limits of the current deployment</a>
+is done, the record of it will be published as a separate event under a different tag, so this one
+survives unaltered.</p>
+
 <h2>Why LodgeiT brings this</h2>
 
 <p>LodgeiT Labs builds open-source infrastructure for financial truth: deterministic engines,
