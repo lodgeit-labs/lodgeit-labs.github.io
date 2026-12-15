@@ -80,7 +80,7 @@
         <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <span class="font-mono text-xs uppercase tracking-widest"><span class="text-amber-300">Research benchmark</span> <span class="text-slate-500">&middot;</span> <span class="text-green-400">OPEN &middot; Seeking implementer</span></span>
-                <span class="text-white bg-lodgeit-blue px-4 py-2 rounded-full text-sm font-mono font-bold">$2,000 AUD ex GST</span>
+                <span class="text-white bg-lodgeit-blue px-4 py-2 rounded-full text-sm font-mono font-bold">$2,000 AUD ex GST &middot; one award</span>
             </div>
             <h1 class="text-3xl md:text-5xl font-black text-white leading-tight mb-6"><span class="gradient-text">Quotient-register benchmark</span> &mdash; does a narrow register do independent work?</h1>
             <p class="text-slate-300 text-lg leading-relaxed mb-6">A multi-week engineering build with a compute bill, not a desk review. We have published a claim and priced our own confidence in it; this bounty buys the experiment that could kill it.</p>
@@ -206,7 +206,7 @@
                 <p><strong>The extended run is not part of this bounty.</strong> Three model families, 30 seeds per cell, $T = 1{,}000$, both tracks, with a mixed-effects analysis carrying random intercepts per seed and the pre-registered fixed effects, is the natural follow-on if the first result warrants it. We will scope and price that separately rather than promise it here.</p>
                 <p><strong>Required in the repo before any run:</strong> the $d^{*}$ derivation for both tracks, as a written proof. Sufficiency — every period-$(t+1)$ target is a function of the $d^{*}$ carried values plus that period's documents. Minimality — relative to the slot format above, no $d^{*}-1$ slots suffice, by a counting or independence argument. A benchmark whose $d^{*}$ is asserted rather than derived cannot test H3, because H3 is a claim about where the peak sits relative to $d^{*}$.</p>
                 <h2>5. The three outcomes that matter</h2>
-                <p>This is the part worth reading twice. All four rows are publishable and all four are paid.</p>
+                <p>This is the part worth reading twice. All four rows are publishable. <strong>There is one award, not four</strong>: it goes to whichever verdict is established first, and a refutation earns it exactly as a confirmation does.</p>
                 <div class="table-wrap">
                 <table>
                 <thead>
@@ -238,7 +238,7 @@
                 <h2>6. Verdict and acceptance</h2>
                 <p>Submissions are assessed on the same standard as every other bounty on this page, with the same three outcomes.</p>
                 <ul>
-                <li><strong>ACCEPT</strong> — the repo reproduces from a clean checkout on stated seeds; the $d^{*}$ derivations hold; the parser rejects what it should; the analysis matches the pre-registered plan; and the verdict on H1, H2 and H3 follows from the numbers rather than from the discussion. <strong>A clean refutation of H2 and H3 is an ACCEPT.</strong></li>
+                <li><strong>ACCEPT</strong> — the repo reproduces from a clean checkout on stated seeds; the $d^{*}$ derivations hold; the parser rejects what it should; the analysis matches the pre-registered plan; and the verdict on H1, H2 and H3 follows from the numbers rather than from the discussion. <strong>A clean refutation of H2 and H3 is an ACCEPT</strong> — and it wins the award if it lands first. It does not create a second one.</li>
                 <li><strong>FIX</strong> — the work is sound but something specific is missing: an underivable $d^{*}$, an unmatched $M$ across tracks, a parser that lets packed values through, or an analysis that deviates from plan without saying so. One round of revision, then re-assessed.</li>
                 <li><strong>REJECT</strong> — results not reproducible from the repo, tracks not matched on $M$, or the peak claim rests on post-hoc re-derivation of $d^{*}$.</li>
                 </ul>
@@ -253,11 +253,13 @@
                 <li>Negative results are paid in full. Nobody should be reaching for a peak that is not there.</li>
                 </ol>
                 <h2>8. Terms</h2>
-                <p><strong>Payment.</strong> Paid on receipt of your invoice, on ACCEPT. Inference and compute costs are reimbursed separately at invoice, and we will agree a ceiling before you start rather than after.</p>
+                <p><strong>Payment.</strong> <strong>One award, paid once.</strong> <span class="mathjax_ignore">$</span>2,000 AUD ex GST, to the first accepted submission, on receipt of your invoice. The bounty then closes. Later submissions, replications and re-runs are published and credited if they are good, but they are not paid.</p>
+                <p><strong>Compute.</strong> Reimbursed at invoice for the awarded submission only, up to a ceiling agreed in writing before you start. Indicative ceiling <span class="mathjax_ignore">$</span>1,500 AUD. A run that is not awarded is not reimbursed.</p>
+                <p><strong>Total exposure.</strong> This bounty commits one prize of <span class="mathjax_ignore">$</span>2,000 and one agreed compute ceiling. It is not an open offer, and it does not scale with the number of people who attempt it.</p>
                 <p><strong>IP.</strong> Public repo under MIT or Apache-2.0, your choice. You keep authorship. We ask for the right to cite and reproduce the results in this series.</p>
                 <p><strong>Named credit is the default.</strong> Your name on the bounty record and in any paper that uses the result. Anonymity on request.</p>
                 <p><strong>Non-acceptance.</strong> If we cannot accept, you get the reasons in writing, specifically, and one round of revision as a FIX.</p>
-                <p><strong>Reservation.</strong> Tell us before you start so we can mark it reserved. We would rather not have three people run the same 640 cells.</p>
+                <p><strong>Reservation.</strong> Tell us before you start so we can mark it reserved. <strong>Reservation does not multiply awards</strong> — there is one. If a run is already under way we will say so, and a second run is at your own cost with no prize attached.</p>
                 <h2>References</h2>
                 <ul>
                 <li><a href="/blog/2026-12-11-the-coaxial-clutch/">Part I — No attic required</a>: the architectural claim and the $X/G$ quotient argument.</li>
