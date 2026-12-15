@@ -32,7 +32,7 @@
 
 <p class="lede"><em>Internal validation proves a report is internally coherent. It cannot prove the
 filer controls what the report declares. That gap is where LodgeiT Labs anchors.</em><br>
-<em>LodgeiT Labs &middot; October 2026 &middot; draft v1</em></p>
+<em>LodgeiT Labs &middot; December 2026 &middot; draft v2</em></p>
 
 <h2>The problem internal validation cannot solve</h2>
 
@@ -67,8 +67,11 @@ never leaves the holder&rsquo;s control: the disclosure system requests a signat
 that names the disclosure and the claimed address; the holder&rsquo;s remote signer (a bunker, held
 by the filer, not by us and not by the validator) returns a signature; the signature is published to
 Nostr relays and is independently verifiable against the holder&rsquo;s public key. We have proven
-this end to end &mdash; external signing across independent relays, with per-relay signatures
-verified &mdash; so it is a working mechanism, not a design sketch.</p>
+this end to end &mdash; external signing across four independent relays (primal, nos.lol, yakihonne,
+coracle), with every per-relay signature independently re-verified against the signer&rsquo;s public
+key from a separate machine, most recently on 14 December 2026 &mdash; so it is a working mechanism,
+not a design sketch. The limits of the <em>deployment</em> behind it are set out
+<a href="#deployment-limits">below</a>; the limits of the <em>mechanism</em> are not the same thing.</p>
 
 <p>The result is an attestation with three properties a disclosure consumer can check without
 trusting us, the filer, or any single relay:</p>
@@ -124,6 +127,44 @@ external anchor narrows the gap on the <em>control</em> axis, it does not close 
 axis. We say this plainly because over-claiming here is how a reality anchor loses the credibility
 that makes it worth anchoring with.
 </div>
+
+<h2 id="deployment-limits">The limits of the current deployment</h2>
+
+<p>The mechanism is sound and the deployment behind it is small. We would rather say how small than
+let a reader assume otherwise, because a control attestation is only as durable as the key that signs
+it. As at December 2026 the signing key for our own reference deployment sits in a single hosted
+signer, on one substrate account, administered by a three-person firm, and there is <strong>no
+retained offline backup of that key</strong>. That is a real limitation, documented here rather than
+left for a client to discover.</p>
+
+<p><strong>How a loss could occur.</strong></p>
+
+<ul>
+  <li><strong>Loss of the signer&rsquo;s vault or its passphrase.</strong> The identity cannot sign
+  again. Nothing already published is invalidated &mdash; signatures stay verifiable forever &mdash;
+  but no further attestation can be produced under that key.</li>
+  <li><strong>Loss of the substrate account.</strong> Same outcome, with nothing to restore from,
+  because no offline copy is held.</li>
+  <li><strong>Compromise of the key.</strong> Worse than loss. Earlier attestations remain valid
+  signatures, and whoever holds the key can produce new ones until counterparties are told to stop
+  trusting it.</li>
+</ul>
+
+<p><strong>What that means for use.</strong> An attestation is independently verifiable forever; a
+lost signer does not retroactively weaken it. What is not guaranteed is <em>continuity of identity</em>
+&mdash; a lost signer means a new key, re-established with every counterparty, and no extension of the
+old one. So today proof-of-control belongs <em>alongside</em> internal validation as a strengthening of
+the control axis, not as a party&rsquo;s only control evidence. We will say when that changes rather
+than assume it has.</p>
+
+<p><strong>How we mitigate it, in the order we would do it.</strong> Before anyone depends on this
+commercially: an offline sealed copy of the vault and its passphrase, held in two locations, opened
+only in rehearsal, with an annual test that must unlock to the pinned public key and produce a
+verifiable signature. Before scale: substrate portability, so the signer moves to infrastructure we
+control and the identity is re-established by restore rather than by re-mint. At scale: a named
+individual custodian, documented retention, and contractual backup obligations where a third party
+operates the substrate. We are not claiming these are done. We are saying what they are, and that
+we know the difference between the mechanism and the deployment.</p>
 
 <h2>Why LodgeiT brings this</h2>
 
