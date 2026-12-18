@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waiting for the state — our Phase 2 submission to the OECD on Law as Code | LodgeiT.org</title>
+    <meta name="description" content="Following our Phase 1 participation, the OECD Secretariat invited LodgeiT Labs to contribute to Phase 2 of its international Law as Code consultation. Why we ranked Primacy of Enacted Law first and State-Monopoly Accountability last — and how an open, hash-pinned global marketplace solves what 190 isolated government portals cannot.">
+
+    <meta property="og:title" content="Waiting for the state — our Phase 2 submission to the OECD on Law as Code">
+    <meta property="og:description" content="Following our Phase 1 participation, the OECD Secretariat invited LodgeiT Labs to contribute to Phase 2 of its international Law as Code consultation. Why we ranked Primacy of Enacted Law first and State-Monopoly Accountability last — and how an open, hash-pinned global marketplace solves what 190 isolated government portals cannot.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://lodgeit.org/blog/2026-12-18-waiting-for-the-state/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lodgeit: { blue: '#0066FF', light: '#4D94FF', dark: '#004CCC' },
+                        obsidian: '#0a0f1a',
+                        slate: { 850: '#151e2e', 900: '#0f172a', 950: '#0b1120' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(0, 102, 255, 0.4)',
+                        'glow': '0 0 40px rgba(0, 102, 255, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- MathJax for LaTeX notation -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+    <style>
+        body { background-color: #0a0f1a; color: #e2e8f0; }
+        .gradient-text {
+            background: linear-gradient(to right, #ffffff, #4D94FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .prose-lodgeit { color: #cbd5e1; }
+        /* MathJax + Tailwind preflight fix.
+           Tailwind preflight ships `svg{display:block}`; MathJax v3 defines no
+           display rule for an inline container, so an inline mjx-container ends up
+           holding a block svg and the line box splits around every formula.
+           Restore inline flow. Do not set vertical-align here: MathJax writes
+           svg.style.verticalAlign at runtime and owns baseline alignment. */
+        .prose-lodgeit mjx-container { display: inline-block; }
+        .prose-lodgeit mjx-container > svg { display: inline-block; }
+        .prose-lodgeit mjx-container[display="true"] { display: block; }
+        .prose-lodgeit .math-display { text-align: center; overflow-x: auto; overflow-y: hidden; }
+        .prose-lodgeit h2 {
+            color: #ffffff;
+            font-size: 1.875rem;
+            line-height: 2.25rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            border-top: 1px solid rgba(30, 41, 59, 0.5);
+            padding-top: 2.5rem;
+        }
+        .prose-lodgeit h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+        .prose-lodgeit h3 {
+            color: #ffffff;
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .prose-lodgeit p {
+            font-size: 1.0625rem;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+        }
+        .prose-lodgeit ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .prose-lodgeit ol {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .prose-lodgeit li {
+            margin-bottom: 0.5rem;
+            font-size: 1.0625rem;
+            line-height: 1.7;
+        }
+        .prose-lodgeit strong { color: #ffffff; font-weight: 600; }
+        .prose-lodgeit em { color: #4D94FF; font-style: normal; }
+        .prose-lodgeit a { color: #4D94FF; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        .prose-lodgeit a:hover { color: #ffffff; }
+        .prose-lodgeit code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            color: #4D94FF;
+            background-color: rgba(77, 148, 255, 0.08);
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+        }
+        .prose-lodgeit blockquote {
+            border-left: 3px solid #0066FF;
+            padding-left: 1.25rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #94a3b8;
+        }
+        .prose-lodgeit table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+        }
+        .prose-lodgeit th, .prose-lodgeit td {
+            border: 1px solid rgba(30, 41, 59, 0.8);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+        .prose-lodgeit th { color: #ffffff; background-color: rgba(77, 148, 255, 0.06); font-weight: 600; }
+        .prose-lodgeit .table-wrap { overflow-x: auto; }
+
+        .pull-card {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.08), rgba(77, 148, 255, 0.02));
+            border: 1px solid rgba(77, 148, 255, 0.25);
+            border-radius: 1rem;
+            padding: 1.75rem 2rem;
+            margin: 2rem 0;
+        }
+        .pull-card p:last-child { margin-bottom: 0; }
+    </style>
+</head>
+<body class="font-sans antialiased grid-bg selection:bg-lodgeit-blue selection:text-white min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-obsidian/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-3">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-8 w-auto">
+                <span class="text-lodgeit-light font-mono text-sm font-bold tracking-tight mt-1">.ORG</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+                <a href="/scene-protocol/" class="hover:text-white transition">Scene Protocol</a>
+                <a href="/#discipline" class="hover:text-white transition">Discipline</a>
+                <a href="/#ecosystem" class="hover:text-white transition">Ecosystem</a>
+                <a href="/blog/" class="hover:text-white transition">Blog</a>
+                <a href="/bounties/" class="hover:text-white transition">Bounties</a>
+                <a href="https://github.com/lodgeit-labs" target="_blank" class="hover:text-white transition">GitHub Organization</a>
+                <a href="https://lodgeit.net.au" target="_blank" class="hover:text-white transition">LodgeiT Commercial</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- Article -->
+        <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+
+            <!-- Breadcrumb -->
+            <p class="mb-8">
+                <a href="/blog/" class="text-slate-500 hover:text-white font-mono text-xs uppercase tracking-widest transition">&larr; Blog</a>
+            </p>
+
+            <!-- Meta -->
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+                <span class="text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">The Discipline</span>
+                <span class="text-slate-500 font-mono text-xs">2026-12-18</span>
+                <span class="text-slate-500 font-mono text-xs">&middot; ~8 min read</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
+                <span class="gradient-text">Waiting for the state</span> &mdash; our Phase 2 submission to the OECD on Law as Code
+            </h1>
+
+            <div class="prose-lodgeit">
+
+                <p><em>The Discipline · 18 December 2026</em></p>
+                <p>Earlier this year, LodgeiT Labs took part in Phase 1 of the OECD's public consultation on the digital provision of law (<em>Towards a Shared Reference Framework for Law as Code</em>, supported by SPRIND, Germany's Federal Agency for Breakthrough Innovation). Last night, following that Phase 1 mapping exercise, the OECD Secretariat invited us as an identified domain specialist to contribute to <strong>Phase 2: Developing principles and requirements</strong>, ahead of the Phase 3 drafting workshops scheduled for February to April 2027.</p>
+                <p>We submitted our Phase 2 response today. Because our long-term thesis is built in public — open statutory rules, public test suites, paid practitioner bounties, and metered receipts — we are publishing the substance of what we put on the record.</p>
+                <h2>What the OECD gets right — and the premise we challenged</h2>
+                <p>The OECD's framing paper diagnoses the status quo cleanly. Every time tax, welfare, corporate, or regulatory law is implemented in software, its logic is translated anew inside separate agency systems and private vendor silos. That duplication breeds silent inconsistency, opaque compliance lock-in, and unverified drift. As AI agents begin executing compliance and state-adjacent workflows directly, leaving statutory logic to probabilistic guesswork or closed black boxes is no longer just inefficient — it erodes the rule of law.</p>
+                <p>Where we part company with the draft framework is its institutional reflex. Throughout Section A, the consultation defines Law as Code as <em>"the state-authorised provision of authoritative law in force"</em>, anchored by <strong>Principle 7 (Accountability)</strong>: <em>"The state stays in charge of Law as Code and answerable for it."</em></p>
+                <p>On paper, keeping the state in charge sounds prudent. In practice, conflating <strong>constitutional sovereignty over enacted law</strong> with a <strong>state monopoly over executable code</strong> guarantees paralysis:</p>
+                <ol>
+                <li><strong>The clock mismatch:</strong> The OECD's draft reference framework is slated for publication in late 2027 or early 2028, after which 190 national bureaucracies would still face multi-year procurement cycles and acute aversion to software-error liability (even existing revenue-office calculators carry non-binding disclaimers). Meanwhile, AI agents are executing tax and accounting workflows <em>today</em> — and <a href="https://lodgeit.org/blog/2026-11-12-where-the-research-is/">recent empirical benchmarks</a> point one way: language models alone miscalculate statutory returns unless anchored to deterministic rules written and tested beforehand. Waiting for state-only provision creates a vacuum filled by hallucinating AI.</li>
+                <li><strong>Protocol history (OSI vs. TCP/IP):</strong> In the late 1980s, ministries and telecom incumbents mandated the committee-designed OSI networking stack while engineers shipped TCP/IP with running code. Market demand did not wait for OSI; commerce routed over TCP/IP because it existed, worked across borders, and imposed no central gatekeeper, and governments eventually adopted it.</li>
+                <li><strong>Global enterprise reality:</strong> Modern enterprises — and five-person digital firms — transact across dozens of tax, payroll, VAT/GST, and treaty jurisdictions simultaneously. Designing Law as Code around isolated national government portals condemns cross-border compliance to incompatible silos moving at the pace of the slowest ministry.</li>
+                </ol>
+                <p>In our Phase 2 ranking of the eight proposed principles, we placed <strong>Principle 1 (Primacy of enacted law)</strong> first (<code>#1</code>) and the OECD's state-centric <strong>Principle 7 (Accountability)</strong> dead last (<code>#8</code>). Those two bookends are two sides of one coin: <em>precisely because Parliament and the courts retain 100% sovereignty over enacted text (<code>#1</code>), an open marketplace can compete to compile, verify, and supply executable representations without usurping the legislature (<code>#8</code>).</em></p>
+                <div class="table-wrap">
+                <table>
+                <thead>
+                <tr>
+                <th>Dimension</th>
+                <th>State-Monopoly Portal Model (OECD Draft Premise)</th>
+                <th>Open Protocol Marketplace Model (LodgeiT Labs Submission)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><strong>Source of truth</strong></td>
+                <td>Enacted statute, mediated only by official state encodings</td>
+                <td>Enacted statute (<code>#1</code>), with persistent state-published clause URIs</td>
+                </tr>
+                <tr>
+                <td><strong>Who builds &amp; verifies</strong></td>
+                <td>Ministries, legislative committees, or single outsourced vendors</td>
+                <td>Plural builders + strictly independent credentialed practitioners via paid bounties</td>
+                </tr>
+                <tr>
+                <td><strong>Legal standing of code</strong></td>
+                <td>Blocks use until officially authorised</td>
+                <td>Tiered: reasonable-care evidence when practitioner-signed; penalty safe-harbour if agency-adopted</td>
+                </tr>
+                <tr>
+                <td><strong>Core deliverable</strong></td>
+                <td>Citizen web questionnaires, manual flowcharts, prose summaries</td>
+                <td>Headless zero-PII JSON/MCP interfaces, open repos, golden seeds, clause-linked proof traces</td>
+                </tr>
+                <tr>
+                <td><strong>Interoperability layer</strong></td>
+                <td>Global common definitions (<code>"resident"</code>) &amp; one round-trip rule AST</td>
+                <td>SBRM/Scene real-world event ontologies + namespace-scoped legal terms + conformance suites</td>
+                </tr>
+                <tr>
+                <td><strong>Funding &amp; upkeep</strong></td>
+                <td>Grant-funded pilots that stall when budgets expire</td>
+                <td>Sub-cent <code>HTTP 402 / L402</code> metering per hash funding maintainers, signers, and defect-finders</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <h2>1. Governance: accountability is derived, not asserted by monopoly</h2>
+                <p>When asked whether anything essential was missing from the OECD's eight principles, we proposed a ninth — <strong>Principle 9: Plural Provision, Incentive Alignment, and Temporal Lifecycle</strong>. Post-2020 government Rules-as-Code pilots rarely failed for lack of cleverness; they stalled because static grant projects have no economic engine to fund continuous verification and statutory upkeep across thousands of provisions.</p>
+                <p>Across the governance section (<code>A7</code>–<code>B1</code>), we put four concrete design rules forward:</p>
+                <ul>
+                <li><strong>Reword Principle 7 around protocol provenance rather than state monopoly:</strong> <em>"The state remains sovereign over enacted law, while every Law as Code representation carries verifiable provenance, allocated responsibility, and an open mechanism for challenge — whether provided by the state or the market."</em></li>
+                <li><strong>Strict four-eyes separation across an open market, with optional downstream safe harbours:</strong> Allocating transformation, verification, registries, execution, and defect challenge to third parties must never mean outsourcing to a single proprietary contractor. Competing builders write open rules; strictly independent credentialed domain practitioners (chartered tax advisers, CAs, CPAs, registered tax agents, and lawyers — not solely admitted barristers or state counsel) audit and cryptographically sign specific rule hashes via <a href="https://lodgeit.org/bounties/">paid forensic bounties</a>. Ministry "authorisation" remains solely with the responsible agency, operating as an <em>optional downstream safe-harbour endorsement</em> of battle-tested market hashes rather than a prior-restraint gate blocking publication.</li>
+                <li><strong>Skin in the game without uninsurable outcome liability:</strong> Attaching open-ended tort compensation to downstream taxpayer outcomes kills supply from both public agencies and private practitioners. Instead, good-faith reliance on an attested or safe-harbour hash should confer reasonable-care or administrative penalty protection while enacted statute prevails. Usage tolls accrue into signer escrow over a hash's effective window, paying out to adversarial defect-finders if an error is proven and lapsing automatically whenever the statute amends (<em><a href="https://lodgeit.org/bounties/from-bounties-to-ownership/">nobody earns on stale law</a></em>).</li>
+                <li><strong>A clear regulatory line between artefact attestation and client advice:</strong> Domestic professional rules must distinguish signing a public rule hash in an open registry from giving regulated advice on an individual client's facts (the exact boundary currently under Australian legal review in our <strong>Bounty #15</strong>).</li>
+                </ul>
+                <h2>2. Transformation: compile once, fail closed on discretion, and dodge the AST mirage</h2>
+                <p>Section B Part 2 proposed a five-step linear waterfall: <em>Legal Ontology → Translation → User Representation → Verification → Authorisation</em>. We agreed with <em>Ontology</em>, <em>Translation</em>, and <em>Verification</em>, dissented on bundling <em>User Representation</em> and <em>State Authorisation</em> into core transformation, and highlighted four neuro-symbolic boundaries:</p>
+                <ul>
+                <li><strong>Headless APIs and executable controlled natural language over drifting UIs:</strong> Bundling web questionnaires, 2D flowcharts, and manual prose summaries into statutory compilation builds brittle portals that drift from production code (and 2D flowcharts collapse under combinatorial explosion on real bitemporal, arithmetic tax statutes). The primary consumers of Law as Code at scale are enterprise platforms and AI agents calling headless interfaces. Using controlled natural language that compiles <em>directly</em> into deterministic logic — such as <a href="https://lodgeit.org/blog/2026-07-01-logical-english/">Logical English</a> — gives practitioners one text to ratify and machines one artefact to execute, emitting clause-linked justification trees automatically.</li>
+                <li><strong>Compile-time vs. run-time human oversight (Principle 8):</strong> Top-down state "human-in-the-loop" guidelines risk mandating performative per-case rubber-stamping across thousands of runs while leaving black-box code uninspected. Effective oversight splits compile time from run time: formal solvers (<code>SWI-Prolog</code>, <code>s(CASP)</code>, <code>Datalog</code>, <code>SMT/Z3</code>) and seeded counterfactual fault-kills (mutation testing) verify <em>internal logical consistency</em>, while paid domain experts ratify <em>external statutory fidelity</em> and golden-test expectations offline. Once a rule hash is ratified, deterministic engines execute settled math without manual recalculation.</li>
+                <li><strong>Abducible inputs and tri-state determinism for legal discretion:</strong> Statutory terms like <em>"reasonable"</em> or <em>"in good faith"</em> must neither force an entire provision out of code nor entice developers into hard-coding fake default heuristics. Open-textured terms belong in code as explicit <em>abducible input predicates</em>: the engine fails closed (<code>indeterminate</code>), previews exact deterministic <code>if-true / if-false</code> branch consequences, and computes a final figure only after a human signs that evaluative fact in the input envelope (logging any case-level departure as a signed override).</li>
+                <li><strong>Dodging the two 20-year semantic interoperability traps:</strong> First, <em>never flatten recurring statutory terms across Acts</em>. Words like <code>"resident"</code> and <code>"income"</code> carry deliberately distinct statutory definitions across income tax, VAT/GST, social security, and treaties; forcing one "common definition" across systems silently corrupts enacted law. True interoperability standardizes underlying real-world economic and accounting facts (such as OMG's <strong>Standard Business Report Model, SBRM</strong>, and anonymized <strong>Scene Protocol</strong> JSON) while scoping every legal predicate strictly to its canonical statutory coordinate (e.g., <code>au.itaa36.s6_1.resident</code>) and bitemporal (<code>in-force</code> vs. <code>applies-to</code>) intervals. Second, <em>standardize the JSON execution envelope and pooled golden test suites, not one universal round-trip rule AST</em> — allowing Prolog, <code>s(CASP)</code>, INRIA Catala, SMU L4, Datalog, Z3, and Rust calculators to compose cleanly without a multi-decade committee monoculture.</li>
+                </ul>
+                <h2>3. Infrastructure and what comes next</h2>
+                <p>On technical infrastructure (<code>B3</code> and <code>C1</code>), our message to the OECD and SPRIND reviewers came down to separating what only governments can publish from what competitive markets build best:</p>
+                <ul>
+                <li><strong>Verify rule hashes and fact receipts — never "certify" AI models or recompile law per run:</strong> Probabilistic foundation models have riddled basins and cannot be certified for statutory truth, and letting AI agents synthesize fresh Python or spreadsheet scripts on every client engagement multiplies audit surfaces and invites silent boundary drift. Statutory logic should be compiled once per version behind a <code>SHA-256</code> hash; AI belongs offline (proposing rules and adversarial tests as unratified hypotheses) and at the perceptual edge (extracting source-linked, confidence-tagged facts behind an operator firewall).</li>
+                <li><strong>Stateless nodes, zero-PII firewalls, and metered machine-to-machine rails:</strong> Execution nodes must never centrally log confidential citizen or enterprise decisions. Callers strip identities locally behind a <strong>zero-PII anonymization firewall</strong> (sending only pseudonymous tokens, dates, and fixed-scale decimals so cross-border calls never trigger GDPR or tax-secrecy blocks) and receive back stateless proof traces and cryptographic receipts (<code>input_hash + rule_hash + trace_hash</code>), settled per call over sub-cent rails (<code>HTTP 402 / L402</code>) <a href="https://lodgeit.org/blog/2026-11-12-open-rules-paid-receipts/">without relying on perpetual state grants</a>.</li>
+                <li><strong>Three missing pillars for Phase 3:</strong> Finally, we urged the drafting group to address (1) <strong>professional institutes and accredited CPD</strong>, turning forensic rule review into recognised Continuing Professional Development so experienced and retired practitioners globally can audit digital law; (2) <strong>IP and attribution norms for AI-assisted rules called behind headless commercial APIs</strong> (our <strong>Bounty #16</strong> question); and (3) <strong>algebraic accounting conservation (SBRM) underneath statute</strong>, because commercial and tax law runs over financial ledgers, not isolated citizen questionnaires.</li>
+                </ul>
+                <p>Will an intergovernmental body funded by national ministries vote to put an open protocol marketplace ahead of state control? Institutional gravity makes that unlikely in the headline prose. That is fine. Protocols do not win by waiting for committee charters; they win by shipping working, verifiable code that respects the primacy of enacted law while solving real compliance problems today. We look forward to bringing live rule hashes, practitioner review receipts, and working solvers into Phase 3 in February 2027 — and in the meantime, <a href="https://lodgeit.org/bounties/">the bounties remain open</a>.</p>
+
+            </div>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-6 w-auto opacity-75">
+                <span class="text-slate-500 font-mono text-xs font-bold mt-0.5">Labs</span>
+            </div>
+            <div class="flex space-x-6 text-sm">
+                <a href="https://github.com/lodgeit-labs" class="text-slate-500 hover:text-white transition">GitHub</a>
+                <a href="https://lodgeit.net.au" class="text-slate-500 hover:text-white transition">LodgeiT Commercial</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
