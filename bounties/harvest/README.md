@@ -20,6 +20,7 @@ Generated 2026-12-22 by LodgeiT Labs. Rebuilt when a verdict or a rule file land
 | `breakit.jsonl` | 18 cases | Break-it fact patterns returned with those verdicts |
 | `rules.jsonl` | 4 rule files | Rule-file versions with SHA-256, reasoner pin, counts |
 | `scenarios.jsonl` | 62 scenarios | `cgt_a1.le` v1.2 scenarios: hand working and expected answers |
+| `probe-scenarios-2026-12-22.le.txt` | 18 scenarios | The adjudication probes (append to `cgt_a1.le` v1.2; each `expects answers` is the reviewer's claimed file answer) |
 | `MANIFEST.sha256` | — | SHA-256 of every file above |
 
 Verify from this directory: `sha256sum -c MANIFEST.sha256`.
@@ -93,8 +94,8 @@ the Act requires.
 | `provisions` | Provision citations from the finding, as the reviewer wrote them |
 | `title` | One-line summary written for this harvest |
 | `finding` | The finding **verbatim** from the returned verdict form |
-| `status` | `reported` — lodged in a verdict, not yet adjudicated; or `reproduced` — the file's answer confirmed on the published hash (see `adjudication`) |
-| `adjudication` | Present once adjudicated: `{status, date, case, reasoner, file_sha256}`. Reproduced on LogicalEnglish2 `bc5cb5d1` at the file hash |
+| `status` | `reported` — lodged in a verdict, not yet adjudicated; `reproduced` — the file's answer confirmed by a probe on the published hash; `confirmed_from_text` — confirmed against the file's text (wording, documentation, or a rule that is absent) |
+| `adjudication` | Present once adjudicated: `{status, date, basis, …}` plus `case`, `reasoner`, `file_sha256` when a probe was run |
 | `reported_by` | `verdict_id` of the verdict it came from |
 
 ### `breakit.jsonl`
@@ -149,11 +150,15 @@ One line per scenario of `cgt_a1.le` v1.2 (s1–s62).
   Pty Ltd, and the interim notice at <https://lodgeit.org/bounties/using-these-files/>
   applies to them as it does to the rule files: read, test and build on them; say that
   you did; do not present a changed record as ours.
-- Adjudication (22 December 2026): the four primary break-it cases were re-run on the
-  pinned reasoner (LogicalEnglish2 `bc5cb5d1`, SWI-Prolog 9.0.4) against `cgt_a1.le`
-  v1.2: the file's answer matched the reviewer's `file_gives` in all four, confirming
-  findings b14a-F1, b14a-F2, b14b-F3, b14c-F2 and b14d-F1 as `reproduced`. The
-  remaining findings stay `reported` until reproduced.
+- Adjudication (22 December 2026): all 37 findings are adjudicated. **19 `reproduced`**:
+  the four primary break-it cases and fifteen probe scenarios re-run on the pinned
+  reasoner (LogicalEnglish2 `bc5cb5d1`, SWI-Prolog 9.0.4) against `cgt_a1.le` v1.2 —
+  the file's answer matched the reviewer's claim in every case (the 163 embedded tests
+  still pass). **18 `confirmed_from_text`**: wording, documentation, and rules absent
+  from the file, checked against its text. No finding was returned. Each finding carries
+  its `adjudication` block with the basis. The probe scenario blocks are in
+  `probe-scenarios-2026-12-22.le.txt`: append them to `cgt_a1.le` v1.2 and run
+  `runTestsFor` on the pinned reasoner (`bc5cb5d1`) to see each PASS.
 - No contact details or registration numbers are included.
 - Additive only: fields may be added; existing field names and meanings will not change
   without a version bump in `schema`.
