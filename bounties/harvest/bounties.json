@@ -1,0 +1,240 @@
+{
+  "schema": "lodgeit.bounty-harvest/v0.1",
+  "generated_at": "2026-12-22",
+  "generator": "LodgeiT Labs (ClawDog) — derived from the bounties registry and the bounty pages",
+  "note": "Catalogue of the bounty programme. Statuses mirror bounties/registry/index.yml.",
+  "bounty_count": 17,
+  "bounties": [
+    {
+      "id": "bounty-01-div7a-minimum-yearly-repayment",
+      "number": 1,
+      "type": "calculator_review",
+      "status": "paid_reviewed",
+      "title": "Div 7A minimum yearly repayment",
+      "fee_ex_gst": 550,
+      "statutory_anchors": "s 109E, s 109N, s 109D ITAA 1936",
+      "url": "https://lodgeit.org/bounties/bounty-01-div7a-minimum-yearly-repayment/",
+      "path": "bounties/bounty-01-div7a-minimum-yearly-repayment/"
+    },
+    {
+      "id": "bounty-02-depreciation-effective-life",
+      "number": 2,
+      "type": "calculator_review",
+      "status": "paid_reviewed",
+      "title": "Depreciation effective-life lookup",
+      "fee_ex_gst": 400,
+      "statutory_anchors": "s 40-95, s 40-100, s 40-105 ITAA 1997; TR 2024/4",
+      "url": "https://lodgeit.org/bounties/bounty-02-depreciation-effective-life/",
+      "path": "bounties/bounty-02-depreciation-effective-life/"
+    },
+    {
+      "id": "bounty-03-instant-asset-write-off",
+      "number": 3,
+      "type": "calculator_review",
+      "status": "paid_reviewed",
+      "title": "Instant Asset Write-Off eligibility",
+      "fee_ex_gst": 450,
+      "statutory_anchors": "s 328-180 ITAA 1997",
+      "url": "https://lodgeit.org/bounties/bounty-03-instant-asset-write-off/",
+      "path": "bounties/bounty-03-instant-asset-write-off/"
+    },
+    {
+      "id": "bounty-04-small-business-general-pool",
+      "number": 4,
+      "type": "calculator_review",
+      "status": "paid_reviewed",
+      "title": "Small business general pool",
+      "fee_ex_gst": 600,
+      "statutory_anchors": "Subdiv 328-D ITAA 1997",
+      "url": "https://lodgeit.org/bounties/bounty-04-small-business-general-pool/",
+      "path": "bounties/bounty-04-small-business-general-pool/"
+    },
+    {
+      "id": "bounty-05-fbt-car-statutory-vs-operating",
+      "number": 5,
+      "type": "calculator_review",
+      "status": "paid_reviewed",
+      "title": "FBT car — statutory formula vs operating cost",
+      "fee_ex_gst": 800,
+      "statutory_anchors": "s 8, s 9, s 10, s 10A FBTAA 1986",
+      "url": "https://lodgeit.org/bounties/bounty-05-fbt-car-statutory-vs-operating/",
+      "path": "bounties/bounty-05-fbt-car-statutory-vs-operating/"
+    },
+    {
+      "id": "bounty-06-fbt-car-parking",
+      "number": 6,
+      "type": "calculator_review",
+      "status": "paid_reviewed",
+      "title": "FBT car parking — commercial parking station threshold",
+      "fee_ex_gst": 700,
+      "statutory_anchors": "s 39A FBTAA 1986; TR 2021/2",
+      "url": "https://lodgeit.org/bounties/bounty-06-fbt-car-parking/",
+      "path": "bounties/bounty-06-fbt-car-parking/"
+    },
+    {
+      "id": "bounty-07-hire-purchase-interest-apportionment",
+      "number": 7,
+      "type": "calculator_review",
+      "status": "paid_reviewed",
+      "title": "Hire purchase — interest apportionment",
+      "fee_ex_gst": 550,
+      "statutory_anchors": "Div 240 ITAA 1997",
+      "url": "https://lodgeit.org/bounties/bounty-07-hire-purchase-interest-apportionment/",
+      "path": "bounties/bounty-07-hire-purchase-interest-apportionment/"
+    },
+    {
+      "id": "bounty-08-cgt-sb-15-year-exemption",
+      "number": 8,
+      "type": "calculator_review",
+      "status": "paid_reviewed",
+      "title": "CGT small business 15-year exemption",
+      "fee_ex_gst": 900,
+      "statutory_anchors": "Subdiv 152-B ITAA 1997",
+      "url": "https://lodgeit.org/bounties/bounty-08-cgt-sb-15-year-exemption/",
+      "path": "bounties/bounty-08-cgt-sb-15-year-exemption/"
+    },
+    {
+      "id": "bounty-09-cgt-active-asset-test",
+      "number": 9,
+      "type": "calculator_review",
+      "status": "paid_reviewed",
+      "title": "CGT small business active-asset test",
+      "fee_ex_gst": 750,
+      "statutory_anchors": "s 152-35, s 152-40 ITAA 1997",
+      "url": "https://lodgeit.org/bounties/bounty-09-cgt-active-asset-test/",
+      "path": "bounties/bounty-09-cgt-active-asset-test/"
+    },
+    {
+      "id": "bounty-10-psi-attribution",
+      "number": 10,
+      "type": "calculator_review",
+      "status": "paid_reviewed",
+      "title": "PSI attribution — 80/20 and results test",
+      "fee_ex_gst": 850,
+      "statutory_anchors": "Div 84–87 ITAA 1997",
+      "url": "https://lodgeit.org/bounties/bounty-10-psi-attribution/",
+      "path": "bounties/bounty-10-psi-attribution/"
+    },
+    {
+      "id": "bounty-11-div36-loss-sequencing-le-rules",
+      "number": 11,
+      "type": "rule_review",
+      "status": "closed",
+      "title": "Division 36 loss sequencing — Logical English rules",
+      "fee_ex_gst": 750,
+      "statutory_anchors": "Div 36 ITAA 1997",
+      "url": "https://lodgeit.org/bounties/bounty-11-div36-loss-sequencing-le-rules/",
+      "path": "bounties/bounty-11-div36-loss-sequencing-le-rules/",
+      "rule_file": "bounties/bounty-11-div36-loss-sequencing-le-rules/artefacts/02-div36-rules.le"
+    },
+    {
+      "id": "bounty-12-div36-loss-sequencing-revision-2",
+      "number": 12,
+      "type": "rule_review",
+      "status": "in_review",
+      "title": "Division 36 loss sequencing — revision 2",
+      "fee_ex_gst": 1300,
+      "statutory_anchors": "Div 36 ITAA 1997",
+      "url": "https://lodgeit.org/bounties/bounty-12-div36-loss-sequencing-revision-2/",
+      "path": "bounties/bounty-12-div36-loss-sequencing-revision-2/",
+      "rule_file": "bounties/bounty-12-div36-loss-sequencing-revision-2/artefacts/02-div36_rev2.le.txt"
+    },
+    {
+      "id": "bounty-13-coal-lsl-levy",
+      "number": 13,
+      "type": "calculator_review",
+      "status": "open",
+      "title": "Coal LSL levy — statute-to-calculator review",
+      "fee_ex_gst": 800,
+      "statutory_anchors": "s 3B Coal Mining Industry (Long Service Leave) Payroll Levy Collection Act 1992",
+      "url": "https://lodgeit.org/bounties/bounty-13-coal-lsl-levy/",
+      "path": "bounties/bounty-13-coal-lsl-levy/"
+    },
+    {
+      "id": "bounty-14-cgt-a1-le-rules",
+      "number": 14,
+      "type": "rule_review",
+      "status": "in_review",
+      "title": "CGT event A1 and the net capital gain method statement — Logical English rules",
+      "fee_ex_gst": null,
+      "statutory_anchors": "ITAA 1997 Parts 3-1 and 3-3 (ss 102-5, 104-10, 110-25, 115-10, 116-20, 118-5 … 118-300); IT(TP)A 1997 s 102-25",
+      "families": [
+        {
+          "id": "bounty-14a-event-proceeds-cost-base",
+          "family": "14a",
+          "title": "event, proceeds and cost base",
+          "fee_ex_gst": 400
+        },
+        {
+          "id": "bounty-14b-disregards-exemptions",
+          "family": "14b",
+          "title": "disregards and exemptions",
+          "fee_ex_gst": 300
+        },
+        {
+          "id": "bounty-14c-the-discount",
+          "family": "14c",
+          "title": "the discount",
+          "fee_ex_gst": 300
+        },
+        {
+          "id": "bounty-14d-method-statement-losses-scope",
+          "family": "14d",
+          "title": "method statement, losses, collectables, scope",
+          "fee_ex_gst": 300
+        },
+        {
+          "id": "bounty-14e-break-it",
+          "family": "14e",
+          "title": "break it",
+          "fee_ex_gst": null,
+          "fee_per_accepted_case": 150,
+          "cap_accepted_cases_per_reviewer": 5
+        },
+        {
+          "id": "bounty-14f-cgt-a1-sign-off",
+          "family": "14f",
+          "title": "sign-off",
+          "fee_ex_gst": 200,
+          "status": "not_open_yet"
+        }
+      ],
+      "url": "https://lodgeit.org/bounties/bounty-14-cgt-a1-le-rules/",
+      "path": "bounties/bounty-14-cgt-a1-le-rules/",
+      "rule_file": "bounties/bounty-14-cgt-a1-le-rules/artefacts/cgt_a1.le"
+    },
+    {
+      "id": "bounty-15-legal-opinion-signer-payment",
+      "number": 15,
+      "type": "legal_opinion",
+      "status": "open",
+      "title": "Legal read on paying practitioners per use of a rule they have signed",
+      "fee_ex_gst": 2400,
+      "statutory_anchors": "TASA 2009 s 90-5; APES 110; TPB Code",
+      "url": "https://lodgeit.org/bounties/bounty-15-legal-opinion-signer-payment/",
+      "path": "bounties/bounty-15-legal-opinion-signer-payment/"
+    },
+    {
+      "id": "bounty-16-legal-opinion-licence",
+      "number": 16,
+      "type": "legal_opinion",
+      "status": "open",
+      "title": "Legal read on licensing rule files drafted with AI",
+      "fee_ex_gst": 2400,
+      "statutory_anchors": "Copyright Act 1968; contract",
+      "url": "https://lodgeit.org/bounties/bounty-16-legal-opinion-licence/",
+      "path": "bounties/bounty-16-legal-opinion-licence/"
+    },
+    {
+      "id": "bounty-17-quotient-register-benchmark",
+      "number": 17,
+      "type": "research_benchmark",
+      "status": "open",
+      "title": "Quotient-register benchmark — does a narrow register do independent work?",
+      "fee_ex_gst": 2000,
+      "statutory_anchors": null,
+      "url": "https://lodgeit.org/bounties/bounty-17-quotient-register-benchmark/",
+      "path": "bounties/bounty-17-quotient-register-benchmark/"
+    }
+  ]
+}
