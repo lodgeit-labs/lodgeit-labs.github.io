@@ -27,8 +27,9 @@ Verify from this directory: `sha256sum -c MANIFEST.sha256`.
 ## Scope of this snapshot
 
 - Verdicts: the 12 registry entries, plus the **four family verdicts returned on Bounty
-  #14 (14a, 14b, 14c, 14d)** — all FIX, by D.M. (CPA) — which are not yet minted into
-  the registry index. Their rows carry `status: "verdict_received"`.
+  #14 (14a, 14b, 14c, 14d)** — all FIX, by D.M. (CPA) — minted into the registry index
+  on 22 December 2026 (PR #104). Their rows carry `status: "accepted"` and the
+  PII-swept verdict document path.
 - Findings and break-it cases: the four #14 verdicts only. The earlier calculator
   reviews (#01–#10) are verdict documents in the registry; their findings are not
   transcribed here.
@@ -68,7 +69,7 @@ Top level: `schema` (`lodgeit.bounty-harvest/v0.1`), `generated_at`, `bounty_cou
 | `consent` | `named` · `initialled` · `anonymous` |
 | `verdict` | `ACCEPT` · `FIX` · `REJECT` · `FIX_THEN_RE_REVIEW` |
 | `date` | Date of the verdict |
-| `status` | `paid_reviewed` (registry) or `verdict_received` (returned; not yet in the registry) |
+| `status` | `paid_reviewed` (registry, invoice paid) or `accepted` (verdict accepted; payment pending invoice) |
 | `reward_aud` | Amount paid against the verdict, ex GST (`null` until paid) |
 | `verdict_document` | Path to the published verdict document in the registry, or `null` |
 | `verdict_sha256` | SHA-256 of the published verdict document (PII-swept) when one exists, else of the returned form |
@@ -92,7 +93,8 @@ the Act requires.
 | `provisions` | Provision citations from the finding, as the reviewer wrote them |
 | `title` | One-line summary written for this harvest |
 | `finding` | The finding **verbatim** from the returned verdict form |
-| `status` | `reported` — lodged in a verdict; **not yet adjudicated** against the hash, and not to be treated as an accepted defect |
+| `status` | `reported` — lodged in a verdict, not yet adjudicated; or `reproduced` — the file's answer confirmed on the published hash (see `adjudication`) |
+| `adjudication` | Present once adjudicated: `{status, date, case, reasoner, file_sha256}`. Reproduced on LogicalEnglish2 `bc5cb5d1` at the file hash |
 | `reported_by` | `verdict_id` of the verdict it came from |
 
 ### `breakit.jsonl`
@@ -143,6 +145,15 @@ One line per scenario of `cgt_a1.le` v1.2 (s1–s62).
 - Rule files are © LodgeiT Pty Ltd, published under the interim notice at
   <https://lodgeit.org/bounties/using-these-files/>. Legislation quoted in them is
   © Commonwealth of Australia.
+- Verdicts, findings, break-it cases and scenarios are the programme record, © LodgeiT
+  Pty Ltd, and the interim notice at <https://lodgeit.org/bounties/using-these-files/>
+  applies to them as it does to the rule files: read, test and build on them; say that
+  you did; do not present a changed record as ours.
+- Adjudication (22 December 2026): the four primary break-it cases were re-run on the
+  pinned reasoner (LogicalEnglish2 `bc5cb5d1`, SWI-Prolog 9.0.4) against `cgt_a1.le`
+  v1.2: the file's answer matched the reviewer's `file_gives` in all four, confirming
+  findings b14a-F1, b14a-F2, b14b-F3, b14c-F2 and b14d-F1 as `reproduced`. The
+  remaining findings stay `reported` until reproduced.
 - No contact details or registration numbers are included.
 - Additive only: fields may be added; existing field names and meanings will not change
   without a version bump in `schema`.

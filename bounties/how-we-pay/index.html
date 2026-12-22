@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How we pay reviewers today | LodgeiT</title>
-    <meta name="description" content="How LodgeiT pays reviewers: a flat fee for the review whatever you find, a $100 bonus for each accepted finding, and a separate, smaller fee for signing a file's hash.">
+    <meta name="description" content="How LodgeiT pays reviewers: a flat fee for the review whatever you find, a graded bonus for accepted findings, and a separate, smaller fee for signing a file's hash.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,20 +112,20 @@
             <h2>1. The review: a flat fee, whatever you find</h2>
             <p>You are paid the bounty's stated fee for a completed review. A review that finds nothing earns the same as one that finds three defects. A REJECT verdict earns the same as an ACCEPT. We pay for the hours and the attention; the verdict is yours.</p>
             <p>A completed review means the verdict form filled in for your part of the file, with rule references picked from the file itself and the scenarios you traced named. On rule-file bounties that also means at least two fact patterns run through the file ("try it") so we can see the review engaged with the rules, not just the prose.</p>
-            <h2>2. The finding: $100 for each accepted finding</h2>
-            <p>A finding is a specific defect: this rule, this provision, this is wrong, this is what the Act requires. Each accepted finding earns a bonus on top of the fee &mdash; the same $100 whatever its grade. We record a grade against each accepted finding because it tells the reader what the defect would have cost a user:</p>
+            <h2>2. The finding: a graded bonus, paid on acceptance</h2>
+            <p>A finding is a specific defect: this rule, this provision, this is wrong, this is what the Act requires. Each accepted finding earns a bonus on top of the fee, graded by what it would have cost a user:</p>
             <table>
                 <thead>
-                    <tr><th>Grade</th><th>What it is</th></tr>
+                    <tr><th>Grade</th><th>What it is</th><th>Bonus</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>A plausible wrong figure on an in-scope fact pattern</td></tr>
-                    <tr><td>2</td><td>A fact the Act requires that the file silently defaulted</td></tr>
-                    <tr><td>3</td><td>A case the file should refuse but answers</td></tr>
-                    <tr><td>4</td><td>A test, comment or documentation defect</td></tr>
+                    <tr><td>1</td><td>A plausible wrong figure on an in-scope fact pattern</td><td>$100</td></tr>
+                    <tr><td>2</td><td>A fact the Act requires that the file silently defaulted</td><td>$75</td></tr>
+                    <tr><td>3</td><td>A case the file should refuse but answers</td><td>$50</td></tr>
+                    <tr><td>4</td><td>A test, comment or documentation defect</td><td>$25</td></tr>
                 </tbody>
             </table>
-            <p>The full arithmetic &mdash; the review fee, the $100 per accepted finding, break-it cases and sign-off &mdash; is at <a href="/bounties/how-bounties-are-calculated/" class="text-lodgeit-light hover:text-white underline">How a bounty is calculated</a>. A finding is accepted when we reproduce it on the file's published hash; it then goes into the findings log with your name (or initials, or "verified practitioner", as you choose) and the fix rolls the file to a new version. Findings we cannot reproduce are returned to you with the reason; they are not published and they do not count against you beyond our own records.</p>
+            <p>The full arithmetic &mdash; the review fee, the graded finding bonus, break-it cases and sign-off &mdash; is at <a href="/bounties/how-bounties-are-calculated/" class="text-lodgeit-light hover:text-white underline">How a bounty is calculated</a>. A finding is accepted when we reproduce it on the file's published hash; it then goes into the findings log with your name (or initials, or "verified practitioner", as you choose) and the fix rolls the file to a new version. Findings we cannot reproduce are returned to you with the reason; they are not published and they do not count against you beyond our own records.</p>
             <p>Break-it bounties are findings bounties with no review attached: construct a fact pattern within scope where the file returns a plausible wrong figure, and be paid per accepted case.</p>
             <h2>3. The signature: a separate question, and a separate fee</h2>
             <p>At the end of every rule-file review is a question that is not part of the verdict: <em>do you sign this exact file, identified by its hash, as stating the law for the scope in its header?</em> Yes, no, or yes once named findings are fixed. You are paid for the review whatever you answer. "No" needs no reason.</p>
