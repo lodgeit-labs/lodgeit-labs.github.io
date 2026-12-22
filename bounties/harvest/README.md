@@ -151,3 +151,36 @@ One line per scenario of `cgt_a1.le` v1.2 (s1–s62).
 - `findings.reported_by` → `verdicts.verdict_id`.
 - `scenarios.rule_sha256` → `rules.sha256`; `rules.file` → the rule file.
 - `verdicts.bounty` → `bounties.id`; `findings.family_id` → `bounties.families[].id`.
+
+## Bridge to the AU tax ontology (Tax Genii)
+
+The Tax Genii ontology (`lodgeit-labs/au-tax-ontology`, v0.3, WP0 bootstrap) is a
+different artefact: six planes (Law, World, Measures, Compute, Report, Time) with a
+closed link vocabulary, in-force intervals per version, and Logical English harnesses.
+This harvest is not a competing model of the law. It is the programme's publication-side
+record — what was reviewed, by whom, with what result — and most of it belongs in that
+ontology's Compute and Evidence side, not its Law plane:
+
+| Harvest record | Ontology plane / node type | Note |
+|---|---|---|
+| `rules.jsonl` | Compute — Executable Rule File | `sha256` is the version hash; `reasoner_commit` the version pin; `implements` → the provision nodes named in `provisions` |
+| `verdicts.jsonl` | Evidence — Evidence Document | attestation read against a version hash |
+| `findings.jsonl` | no node type yet | a defect claim about an Executable Rule File; `cites` a provision; `finding_type` and `grade` are facets |
+| `scenarios.jsonl` | Compute — Fixture | golden answers with hand working |
+| `breakit.jsonl` | Compute — Fixture | the counter-example: the figure the file gives that is wrong |
+| `bounties.json` | outside the ontology | programme catalogue |
+
+Three cautions for an importer:
+
+1. **No field here is a temporal interval.** `date`, `version_date` and the dates in
+   `working` are administrative. In-force intervals, `applies_to` anchors and change
+   points come from the legislation (the ontology's `in_force: {from, to}` and
+   `applies to`), not from this directory.
+2. **The v0.3 vocabulary has no predicate for attestation.** The closed Law list and
+   `cross_plane_predicates.v1.yaml` cover law, measure and compute relations, but not
+   "a practitioner has read this version and attested it". That is an Open Item the
+   harvest makes visible: candidates are `attested by` (Executable Rule File → Verdict
+   document), `reports defect in` (Finding → Executable Rule File), `cites`
+   (Finding → Provision).
+3. **Provisions are cited as written, not normalised** to provision ids. Map them to
+   the Law-plane provision nodes before joining them to anything.
