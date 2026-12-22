@@ -1,0 +1,172 @@
+# Reviewer verdict — bounty-14b-disregards-exemptions
+
+> **Reviewer:** D.M., CPA
+> **Consent posture:** initialled
+> **Reward accepted (AUD, ex GST):** $1,400 — review fee plus finding bonus (11 findings × $100); payable on invoice
+> **Verdict outcome:** FIX
+> **Verdict date:** 2026-12-10
+> **File reviewed:** cgt_a1.le v1.2, SHA-256 3cdb679a02e4cda09101cd8014b1b3db34de32be4603a1b4f5ff9b9953f2ad00
+> **PII sweep:** applied (reviewer name and credential number reduced to initials; no email or phone in body). Returned form SHA-256 recorded in the harvest mirror (bounties/harvest/verdicts.jsonl).
+
+---
+
+# Verdict form: Bounty #14, CGT event A1 rules
+
+**File reviewed:** `cgt_a1.le` v1.2, SHA-256 `3cdb679a02e4cda09101cd8014b1b3db34de32be4603a1b4f5ff9b9953f2ad00`  
+**Reasoner:** LogicalEnglish2 commit `bc5cb5d1717634d6ca131e9689f49a0762310d3e`, SWI-Prolog 9.0.4  
+**Form version:** 1.2.1 (adds §12, signature)  
+**Reviewer:** D.M. **Credential:** CPA **Date:** 10 December 2026  
+**Display on the registry:** \[ ] named  \[x] initials  \[ ] anonymous
+
+Family reviewed: **14b** (Part F, plus the s 118-10(3), s 118-20 and s 108-20(1) rules in Part G).
+
+## 1\. Verdict
+
+\[ ] ACCEPT — the rules state the law for the declared scope  
+\[x] FIX — accept once the findings below are addressed  
+\[ ] REJECT — reason: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+Most of Part F is right, including the $500 and $10,000 thresholds (both use the first element) and s 118-20. The main problems are a missing 2027 cut-off for pre-CGT assets (F1), the wrong Norfolk Island test (F2), Cultural Gifts Program donations being taxed (F3), and missing refusals (F4–F7, F11).
+
+## 2\. Rule families (does the comment state the subsection correctly, and does the rule do what the comment says?)
+
+|Family|Provisions|Correct? (yes / partly / no)|Finding, with the provision|
+|-|-|-|-|
+|A1, time of event, income year|ss 104-10(1),(3)|14a||
+|Capital proceeds|ss 116-20, 116-30(1),(2)|14a||
+|Cost base and reduced cost base|ss 110-25, 110-35, 110-45(2), 110-55, 112-20, 103-30, 108-17, 108-30|14a||
+|Gain or loss; s 118-20|ss 104-10(4), 118-20|Partly|s 118-20(2) and (3) are right (s14). The input needs defining (F8).|
+|Disregards|ss 104-10(5)(a), 118-5, 118-10, 118-24, 118-25, 118-37, 118-60, 118-300, 108-20(1), IT(TP)A s 102-25|Partly|F1–F7, F9–F11|
+|Discount|ss 115-10, 115-15, 115-25(1), 115-100, 115-105, 115-115(2); TD 2002/10|14c||
+|Method statement and losses|ss 102-5, 102-10, 102-15, 108-10, 960-20(1)|Not reviewed (14d)||
+|Refusals and scope|header|Partly (14b only)|Missing refusals: F1, F3–F7, F11|
+
+**F1 – missing refusal – Treasury Laws Amendment (Tax Reform No. 1) Act 2026, Sch 1.** From 1 July 2027, pre-CGT assets are treated as sold and reacquired at market value, and later gains are taxed. The file has no date limit, so a 2028 sale of a 1980 asset comes out at nil. Refuse these disposals, and probably Norfolk Island assets as well.
+
+**F2 – wrong figure – IT(TP)A s 102-25(2)(a), (d).** The question is whether an event just before 24 October 2015 would have been disregarded because the taxpayer was then a Norfolk Island resident. The file tests residency at acquisition instead, and its "would have been exempt" input has no date, so it goes wrong both ways (b2, b3). The old exemption was Div 1A of Part III of the ITAA 1936, not "Norfolk Island law".
+
+**F3 – wrong figure – s 118-60(2).** Cultural Gifts Program gifts (s 30-15 items 4 and 5) are exempt, but the file taxes them at market value (§3). Any new input needs the s 118-60(3) condition: no later buy-back below market value by the donor or an associate.
+
+**F4 – missing refusal – ss 108-20(2), 118-10(2).**
+
+* An asset entered as both a collectable and a personal use asset isn't caught. The $10,000 test then wipes out a collectable gain (b4) and throws away a collectable loss.
+* For interests in collectables, s 118-10(2) tests the market value of the whole item. The file uses the first element instead, so a $400 quarter-share in a $1,600 painting comes out exempt.
+
+**F5 – silent default – ss 108-55(2), 108-70(2), (3).** A pre-CGT asset stays fully exempt even when improvement costs are entered. A post-1985 building on pre-CGT land is always a separate asset. Other improvements are separate if they exceed both the improvement threshold and 5% of proceeds (proceeds apportioned under s 116-40). Refuse.
+
+**F6 – missing refusal – s 104-235(1)(b)(ii).** K7 also covers second-hand plant in a residential rental (s 40-27(2)), which is common for properties bought after 9 May 2017. The file only refuses K7 for "non-taxable purpose", so it disregards these under s 118-24, even though s 118-24(2)(a) excludes K7.
+
+**F7 – wrong figure / missing refusal – s 118-300.** Only item 3 excludes complying super funds, but the file excludes them from item 4 too. Items 5 and 7 are the funds' own exemptions, yet the file computes a gain. Drop the item 4 exclusion and refuse life policies held by complying super funds.
+
+**F8 – documentation – s 118-20.** The "otherwise assessable" input should:
+
+* include exempt income and non-assessable non-exempt income (s 118-20(1), (4));
+* exclude balancing adjustments (s 118-20(5)) and off-market buy-back dividends (s 118-20(1B)).
+
+A buy-back dividend entered here would reduce the gain twice, because s 159GZZZQ of the ITAA 1936 has already cut the proceeds.
+
+**F9 – silent default – event type.** The event type is optional, so the file assumes A1. In s22, d2 (a life policy payout) is C2 (s 104-25; TD 2007/4), and d1 (a testamentary gift) is K3 in the deceased's date-of-death return (s 104-215). The figures are only right because the gains are disregarded. Make the event type a required input.
+
+**F10 – documentation – inputs.**
+
+* Trading stock: add partnership stock, stock held on trust for an absolutely entitled taxpayer, and the s 70-30 election at cost (s 118-25).
+* Car: use the s 995-1 definition (load under 1 tonne, fewer than 9 passengers).
+* Depreciating asset: add Div 355 and "or would have been if the asset had been used" (s 118-24(1)).
+
+**F11 – missing refusal – s 118-37.** These heads are neither applied nor refused:
+
+* trustee compensation for a beneficiary, (1)(b) and (ba). Trusts are in scope, so this one gives a wrong figure;
+* vouchers, (2);
+* tax offset rights, (1)(h);
+* NRAS, (1)(i) and (j);
+* firearms surrender, (3);
+* WWII payments, (4) and (5).
+
+## 3\. Break-it: a fact pattern where the file gives a plausible wrong figure
+
+Facts (in the file's sentences):
+
+```
+t3 is an entity of kind individual.
+painting three is a collectable.
+d1 is a disposal of painting three by t3.
+d1 has contract date 2025-03-01.
+painting three was acquired by t3 on 2015-01-01.
+d1 has money proceeds of 0.
+painting three had a market value of 100000 at the time of d1.
+painting three has first element cost of 20000.
+t3 was an Australian resident and not a temporary resident throughout the ownership of painting three.
+```
+
+(The painting is donated to a public gallery under the Cultural Gifts Program.)
+
+Figure you expect, with provisions: **$0** (s 118-60(2)).  
+Figure you believe the file gives, if you traced it: proceeds of $100,000 (s 116-30(1)) less a $20,000 cost base gives an $80,000 gain, which the 50% discount brings to **$40,000**. Traced by hand.
+
+|Case|Expected|File|
+|-|-|-|
+|b1 – land bought 1980, sold 1 Sep 2027 (F1)|Refuse|$0|
+|b2 – Norfolk Island house bought 2008 for $300k while living in Sydney; moved to the island 2012; sold 2025 for $500k (F2)|$0|$100,000|
+|b3 – Norfolk Island house bought 2005 for $300k as a resident (exempt while he lived there); moved to Brisbane 2014; sold 2025 for $500k (F2)|$100,000|$0|
+|b4 – painting entered as both collectable and personal use asset; bought 1 Sep 2024 for $2,000, sold 1 Mar 2025 for $5,000 (F4)|$3,000|$0|
+
+## 4\. Scenarios you traced by hand
+
+s11, s12, s14, s17, s18, s19, s20, s21, s22, s58, s59. All reproduce. s18 is right only if colin was a Norfolk Island resident just before 24 October 2015 (F2). In s22, d1 and d2 aren't A1 events (F9).
+
+## 5\. Open questions (`open_questions.md`): answers, numbered
+
+Q2 (loss order): Same as in 14a: fine as a default, but allow an override and flag any answer that relies on it.  
+Others:
+
+* **Q6:** Item 2 is low priority, because insurance payouts are mostly C1 or C2. Do items 5 and 7 first (F7).
+* **Q7:** In order: Cultural Gifts Program (F3), trustee compensation (F11), sets (ss 108-15, 108-25), interests in collectables (F4), Div 149, then s 118-13. The first, second and fourth aren't on your list.
+* **Q8:** Right idea, but tie the input to an event just before 24 October 2015 (F2).
+* **Q10:** Confirmed. Extend it as in F10.
+* **Q11:** Good. Do the same when an asset is entered as both collectable and personal use asset (F4).
+
+## 6\. ATO record-keeping tool, scenario s7 (optional)
+
+Net capital gain the tool gives: not attempted.
+
+## 7\. Provisions you read yourself
+
+ss 30-15 (items 4, 5), 40-27, 104-10(5), 104-25, 104-215, 104-235, 104-240, 108-10, 108-20, 108-55, 108-70, 116-40, 118-5, 118-10, 118-20, 118-24, 118-25, 118-37, 118-60, 118-300, 995-1 ("car"); IT(TP)A s 102-25; Tax and Superannuation Laws Amendment (Norfolk Island Reforms) Act 2015; Tax Laws Amendment (Norfolk Island CGT Exemption) Act 2016; Treasury Laws Amendment (Tax Reform No. 1) Act 2026, Sch 1; TD 2007/4.
+
+## 8\. Unstated assumptions, scope gaps, anything else
+
+As in 14a, most defects come from inputs that carry law the file never states.
+
+## 9\. Which of these did you use, and which helped?
+
+\[x] the comments  \[x] the scenarios  \[x] the expected-answer lines  \[x] the Act alongside  \[ ] a diagram of your own  \[ ] running the file  \[x] AI  
+Which helped most: AI, along with the working comments read against the Act.
+
+## 10\. What would have made the file faster to review?
+
+A list in the header of every Div 118 exemption, each marked as applied, refused or not modelled.
+
+## 11\. Attestation
+
+*I may have used AI tools to research or discuss the legislation. The verdict, findings and fact patterns above are my own professional judgement, and I have read the provisions I rely on.*  
+Signed: DM
+
+## 12\. Signature (separate from the verdict)
+
+Sections 1–11 are your **review**: what you found. This section is a different act: whether you put your name against this exact file as stating the law. You are paid for the review whatever you answer here. You can give a FIX verdict above and still answer "yes once fixed" here; you can give an ACCEPT verdict above and still answer "no" here (for example, if you accept the rules but do not wish to be named against them).
+
+What a signature means: it binds to the file hash printed at the top of this form and to the scope stated in the file's header, for the law as retrieved on 25 October 2026. It lapses automatically when the file changes (a new hash) or when the relevant provisions are amended. It is recorded in LodgeiT's public registry against your name (or initials, or "verified practitioner", as you chose above) and the hash; it is never attached to any individual answer the file gives to a caller.
+
+**I sign `cgt_a1.le` SHA-256 `3cdb679a…2ad00` as stating the law for the scope in its header:**
+
+\[ ] **Yes.**  
+\[x] **No.** (No reason required.)  
+\[ ] **Yes, once findings \_\_\_\_\_\_ (numbers from §2–§3) are fixed.** LodgeiT will send you the revised file, its new hash, and a note matching each fix to your finding. Your signature attaches to the new hash only after you reply "confirmed" to that note; a fix that does not match your finding, or any other change, returns the question to you.
+
+Name: D.M.  
+Credential and number (TPB registration / practising certificate / CA / CPA): CPA (number withheld)  
+Date: 10 December 2026  
+Signed: DM
+
+*LodgeiT will email you a receipt quoting the hash, your name as displayed, the date and your answer. Keep it; it is the record of what you signed.*
+
