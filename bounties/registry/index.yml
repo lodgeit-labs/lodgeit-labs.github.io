@@ -164,47 +164,12 @@ entries:
 # this block, so a status is never hand-typed into HTML. A verdict row always wins.
 # State -> badge: open -> OPEN · SEEKING REVIEWER; in_review -> IN REVIEW;
 # closed -> CLOSED; in_progress -> IN PROGRESS.
+# One block per state (duplicated keys parse as last-wins and silently drop entries).
 in_progress: []
 
 in_review:
   - bounty: bounty-12-div36-loss-sequencing-revision-2
     note: 'Revision 2 in review — 1 of 3 verdicts received; revision 3 in preparation.'
-
-closed:
-  - bounty: bounty-11-div36-loss-sequencing-le-rules
-    note: 'Closed 21 September 2026.'
-
-open:
-  - bounty: bounty-13-coal-lsl-levy
-    prize_aud: 800
-    label: 'Coal LSL levy'
-    note: 'Open, seeking reviewer. Prize $800 ex GST.'
-  - bounty: bounty-14-cgt-a1-le-rules
-    label: 'CGT event A1, five family reviews'
-    note: 'Heads 14a-14f published; 14f opens after the preceding fixes land.'
-  - bounty: bounty-15-legal-opinion-signer-payment
-    label: 'legal opinion'
-    note: 'Open, seeking reviewer.'
-  - bounty: bounty-16-legal-opinion-licence
-    prize_aud: 2400
-    label: 'legal opinion on licensing'
-    note: 'Open, seeking reviewer. Australian legal practitioners. No verdict yet.'
-  - bounty: bounty-13-coal-lsl-levy
-    prize_aud: 800
-    status: open
-    note: 'Open, seeking reviewer. Conformance-passed; needs practitioner attestation. No verdict yet.'
-  - bounty: bounty-15-legal-opinion-signer-payment
-    prize_aud: 2400
-    status: open
-    note: 'Open, seeking reviewer. Australian legal practitioners. No verdict yet.'
-
-  - bounty: bounty-17-quotient-register-benchmark
-    prize_aud: 2000
-    status: open
-    label: 'research benchmark, not a tax review'
-    note: 'Open, seeking implementer. Not a tax bounty: a software and inference benchmark, open to anyone who can run it. $2,000 AUD ex GST, compute reimbursed at invoice. No verdict yet.'
-
-in_review:
   - bounty: bounty-14-cgt-a1-le-rules
     status: in_review
     note: 'CGT event A1. Four family reviews reserved for a first review; 14e open.'
@@ -227,3 +192,25 @@ in_review:
         date: '2026-11-12'
       - family: 14e-break-it
         status: open
+
+closed:
+  - bounty: bounty-11-div36-loss-sequencing-le-rules
+    note: 'Closed 21 September 2026.'
+
+open:
+  - bounty: bounty-13-coal-lsl-levy
+    prize_aud: 800
+    label: 'Coal LSL levy'
+    note: 'Open, seeking reviewer. Prize $800 ex GST. Conformance-passed; needs practitioner attestation. No verdict yet.'
+  - bounty: bounty-15-legal-opinion-signer-payment
+    prize_aud: 2400
+    label: 'legal opinion'
+    note: 'Open, seeking reviewer. Australian legal practitioners. No verdict yet.'
+  - bounty: bounty-16-legal-opinion-licence
+    prize_aud: 2400
+    label: 'legal opinion on licensing'
+    note: 'Open, seeking reviewer. Australian legal practitioners. No verdict yet.'
+  - bounty: bounty-17-quotient-register-benchmark
+    prize_aud: 2000
+    label: 'research benchmark, not a tax review'
+    note: 'Open, seeking implementer. Not a tax bounty: a software and inference benchmark, open to anyone who can run it. $2,000 AUD ex GST, compute reimbursed at invoice. No verdict yet.'

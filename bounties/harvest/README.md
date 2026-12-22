@@ -1,0 +1,153 @@
+# Bounty harvest — a machine-readable mirror of the bounty programme
+
+One directory, plain JSON and JSONL, no dependencies. It is the programme's published
+output (bounties, verdicts, accepted-review findings, rule files, worked scenarios)
+written in a shape a program can read without parsing HTML or Markdown.
+
+It is a **mirror, not the register**. The register is
+[bounties/registry/index.yml](../registry/index.yml) and the bounty pages. Where this
+directory and the register disagree, the register governs.
+
+Generated 2026-12-22 by LodgeiT Labs. Rebuilt when a verdict or a rule file lands.
+
+## Files
+
+| File | Records | What it is |
+|---|---:|---|
+| `bounties.json` | 17 bounties | Catalogue: id, type, status, fee, statutory anchors, path, families |
+| `verdicts.jsonl` | 16 verdicts | One line per verdict: who, consent, verdict, date, hashes |
+| `findings.jsonl` | 37 findings | Defects reported on `cgt_a1.le` v1.2 (Bounty #14a–14d), one line each |
+| `breakit.jsonl` | 18 cases | Break-it fact patterns returned with those verdicts |
+| `rules.jsonl` | 4 rule files | Rule-file versions with SHA-256, reasoner pin, counts |
+| `scenarios.jsonl` | 62 scenarios | `cgt_a1.le` v1.2 scenarios: hand working and expected answers |
+| `MANIFEST.sha256` | — | SHA-256 of every file above |
+
+Verify from this directory: `sha256sum -c MANIFEST.sha256`.
+
+## Scope of this snapshot
+
+- Verdicts: the 12 registry entries, plus the **four family verdicts returned on Bounty
+  #14 (14a, 14b, 14c, 14d)** — all FIX, by D.M. (CPA) — which are not yet minted into
+  the registry index. Their rows carry `status: "verdict_received"`.
+- Findings and break-it cases: the four #14 verdicts only. The earlier calculator
+  reviews (#01–#10) are verdict documents in the registry; their findings are not
+  transcribed here.
+- Rule files: `cgt_a1.le` v1.2 (the file under review, hash unchanged) and the
+  Division 36 revisions published on Bounties #11 and #12.
+
+## Field reference
+
+### `bounties.json`
+
+Top level: `schema` (`lodgeit.bounty-harvest/v0.1`), `generated_at`, `bounty_count`,
+`bounties[]`.
+
+| Field | Meaning |
+|---|---|
+| `id` | Directory name; the stable bounty id |
+| `number` | Bounty number (1–17) |
+| `title` | Public title |
+| `type` | `calculator_review` · `rule_review` · `legal_opinion` · `research_benchmark` |
+| `status` | `paid_reviewed` · `in_review` · `open` · `closed` · `not_open_yet` |
+| `fee_ex_gst` | Review fee in AUD, ex GST (`null` where the bounty is priced per family or per case) |
+| `statutory_anchors` | Statutory provisions the bounty asks about, as printed on its page |
+| `url` | Page on lodgeit.org |
+| `path` | Directory in this repository |
+| `rule_file` | Path to the rule file under review (rule-review bounties) |
+| `families[]` | Bounty #14 only: the six family bounties (id, family code, fee, cap, status) |
+
+### `verdicts.jsonl`
+
+| Field | Meaning |
+|---|---|
+| `verdict_id` | Stable id, e.g. `v-01-bhunesh-patel`, `v-14a-dm-2026-12-08` |
+| `bounty` | Bounty id |
+| `family` | `14a`…`14d` for a family review; `null` otherwise |
+| `reviewer` | Display form, as the reviewer chose (named, initials, or `verified practitioner`) |
+| `credential` | Credential class as recorded in the registry |
+| `consent` | `named` · `initialled` · `anonymous` |
+| `verdict` | `ACCEPT` · `FIX` · `REJECT` · `FIX_THEN_RE_REVIEW` |
+| `date` | Date of the verdict |
+| `status` | `paid_reviewed` (registry) or `verdict_received` (returned; not yet in the registry) |
+| `reward_aud` | Amount paid against the verdict, ex GST (`null` until paid) |
+| `verdict_document` | Path to the published verdict document in the registry, or `null` |
+| `verdict_sha256` | SHA-256 of the verdict document as published, or of the returned form |
+| `findings_reported` | #14 family verdicts: number of findings in the returned form |
+| `reviewed_file`, `reviewed_file_sha256` | #14 family verdicts: the file reviewed and its hash |
+| `note` | Free text where the registry row carries one |
+
+### `findings.jsonl`
+
+A finding is a specific defect in the file — the rule or line, the provision, and what
+the Act requires.
+
+| Field | Meaning |
+|---|---|
+| `finding_id` | Stable id, e.g. `b14a-F01` (family 14a, finding F1) |
+| `ref` | The reviewer's own label: `F1`, `F2`, … |
+| `bounty`, `family`, `family_id` | Bounty #14, the family code, and the family bounty directory |
+| `finding_type` | The reviewer's word: `wrong_figure` · `silent_default` · `missing_refusal` · `over_refusal` · `documentation` · `wording` |
+| `grade` | 1–4, the programme's ladder: 1 wrong figure in scope · 2 silent default · 3 missing / over-refusal · 4 documentation |
+| `provisions` | Provision citations from the finding, as the reviewer wrote them |
+| `title` | One-line summary written for this harvest |
+| `finding` | The finding **verbatim** from the returned verdict form |
+| `status` | `reported` — lodged in a verdict; **not yet adjudicated** against the hash, and not to be treated as an accepted defect |
+| `reported_by` | `verdict_id` of the verdict it came from |
+
+### `breakit.jsonl`
+
+| Field | Meaning |
+|---|---|
+| `case_id` | e.g. `b14a-breakit-1` (primary case) or `b14a-x01` (supporting case) |
+| `family`, `related_findings[]` | Family; the finding(s) the case proves |
+| `facts[]` | Fact pattern in the file's own sentences (primary cases, where given in full) |
+| `description` | One-line summary (supporting cases, where the verdict gives only the table row) |
+| `expected` | Figure the Act gives, with provisions |
+| `file_gives` | Figure the reviewer believes the file gives |
+| `status`, `reported_by` | As for findings |
+
+### `rules.jsonl`
+
+| Field | Meaning |
+|---|---|
+| `rule_file_id` | `cgt_a1`, `div36_r1`, `div36_r2`, `div36_r3_1` |
+| `version`, `version_date` | Rule file version |
+| `file`, `sha256` | Path in this repository and SHA-256 of the file as served |
+| `reasoner`, `reasoner_commit`, `swi_prolog` | The reasoner pin the file was built and tested on |
+| `rules`, `scenarios`, `tests` | Counts reported for that version |
+| `status` | `under_review` · `closed` |
+
+### `scenarios.jsonl`
+
+One line per scenario of `cgt_a1.le` v1.2 (s1–s62).
+
+| Field | Meaning |
+|---|---|
+| `scenario`, `name`, `disposals` | Scenario id and title; number of disposals in it |
+| `working` | The hand derivation from the Act, with provisions (`[statute]` marks a read statute) |
+| `expected_answers[]` | `{key, answer}` pairs as the runner checks them |
+| `result` | Runner result at v1.2 (`PASS`) |
+| `bounty`, `rule_file_id`, `rule_sha256` | Join keys to the catalogue and the rule file |
+
+## Provenance and limits
+
+- Findings, break-it cases and the four #14 verdict rows were transcribed from the four
+  returned verdict forms for Bounty #14 (`VERDICT_FORM_14aDevFinal.md` …
+  `14dDevFinal.md`; SHA-256 recorded in `verdict_sha256`). The reviewer's text is quoted
+  verbatim in `finding`.
+- `grade` and `title` are assigned by LodgeiT for this harvest. The reviewer's own
+  classification is `finding_type`.
+- Rule files are © LodgeiT Pty Ltd, published under the interim notice at
+  <https://lodgeit.org/bounties/using-these-files/>. Legislation quoted in them is
+  © Commonwealth of Australia.
+- No contact details or registration numbers are included.
+- Additive only: fields may be added; existing field names and meanings will not change
+  without a version bump in `schema`.
+
+## Joins for a consumer
+
+- `findings.provisions[]` and `scenarios.expected_answers[]` cite provisions as written
+  on the page; they are not normalised to a provision id.
+- `findings.reported_by` → `verdicts.verdict_id`.
+- `scenarios.rule_sha256` → `rules.sha256`; `rules.file` → the rule file.
+- `verdicts.bounty` → `bounties.id`; `findings.family_id` → `bounties.families[].id`.
