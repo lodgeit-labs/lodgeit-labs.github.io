@@ -18,7 +18,7 @@ Generated 2026-12-22 by LodgeiT Labs. Rebuilt when a verdict or a rule file land
 | `verdicts.jsonl` | 16 verdicts | One line per verdict: who, consent, verdict, date, hashes |
 | `findings.jsonl` | 37 findings | Defects reported on `cgt_a1.le` v1.2 (Bounty #14a–14d), one line each |
 | `breakit.jsonl` | 18 cases | Break-it fact patterns returned with those verdicts |
-| `rules.jsonl` | 4 rule files | Rule-file versions with SHA-256, reasoner pin, counts |
+| `rules.jsonl` | 5 rule files | Rule-file versions with SHA-256, reasoner pin, counts |
 | `scenarios.jsonl` | 62 scenarios | `cgt_a1.le` v1.2 scenarios: hand working and expected answers |
 | `probe-scenarios-2026-12-22.le.txt` | 18 scenarios | The adjudication probes (append to `cgt_a1.le` v1.2; each `expects answers` is the reviewer's claimed file answer) |
 | `MANIFEST.sha256` | — | SHA-256 of every file above |
@@ -34,8 +34,10 @@ Verify from this directory: `sha256sum -c MANIFEST.sha256`.
 - Findings and break-it cases: the four #14 verdicts only. The earlier calculator
   reviews (#01–#10) are verdict documents in the registry; their findings are not
   transcribed here.
-- Rule files: `cgt_a1.le` v1.2 (the file under review, hash unchanged) and the
-  Division 36 revisions published on Bounties #11 and #12.
+- Rule files: `cgt_a1.le` v1.2 (the file reviewed, hash unchanged), `cgt_a1.le` v1.3
+  (the revised file published 22 December 2026 — 102 scenarios, 239 tests; the 14f
+  sign-off is open on its hash) and the Division 36 revisions published on Bounties
+  #11 and #12.
 
 ## Field reference
 
