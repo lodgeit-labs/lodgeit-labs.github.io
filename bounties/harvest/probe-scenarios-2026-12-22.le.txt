@@ -1,0 +1,235 @@
+scenario probe14a1 is:
+    t2 is an entity of kind individual.
+    d1 is a disposal of house two by t2.
+    d1 has contract date 2025-03-01.
+    house two was acquired by t2 on 1995-01-01.
+    d1 has money proceeds of 700000.
+    house two has first element cost of 300000.
+    house two has capital improvement costs of 100000.
+    house two has deducted amounts of 50000.
+    house two is neither a collectable nor a personal use asset.
+    t2 was an Australian resident and not a temporary resident throughout the ownership of house two.
+    cost base expects answers ["the cost base of house two is 400000"].
+    net gain expects answers ["the net capital gain of t2 for the income year 2025 is 150000.00"].
+
+scenario probe14b1 is:
+    t3 is an entity of kind individual.
+    painting three is a collectable.
+    d1 is a disposal of painting three by t3.
+    d1 has contract date 2025-03-01.
+    painting three was acquired by t3 on 2015-01-01.
+    d1 has money proceeds of 0.
+    painting three had a market value of 100000 at the time of d1.
+    painting three has first element cost of 20000.
+    t3 was an Australian resident and not a temporary resident throughout the ownership of painting three.
+    net gain expects answers ["the net capital gain of t3 for the income year 2025 is 40000.00"].
+
+scenario probe14c1 is:
+    c2 co is an entity of kind company.
+    d1 is a disposal of land two by c2 co.
+    d1 has contract date 2025-03-01.
+    land two was acquired by c2 co on 1995-03-01.
+    d1 has money proceeds of 500000.
+    land two has first element cost of 100000.
+    land two is neither a collectable nor a personal use asset.
+    c2 co was an Australian resident and not a temporary resident throughout the ownership of land two.
+    cost base expects answers ["the cost base of land two is 100000"].
+    net gain expects answers ["the net capital gain of c2 co for the income year 2025 is 400000.00"].
+
+scenario probe14d1 is:
+    k1 is an entity of kind individual.
+    d1 is a disposal of parcel t by k1.
+    d1 has contract date 2025-03-01.
+    parcel t was acquired by k1 on 2024-09-01.
+    d1 has money proceeds of 2000.
+    parcel t has first element cost of 1000.
+    d2 is a disposal of parcel u by k1.
+    d2 has contract date 2026-03-01.
+    parcel u was acquired by k1 on 2025-09-01.
+    d2 has money proceeds of 2000.
+    parcel u has first element cost of 1000.
+    k1 has an unapplied net capital loss of 400 from the income year 2024.
+    parcel t is neither a collectable nor a personal use asset.
+    k1 was an Australian resident and not a temporary resident throughout the ownership of parcel t.
+    parcel u is neither a collectable nor a personal use asset.
+    k1 was an Australian resident and not a temporary resident throughout the ownership of parcel u.
+    net gain expects answers ["the net capital gain of k1 for the income year 2025 is 600", "the net capital gain of k1 for the income year 2026 is 600"].
+
+scenario p14aF3 is:
+    t6 is an entity of kind individual.
+    d1 is a disposal of shares six by t6.
+    d1 has contract date 2025-03-01.
+    shares six was acquired by t6 on 2022-01-01.
+    d1 has money proceeds of 30000.
+    shares six has first element cost of 1000.
+    t6 did not deal at arm s length in acquiring shares six.
+    shares six had a market value of 10000 when acquired.
+    shares six is neither a collectable nor a personal use asset.
+    t6 was an Australian resident and not a temporary resident throughout the ownership of shares six.
+    net gain expects answers ["the net capital gain of t6 for the income year 2025 is 10000.00"].
+
+scenario p14aF4 is:
+    t7 is an entity of kind individual.
+    d1 is a disposal of shares seven by t7.
+    d1 has contract date 2025-03-01.
+    shares seven was acquired by t7 on 2022-01-01.
+    shares seven was acquired for no consideration.
+    shares seven had a market value of 10000 when acquired.
+    d1 has money proceeds of 30000.
+    shares seven is neither a collectable nor a personal use asset.
+    t7 was an Australian resident and not a temporary resident throughout the ownership of shares seven.
+    net gain expects answers ["the net capital gain of t7 for the income year 2025 is 10000.00"].
+
+scenario p14aF6 is:
+    t8 is an entity of kind individual.
+    d1 is a disposal of parcel one by t8.
+    d1 has contract date 2025-03-01.
+    parcel one was acquired by t8 on 2023-01-01.
+    d1 has money proceeds of 5000.
+    parcel one has first element cost of 8000.
+    d2 is a disposal of parcel one by t8.
+    d2 has contract date 2025-06-01.
+    d2 has money proceeds of 5000.
+    parcel one is neither a collectable nor a personal use asset.
+    t8 was an Australian resident and not a temporary resident throughout the ownership of parcel one.
+    loss expects answers ["d1 gives a capital loss of 3000", "d2 gives a capital loss of 3000"].
+
+scenario p14aF9 is:
+    t9 is an entity of kind individual.
+    d1 is a disposal of house three by t9.
+    d1 has contract date 2025-03-01.
+    house three was acquired by t9 on 1997-05-13.
+    d1 has money proceeds of 500000.
+    house three has first element cost of 100000.
+    house three has deducted amounts of 20000.
+    house three is neither a collectable nor a personal use asset.
+    t9 was an Australian resident and not a temporary resident throughout the ownership of house three.
+    cost base expects answers ["the cost base of house three is 100000"].
+
+scenario p14aF10 is:
+    t10 is an entity of kind individual.
+    d1 is a disposal of machine two by t10.
+    d1 has contract date 2025-03-01.
+    machine two was acquired by t10 on 2023-01-01.
+    d1 has money proceeds of 20000.
+    machine two has first element cost of 10000.
+    machine two has costs of ownership of 5000.
+    machine two has net input tax credits of 100.
+    machine two is neither a collectable nor a personal use asset.
+    t10 was an Australian resident and not a temporary resident throughout the ownership of machine two.
+    reduced cost base expects answers ["the reduced cost base of machine two is 9900"].
+
+scenario p14bF2 is:
+    colin2 is an entity of kind individual.
+    d1 is a disposal of land three by colin2.
+    d1 has contract date 2025-03-01.
+    land three was acquired by colin2 on 2000-01-01.
+    colin2 was a resident of Norfolk Island when land three was acquired.
+    land three would have been exempt from CGT under the Norfolk Island law as it applied before 1 July 2016.
+    d1 has money proceeds of 5000.
+    land three has first element cost of 100.
+    land three is neither a collectable nor a personal use asset.
+    colin2 was an Australian resident and not a temporary resident throughout the ownership of land three.
+    disregarded expects answers ["the capital gain or loss from d1 is disregarded because Norfolk Island transitional rule asset acquired by a Norfolk Island resident before 24 October 2015"].
+
+scenario p14bF4 is:
+    t12 is an entity of kind individual.
+    painting four is a collectable.
+    painting four is a personal use asset.
+    d1 is a disposal of painting four by t12.
+    d1 has contract date 2025-03-01.
+    painting four was acquired by t12 on 2024-09-01.
+    d1 has money proceeds of 5000.
+    painting four has first element cost of 2000.
+    t12 was an Australian resident and not a temporary resident throughout the ownership of painting four.
+    disregarded expects answers ["the capital gain or loss from d1 is disregarded because subsection 118-10(3) personal use asset gain with first element 10000 or less"].
+
+scenario p14cF1 is:
+    t13 is an entity of kind individual.
+    d1 is a disposal of shares eight by t13.
+    d1 has contract date 2027-09-01.
+    shares eight was acquired by t13 on 2020-01-01.
+    d1 has money proceeds of 30000.
+    shares eight has first element cost of 10000.
+    shares eight is neither a collectable nor a personal use asset.
+    t13 was an Australian resident and not a temporary resident throughout the ownership of shares eight.
+    net gain expects answers ["the net capital gain of t13 for the income year 2028 is 10000.00"].
+
+scenario p14cF5 is:
+    upsilon2 is an entity of kind individual.
+    d1 is a disposal of flat three by upsilon2.
+    d1 has contract date 2024-12-31.
+    flat three was acquired by upsilon2 on 2020-01-01.
+    d1 has money proceeds of 60000.
+    flat three has first element cost of 50000.
+    upsilon2 was a foreign resident or temporary resident during part of the discount testing period of d1.
+    upsilon2 was an Australian resident for 2000 of the days of the discount testing period of d1.
+    flat three is neither a collectable nor a personal use asset.
+    fraction expects answers ["the fraction of a discount capital gain from d1 that remains after the discount is 0.4527"].
+
+scenario p14dF2 is:
+    r1 is an entity of kind individual.
+    d1 is a disposal of home one by r1.
+    d1 has contract date 2025-03-01.
+    home one was acquired by r1 on 2010-01-01.
+    d1 has money proceeds of 900000.
+    home one has first element cost of 400000.
+    home one is a dwelling that was the main residence of r1.
+    home one is neither a collectable nor a personal use asset.
+    r1 was an Australian resident and not a temporary resident throughout the ownership of home one.
+    d2 is a disposal of shares nine by r1.
+    d2 has contract date 2025-03-01.
+    shares nine was acquired by r1 on 2023-01-01.
+    d2 has money proceeds of 1000.
+    shares nine has first element cost of 6000.
+    shares nine is neither a collectable nor a personal use asset.
+    r1 was an Australian resident and not a temporary resident throughout the ownership of shares nine.
+    cannot expects answers ["the net capital gain of r1 for the income year 2025 cannot be worked out because refusal of one disposal in that income year"].
+    net loss expects answers ["the net capital loss of r1 for the income year 2025 is 5000"].
+
+scenario p14bF1 is:
+    t14 is an entity of kind individual.
+    d1 is a disposal of shares eleven by t14.
+    d1 has contract date 2028-05-01.
+    shares eleven was acquired by t14 on 1980-01-01.
+    d1 has money proceeds of 300000.
+    shares eleven has first element cost of 100000.
+    shares eleven is neither a collectable nor a personal use asset.
+    t14 was an Australian resident and not a temporary resident throughout the ownership of shares eleven.
+    disregarded expects answers ["the capital gain or loss from d1 is disregarded because paragraph 104-10(5)(a) asset acquired before 20 September 1985"].
+
+scenario p14bF7 is:
+    fund2 is an entity of kind complying superannuation entity.
+    policy three is an interest in rights under a policy of insurance on the life of an individual or an annuity instrument.
+    d1 is a disposal of policy three by fund2.
+    d1 has contract date 2025-03-01.
+    policy three was acquired by fund2 on 2020-01-01.
+    d1 has money proceeds of 100000.
+    policy three has first element cost of 40000.
+    fund2 acquired policy three for no consideration.
+    policy three is neither a collectable nor a personal use asset.
+    fund2 was an Australian resident and not a temporary resident throughout the ownership of policy three.
+    gain expects answers ["d1 gives a capital gain of 60000"].
+
+scenario p14bF5 is:
+    t15 is an entity of kind individual.
+    d1 is a disposal of land four by t15.
+    d1 has contract date 2025-03-01.
+    land four was acquired by t15 on 1980-01-01.
+    d1 has money proceeds of 300000.
+    land four has first element cost of 1000.
+    land four has capital improvement costs of 100000.
+    land four is neither a collectable nor a personal use asset.
+    t15 was an Australian resident and not a temporary resident throughout the ownership of land four.
+    disregarded expects answers ["the capital gain or loss from d1 is disregarded because paragraph 104-10(5)(a) asset acquired before 20 September 1985"].
+
+scenario p14cF10 is:
+    b9 is an entity of kind individual.
+    d1 is a disposal of parcel v by b9.
+    d1 has contract date 2024-02-29.
+    parcel v was acquired by b9 on 2023-02-28.
+    d1 has money proceeds of 300.
+    parcel v has first element cost of 100.
+    parcel v is neither a collectable nor a personal use asset.
+    b9 was an Australian resident and not a temporary resident throughout the ownership of parcel v.
+    discount expects answers ["d1 gives a discount capital gain"].
