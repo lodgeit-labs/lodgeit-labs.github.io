@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How a bounty is calculated | LodgeiT</title>
-    <meta name="description" content="How a LodgeiT bounty is calculated: the review fee, $100 for each accepted finding, $150 per accepted break-it case, the sign-off fee, and worked examples.">
+    <meta name="description" content="How a LodgeiT bounty is calculated: the review fee, a graded finding bonus ($100 to $25 by grade), $150 per accepted break-it case, the sign-off fee, and worked examples.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,7 +116,7 @@
                 </thead>
                 <tbody>
                     <tr><td><strong>Review fee</strong></td><td>A completed review &mdash; any verdict</td><td>The fee printed on the bounty page</td></tr>
-                    <tr><td><strong>Finding bonus</strong></td><td>Each accepted finding</td><td><strong>$100</strong>, whatever its grade</td></tr>
+                    <tr><td><strong>Finding bonus</strong></td><td>Each accepted finding, graded</td><td><strong>$100 / $75 / $50 / $25</strong> by grade (see &sect;2)</td></tr>
                     <tr><td><strong>Break-it</strong></td><td>Each accepted break-it case</td><td><strong>$150</strong>, up to the cap printed on the page</td></tr>
                     <tr><td><strong>Sign-off</strong></td><td>The &sect;12 signature read on a revised file</td><td>The fee printed on the sign-off bounty</td></tr>
                 </tbody>
@@ -126,25 +126,25 @@
             <p>The fee is printed on the bounty page. It is paid on a completed review: your verdict form filled in for your part of the file, the rule references picked from the file itself, the scenarios you traced named, and on a rule-file bounty at least two fact patterns run through the file. An ACCEPT earns the fee. A FIX or a REJECT earns the same fee. Finding nothing earns it too: we pay for the hours and the attention, and the verdict is yours.</p>
             <p>Where a bounty invites more than one reviewer, every reviewer is paid the fee in full. Nothing is shared or split.</p>
 
-            <h2>2. The finding bonus &mdash; $100 for each accepted finding</h2>
+            <h2>2. The finding bonus &mdash; graded by what the defect would have cost a user</h2>
             <p>A finding is a specific defect in the file: this rule, this provision, this is wrong, and this is what the Act requires. A question, a preference, or a difference of drafting is not a finding.</p>
-            <p>Each accepted finding earns <strong>$100</strong>. The same $100 whatever its grade. We record a grade against every accepted finding because it tells the reader what the defect would have cost a user; the price does not change with it. We would rather you report the small defect than leave it out.</p>
-            <p><strong>There is no cap on accepted findings.</strong> A review earns $100 for every one. The size of the file is the only limit: a review can only find what is there.</p>
-            <p><strong>Counted once per defect.</strong> Where two reviews, or two families of one review, identify the same defect, it is one finding and earns one bonus. Two separate corrections &mdash; even to the same rule &mdash; are two findings.</p>
-            <p><strong>Accepted means reproduced.</strong> A finding is accepted when we reproduce it on the file's published hash, working from the published file. Accepted findings go into the findings log with your name (or initials, or "verified practitioner", as you choose), and the fix rolls the file to a new version and a new hash. A finding we cannot reproduce is returned to you with the reason why; it is not published and it is not counted against you.</p>
-            <p><strong>The grades</strong>, recorded in the findings log &mdash; information, not a price ladder:</p>
+            <p>Each accepted finding earns a bonus on top of the fee, graded by what the defect would have cost a user. The grade is the reviewer-facing classification the programme has always used; the bounty page prints the amount for each:</p>
             <table>
                 <thead>
-                    <tr><th>Grade</th><th>What it is</th></tr>
+                    <tr><th>Grade</th><th>What it is</th><th>Bonus</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>A plausible wrong figure on an in-scope fact pattern</td></tr>
-                    <tr><td>2</td><td>A fact the Act requires that the file silently defaulted</td></tr>
-                    <tr><td>3</td><td>A case the file should refuse but answers &mdash; or a refusal where the Act does not require one</td></tr>
-                    <tr><td>4</td><td>A test, comment or documentation defect</td></tr>
+                    <tr><td>1</td><td>A plausible wrong figure on an in-scope fact pattern</td><td><strong>$100</strong></td></tr>
+                    <tr><td>2</td><td>A fact the Act requires that the file silently defaulted</td><td><strong>$75</strong></td></tr>
+                    <tr><td>3</td><td>A case the file should refuse but answers &mdash; or a refusal where the Act does not require one</td><td><strong>$50</strong></td></tr>
+                    <tr><td>4</td><td>A test, comment or documentation defect</td><td><strong>$25</strong></td></tr>
                 </tbody>
             </table>
-
+            <p>Grading keeps the bonus pointed at what would hurt a user, and stops the programme rewarding volume of nitpicks. That is the point of the ladder: a small defect is still worth reporting, but a wrong figure is worth more than a typo.</p>
+            <p><strong>There is no cap on accepted findings.</strong> A review earns the bonus for its grade for every one. The size of the file is the only limit: a review can only find what is there.</p>
+            <p><strong>Counted once per defect.</strong> Where two reviews, or two families of one review, identify the same defect, it is one finding and earns one bonus. Two separate corrections &mdash; even to the same rule &mdash; are two findings.</p>
+            <p><strong>Accepted means reproduced.</strong> A finding is accepted when we reproduce it on the file's published hash, working from the published file. Accepted findings go into the findings log with your name (or initials, or "verified practitioner", as you choose), and the fix rolls the file to a new version and a new hash. A finding we cannot reproduce is returned to you with the reason why; it is not published and it is not counted against you.</p>
+            
             <h2>3. Break-it cases &mdash; $150 for each accepted case</h2>
             <p>Some bounties ask you to construct the fact pattern rather than review rules: give the facts in the file's own sentences, the figure you expect with provisions, and the figure you believe the file gives if you traced it. A case is accepted when we reproduce the wrong figure on the file's published hash. It then becomes a finding, is fixed, and rolls the hash.</p>
             <p>Each accepted case earns $150. Where the page caps the number per reviewer (Bounty #14e: five), the cap is part of that bounty's terms.</p>
@@ -154,11 +154,11 @@
 
             <h2>Worked examples</h2>
             <h3>A family review with six accepted findings</h3>
-            <p>Review fee $400, six accepted findings: $400 + 6 &times; $100 = <strong>$1,000 ex GST</strong>.</p>
+            <p>Review fee $400; six accepted findings &mdash; one grade 1, two grade 2, two grade 3, one grade 4: $400 + (1&times;$100 + 2&times;$75 + 2&times;$50 + 1&times;$25) = $400 + $375 = <strong>$775 ex GST</strong>.</p>
             <h3>Bounty #14, the four family reviews (December 2026)</h3>
-            <p>Fees: 14a $400, 14b $300, 14c $300, 14d $300 = $1,300. Accepted findings: 37 &times; $100 = $3,700. Total <strong>$5,000 ex GST</strong>.</p>
+            <p>Paid under the flat $100 per accepted finding the page stated at the time: fees $1,300 + 37 &times; $100 = <strong>$5,000 ex GST</strong>. The graded ladder above applies from the next round.</p>
             <h3>A break-it and a sign-off</h3>
-            <p>Two accepted break-it cases: 2 &times; $150 = $300. A sign-off at the fee on its page: $200. A reviewer who completed one family review ($300), had four findings accepted ($400) and later signed the revised file ($200) would be paid $900 ex GST.</p>
+            <p>Two accepted break-it cases: 2 &times; $150 = $300. A sign-off at the fee on its page: $200. A reviewer who completed one family review ($300), had four findings accepted (say one grade 1, two grade 2, one grade 3: $100 + $150 + $50 = $300) and later signed the revised file ($200) would be paid $800 ex GST.</p>
 
             <h2>GST, invoice and payment</h2>
             <p>All amounts are in Australian dollars and ex GST. Add 10% if you are registered for GST. Paid on receipt of your invoice, by AUD bank transfer, to LodgeiT Pty Ltd &mdash; reply to the email that accepted your verdict, quote the bounty number, and give the amounts ex GST and with GST. Payment follows acceptance. A finding still under test is not a debt owed to you, and a finding returned is not a penalty on you.</p>
