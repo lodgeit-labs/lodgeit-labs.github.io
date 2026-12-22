@@ -1,0 +1,132 @@
+# Reviewer verdict — bounty-14d-method-statement-losses-scope
+
+> **Reviewer:** D.M., CPA
+> **Consent posture:** initialled
+> **Reward accepted (AUD, ex GST):** $900 — review fee plus finding bonus (6 findings × $100); payable on invoice
+> **Verdict outcome:** FIX
+> **Verdict date:** 2026-12-11
+> **File reviewed:** cgt_a1.le v1.2, SHA-256 3cdb679a02e4cda09101cd8014b1b3db34de32be4603a1b4f5ff9b9953f2ad00
+> **PII sweep:** applied (reviewer name and credential number reduced to initials; no email or phone in body). Returned form SHA-256 recorded in the harvest mirror (bounties/harvest/verdicts.jsonl).
+
+---
+
+# Verdict form: Bounty #14, CGT event A1 rules
+
+**File reviewed:** `cgt_a1.le` v1.2, SHA-256 `3cdb679a02e4cda09101cd8014b1b3db34de32be4603a1b4f5ff9b9953f2ad00`  
+**Reasoner:** LogicalEnglish2 commit `bc5cb5d1717634d6ca131e9689f49a0762310d3e`, SWI-Prolog 9.0.4  
+**Form version:** 1.2.1 (adds §12, signature)  
+**Reviewer:** D.M. **Credential:** CPA **Date:** 11 December 2026  
+**Display on the registry:** [ ] named  [x] initials  [ ] anonymous
+
+Family reviewed: **14d** (Parts B, C, G and I: method statement, losses, collectables, scope).
+
+## 1. Verdict
+[ ] ACCEPT — the rules state the law for the declared scope  
+[x] FIX — accept once the findings below are addressed  
+[ ] REJECT — reason: ______________________
+
+The method statement is right for every case the scenarios test except s24 (F5). But input losses are reused across years (F1), year-level answers ignore refusals (F2), the limits on prior losses are missing (F3), and the method statement changes from 2027-28 (F4).
+
+## 2. Rule families (does the comment state the subsection correctly, and does the rule do what the comment says?)
+| Family | Provisions | Correct? (yes / partly / no) | Finding, with the provision |
+|---|---|---|---|
+| A1, time of event, income year | ss 104-10(1),(3) | 14a | |
+| Capital proceeds | ss 116-20, 116-30(1),(2) | 14a | |
+| Cost base and reduced cost base | ss 110-25, 110-35, 110-45(2), 110-55, 112-20, 103-30, 108-17, 108-30 | 14a | |
+| Gain or loss; s 118-20 | ss 104-10(4), 118-20 | Yes (Part G) | Nothing new for 14d (see 14b F8). |
+| Disregards | ss 104-10(5)(a), 118-5, 118-10, 118-24, 118-25, 118-37, 118-60, 118-300, 108-20(1), IT(TP)A s 102-25 | 14b | |
+| Discount | ss 115-10, 115-15, 115-25(1), 115-100, 115-105, 115-115(2); TD 2002/10 | 14c | |
+| Method statement and losses | ss 102-5, 102-10, 102-15, 108-10, 960-20(1) | Partly | Right for a single year with no refusals or mixed percentages. F1, F2, F5, F6. |
+| Refusals and scope | header | Partly (14d only) | It should refuse in F2–F4 but doesn't, and it refuses in F5 when it needn't. |
+
+**F1 – wrong figure – ss 102-15, 960-20(1).** An input prior loss is applied in full in every later year, so a $400 loss from 2024 reduces both the 2025 and the 2026 gain (§3). Roll it forward, or refuse multi-year scenarios with prior losses.  
+**F2 – wrong figure – the file's three-answer rule.** Only the net capital gain rule checks for refused or incomplete disposals. So s29 plus a $5,000 share loss says "cannot be worked out" and also gives a $5,000 net capital loss (d2). Every year-level answer needs the same check.  
+**F3 – missing refusal – ss 102-5(2), 102-30 items 3–5.** Input losses are applied without asking whether they can be used:
+
+- a company can't apply one if Subdiv 165-A would block it as a tax loss. In practice, that's when it fails the ownership or control test and the business continuity test (s 165-96(1); d3);
+- a company that has a change of ownership or control during the year and fails the business continuity test works out its net capital gain under Subdiv 165-CB;
+- an individual who becomes bankrupt or is released from debts must disregard losses from earlier years, for that year and later ones (s 102-5(2));
+- forgiven commercial debts reduce them (ss 245-130, 245-135).
+
+Trusts need no continuity test, because the trust loss rules in Sch 2F don't apply to capital losses.  
+**F4 – missing refusal – Treasury Laws Amendment (Tax Reform No. 1) Act 2026, Sch 1 items 5 and 82.** From 2027-28, s 102-5(1) has seven steps. Losses are applied in a fixed order (deferred non-residential, deferred residential, non-residential, then residential gains), with choice only within a category, and the discount moves to step 5. Refuse income year 2028 onwards (as in 14c F1). The file cites the earlier five-step text, so it should say that text only applies to years before 2027-28.  
+**F5 – over-refusal – s 102-5(1) step 1 note 1 (pre-2027-28).** The mixed-percentage refusal fires when there's only one discount percentage (s24; 14c F6). It also fires on a collectable loss when the apportioned gain isn't from a collectable, though that loss can't reach it (s 108-10(1)). Refuse only when a loss can reach gains with different percentages.  
+**F6 – documentation – s 108-10(4),(5).** The output "net capital loss from collectables … for the income year 2025" also includes earlier years' losses, so "collectable losses carried forward after 2025" would be a better name. The loss inputs should be defined as the amounts unapplied at the start of the earliest scenario year, after any debt forgiveness reduction.
+
+## 3. Break-it: a fact pattern where the file gives a plausible wrong figure
+Facts (in the file's sentences):
+```
+k1 is an entity of kind individual.
+d1 is a disposal of parcel t by k1.
+d1 has contract date 2025-03-01.
+parcel t was acquired by k1 on 2024-09-01.
+d1 has money proceeds of 2000.
+parcel t has first element cost of 1000.
+d2 is a disposal of parcel u by k1.
+d2 has contract date 2026-03-01.
+parcel u was acquired by k1 on 2025-09-01.
+d2 has money proceeds of 2000.
+parcel u has first element cost of 1000.
+k1 has an unapplied net capital loss of 400 from the income year 2024.
+parcel t is neither a collectable nor a personal use asset.
+k1 was an Australian resident and not a temporary resident throughout the ownership of parcel t.
+parcel u is neither a collectable nor a personal use asset.
+k1 was an Australian resident and not a temporary resident throughout the ownership of parcel u.
+```
+Figure you expect, with provisions: **$600** for 2025, using up the loss; **$1,000** for 2026 (s 102-15 note 1, s 960-20(1)). No discount, as neither asset was held 12 months.  
+Figure you believe the file gives, if you traced it: **$600** for both years, because the rule at line 1081 makes the 2024 loss available again in 2026. Traced by hand; please confirm by running it.
+
+| Case | Expected | File |
+|---|---|---|
+| d2 – s29 plus a $5,000 share loss in the same year (F2) | No figure for the year | Net capital loss $5,000 |
+| d3 – company: $10,000 short-term gain in 2025; $10,000 net capital loss from 2022 that s 165-96 blocks (F3) | $10,000 | $0 |
+
+## 4. Scenarios you traced by hand
+s7, s8, s9, s10, s26, s27, s28, s53, s54, s61, s62, s29–s41. All reproduce and are right for years before 2027-28. s54 only works because its loss applies to a single year (F1), and s24 is wrong (14c F6).
+
+## 5. Open questions (`open_questions.md`): answers, numbered
+Q2 (loss order): Fine as a default before 2027-28. The order is the taxpayer's choice (s 102-5(1) step 1 note 1, step 2 note 2; note to s 108-10(1)), and the ATO guide says to choose the order that gives the best result. Allow an override and flag answers that rely on it. From 2027-28 the Act fixes the order (F4).  
+Others:
+
+- **Q3:** Apply losses to non-discount gains first, then apportioned gains, then 50% gains. Only refuse when the choice actually matters (F5).
+- **Q4:** Yes, carry losses forward within a scenario (F1). A total is enough for individuals (label V), but companies need the amounts by year (F3).
+- **Q15:** Keep collectable and other losses as separate totals, as the CGT schedule does (3A and 3B). Amounts by year only matter for companies.
+
+## 6. ATO record-keeping tool, scenario s7 (optional)
+Net capital gain the tool gives: not attempted.
+
+## 7. Provisions you read yourself
+ss 102-5, 102-10, 102-15, 102-30, 108-10, 165-96, 245-130, 245-135, 960-20(1); Subdivs 165-A and 165-CB (compilation from 1 October 2026, C2026C00471, and the earlier s 102-5(1)); Treasury Laws Amendment (Tax Reform No. 1) Act 2026, Sch 1; ATO Guide to capital gains tax.
+
+## 8. Unstated assumptions, scope gaps, anything else
+No scenario has a prior loss that could apply in two scenario years, or a refusal alongside a loss, so F1 and F2 never show. Applying prior collectable losses before general losses is defensible under s 108-10(4), and it's what older ATO guides do, but the header should say so. Two points from my 14b review also apply here: s62 doesn't catch an asset entered as both a collectable and a personal use asset (14b F4), and the event type is still optional (14b F9).
+
+## 9. Which of these did you use, and which helped?
+[x] the comments  [x] the scenarios  [x] the expected-answer lines  [x] the Act alongside  [ ] a diagram of your own  [ ] running the file  [x] AI  
+Which helped most: AI, along with the working comments read against the Act.
+
+## 10. What would have made the file faster to review?
+A note mapping each Part I rule to its method statement step.
+
+## 11. Attestation
+*I may have used AI tools to research or discuss the legislation. The verdict, findings and fact patterns above are my own professional judgement, and I have read the provisions I rely on.*  
+Signed: DM
+
+## 12. Signature (separate from the verdict)
+
+Sections 1–11 are your **review**: what you found. This section is a different act: whether you put your name against this exact file as stating the law. You are paid for the review whatever you answer here. You can give a FIX verdict above and still answer "yes once fixed" here; you can give an ACCEPT verdict above and still answer "no" here (for example, if you accept the rules but do not wish to be named against them).
+
+What a signature means: it binds to the file hash printed at the top of this form and to the scope stated in the file's header, for the law as retrieved on 25 October 2026. It lapses automatically when the file changes (a new hash) or when the relevant provisions are amended. It is recorded in LodgeiT's public registry against your name (or initials, or "verified practitioner", as you chose above) and the hash; it is never attached to any individual answer the file gives to a caller.
+
+**I sign `cgt_a1.le` SHA-256 `3cdb679a…2ad00` as stating the law for the scope in its header:**
+
+[ ] **Yes.**  
+[x] **No.** (No reason required.)  
+[ ] **Yes, once findings ______ (numbers from §2–§3) are fixed.** LodgeiT will send you the revised file, its new hash, and a note matching each fix to your finding. Your signature attaches to the new hash only after you reply "confirmed" to that note; a fix that does not match your finding, or any other change, returns the question to you.
+
+Name: D.M.  
+Credential and number (TPB registration / practising certificate / CA / CPA): CPA (number withheld)  
+Date: 11 December 2026  
+Signed: DM
+
+*LodgeiT will email you a receipt quoting the hash, your name as displayed, the date and your answer. Keep it; it is the record of what you signed.*

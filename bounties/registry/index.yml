@@ -13,8 +13,12 @@
 
 schema_version: 1
 programme_total_paid_aud: 8000
+# Bounty #14 family verdicts (14a-14d) accepted 2026-12-22 at $5,000 ex GST in total
+# (fees $1,300 + 37 accepted findings x $100). Not yet in programme_total_paid_aud:
+# that number moves when the invoices are paid.
+programme_total_accepted_unpaid_aud: 5000
 programme_unfulfilled_prize_aud: 0
-verdict_count: 12
+verdict_count: 16
 
 entries:
   - bounty: bounty-01-div7a-minimum-yearly-repayment
@@ -159,6 +163,50 @@ entries:
     yaml_path: null
     sha256: null
     note: 'Submitted 15 Oct, accepted 16 Oct, paid 20 Oct ($450). Credit agreed as D.M. Verdict file awaited from the owner; its SHA-256 lands on this row when it does.'
+  - bounty: bounty-14a-event-proceeds-cost-base
+    family: 14a
+    reviewer: 'D.M.'
+    credential: 'CPA'
+    consent: initialled
+    reward_aud: 1400
+    verdict: FIX
+    date: '2026-12-08'
+    status: accepted
+    yaml_path: bounties/registry/bounty-14-cgt-a1-le-rules/d-m-14a.yml
+    sha256: afa5adda675e675243fa4402557c3b2791163465771bbed27e0735498a9a20d8
+  - bounty: bounty-14b-disregards-exemptions
+    family: 14b
+    reviewer: 'D.M.'
+    credential: 'CPA'
+    consent: initialled
+    reward_aud: 1400
+    verdict: FIX
+    date: '2026-12-10'
+    status: accepted
+    yaml_path: bounties/registry/bounty-14-cgt-a1-le-rules/d-m-14b.yml
+    sha256: c95f0ee25a7c179d89bb0a4f47709e0f3aff860bda91d7e1dc5e2fdd647d3190
+  - bounty: bounty-14c-the-discount
+    family: 14c
+    reviewer: 'D.M.'
+    credential: 'CPA'
+    consent: initialled
+    reward_aud: 1300
+    verdict: FIX
+    date: '2026-12-09'
+    status: accepted
+    yaml_path: bounties/registry/bounty-14-cgt-a1-le-rules/d-m-14c.yml
+    sha256: f7800ae2e4fbb774932bd76004a91a95fa1caa4a8d8dfef2441568d003060f76
+  - bounty: bounty-14d-method-statement-losses-scope
+    family: 14d
+    reviewer: 'D.M.'
+    credential: 'CPA'
+    consent: initialled
+    reward_aud: 900
+    verdict: FIX
+    date: '2026-12-11'
+    status: accepted
+    yaml_path: bounties/registry/bounty-14-cgt-a1-le-rules/d-m-14d.yml
+    sha256: 06d5356e8271e97e0e276a8e19720e13cd028f78045fee5ca6bbd26716e792c0
 
 # States for bounties with no verdict row. The build derives the page badge from
 # this block, so a status is never hand-typed into HTML. A verdict row always wins.
@@ -172,24 +220,32 @@ in_review:
     note: 'Revision 2 in review — 1 of 3 verdicts received; revision 3 in preparation.'
   - bounty: bounty-14-cgt-a1-le-rules
     status: in_review
-    note: 'CGT event A1. Four family reviews reserved for a first review; 14e open.'
+    note: 'CGT event A1. 14a-14d verdicts received (FIX); fixes in preparation; 14e open.'
     families:
       - family: 14a-event-proceeds-cost-base
-        status: reserved
+        status: verdict received
+        verdict: FIX
         reviewer: 'D.M.'
-        date: '2026-11-12'
+        date: '2026-12-08'
+        reserved: '2026-11-12'
       - family: 14b-disregards-exemptions
-        status: reserved
+        status: verdict received
+        verdict: FIX
         reviewer: 'D.M.'
-        date: '2026-11-12'
+        date: '2026-12-10'
+        reserved: '2026-11-12'
       - family: 14c-the-discount
-        status: reserved
+        status: verdict received
+        verdict: FIX
         reviewer: 'D.M.'
-        date: '2026-11-12'
+        date: '2026-12-09'
+        reserved: '2026-11-12'
       - family: 14d-method-statement-losses-scope
-        status: reserved
+        status: verdict received
+        verdict: FIX
         reviewer: 'D.M.'
-        date: '2026-11-12'
+        date: '2026-12-11'
+        reserved: '2026-11-12'
       - family: 14e-break-it
         status: open
 

@@ -71,7 +71,8 @@ Top level: `schema` (`lodgeit.bounty-harvest/v0.1`), `generated_at`, `bounty_cou
 | `status` | `paid_reviewed` (registry) or `verdict_received` (returned; not yet in the registry) |
 | `reward_aud` | Amount paid against the verdict, ex GST (`null` until paid) |
 | `verdict_document` | Path to the published verdict document in the registry, or `null` |
-| `verdict_sha256` | SHA-256 of the verdict document as published, or of the returned form |
+| `verdict_sha256` | SHA-256 of the published verdict document (PII-swept) when one exists, else of the returned form |
+| `submitted_form_sha256` | #14 family verdicts: SHA-256 of the returned form as submitted, before the PII sweep |
 | `findings_reported` | #14 family verdicts: number of findings in the returned form |
 | `reviewed_file`, `reviewed_file_sha256` | #14 family verdicts: the file reviewed and its hash |
 | `note` | Free text where the registry row carries one |
@@ -133,7 +134,9 @@ One line per scenario of `cgt_a1.le` v1.2 (s1–s62).
 
 - Findings, break-it cases and the four #14 verdict rows were transcribed from the four
   returned verdict forms for Bounty #14 (`VERDICT_FORM_14aDevFinal.md` …
-  `14dDevFinal.md`; SHA-256 recorded in `verdict_sha256`). The reviewer's text is quoted
+  `14dDevFinal.md`; their SHA-256 is `submitted_form_sha256`). The published copy
+  (PII-swept; name and credential number reduced to initials) is under
+  `bounties/registry/bounty-14-cgt-a1-le-rules/`, and `verdict_sha256` is its hash. The reviewer's text is quoted
   verbatim in `finding`.
 - `grade` and `title` are assigned by LodgeiT for this harvest. The reviewer's own
   classification is `finding_type`.

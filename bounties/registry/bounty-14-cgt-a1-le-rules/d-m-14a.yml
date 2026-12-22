@@ -1,0 +1,130 @@
+# Reviewer verdict — bounty-14a-event-proceeds-cost-base
+
+> **Reviewer:** D.M., CPA
+> **Consent posture:** initialled
+> **Reward accepted (AUD, ex GST):** $1,400 — review fee plus finding bonus (10 findings × $100); payable on invoice
+> **Verdict outcome:** FIX
+> **Verdict date:** 2026-12-08
+> **File reviewed:** cgt_a1.le v1.2, SHA-256 3cdb679a02e4cda09101cd8014b1b3db34de32be4603a1b4f5ff9b9953f2ad00
+> **PII sweep:** applied (reviewer name and credential number reduced to initials; no email or phone in body). Returned form SHA-256 recorded in the harvest mirror (bounties/harvest/verdicts.jsonl).
+
+---
+
+# Verdict form: Bounty #14, CGT event A1 rules
+
+**File reviewed:** `cgt_a1.le` v1.2, SHA-256 `3cdb679a02e4cda09101cd8014b1b3db34de32be4603a1b4f5ff9b9953f2ad00`  
+**Reasoner:** LogicalEnglish2 commit `bc5cb5d1717634d6ca131e9689f49a0762310d3e`, SWI-Prolog 9.0.4  
+**Form version:** 1.2.1 (adds §12, signature)  
+**Reviewer:** D.M. **Credential:** CPA **Date:** 8 December 2026  
+**Display on the registry:** [ ] named  [x] initials  [ ] anonymous
+
+Family reviewed: **14a** (Parts A, D and E: event, proceeds and cost base).
+
+## 1. Verdict
+[ ] ACCEPT — the rules state the law for the declared scope  
+[x] FIX — accept once the findings below are addressed  
+[ ] REJECT — reason: ______________________
+
+The basics are sound: income year, capital proceeds, the five elements, the treatment of deducted amounts for assets acquired after 13 May 1997, and s 103-30. But the cost base goes wrong in four common situations (F1–F4). GST on a sale is ignored (F5), and two disposals of the same asset aren't caught (F6). Each fix is an extra input, a refusal or a branch, not a rewrite.
+
+## 2. Rule families (does the comment state the subsection correctly, and does the rule do what the comment says?)
+| Family | Provisions | Correct? (yes / partly / no) | Finding, with the provision |
+|---|---|---|---|
+| A1, time of event, income year | ss 104-10(1),(3) | Partly | Income year is right. Where there's no contract, the time of the event is the change of ownership (s 104-10(3)(b)), but the only input is "contract date" (F7). |
+| Capital proceeds | ss 116-20, 116-30(1),(2) | Partly | s 116-20(1), s 116-30(1) and s 116-30(2)(b)(i) are right. GST on the sale isn't excluded (F5, s 116-20(5)). |
+| Cost base and reduced cost base | ss 110-25, 110-35, 110-45(2), 110-55, 112-20, 103-30, 108-17, 108-30 | Partly | The general rules are right, including excluding only the third element (not the fourth) for collectables and PUAs. F1–F4, F6, F8–F10. |
+| Gain or loss; s 118-20 | ss 104-10(4), 118-20 | Yes (s 104-10(4)) | "More than" and "less than" are coded strictly (s13 d1 and d4). I didn't review s 118-20 (14b). |
+| Disregards | ss 104-10(5)(a), 118-5, 118-10, 118-24, 118-25, 118-37, 118-60, 118-300, 108-20(1), IT(TP)A s 102-25 | Not reviewed (14b) | |
+| Discount | ss 115-10, 115-15, 115-25(1), 115-100, 115-105, 115-115(2); TD 2002/10 | Not reviewed (14c) | |
+| Method statement and losses | ss 102-5, 102-10, 102-15, 108-10, 960-20(1) | Not reviewed (14d) | |
+| Refusals and scope | header | Partly (14a only) | The file should refuse, but doesn't: two disposals of one asset (F6), the 13 May 1997 date (F9), and the proceeds and cost base modifications in F8. |
+
+**F1 – wrong figure – s 110-45(1A).** If a property was bought before 13 May 1997 and improved after 30 June 1999, Div 43 deductions on the improvement come out of the cost base. The file keeps every deduction in for pre-1997 assets. This comes up often with older rental properties (see §3).  
+**F2 – wrong figure – s 110-40(2).** Even for pre-1997 assets, deducted second- and third-element costs are excluded. The file leaves them in: a 1995 lot with $5,000 of deducted incidental costs gets a cost base of $105,000 instead of $100,000.  
+**F3 – wrong figure – s 112-20(2).** A share issue isn't a CGT event (s 104-35(5)). So for shares issued at undervalue to a related party, market value replaces the cost only if more than market value was paid. The file always uses market value.  
+**F4 – wrong figure – s 112-20(1)(a) and (3).** Market value isn't substituted where the asset came for nothing through D1, through another entity's non-CGT act, or as shares or units issued for nil (table items 5 and 6). The file substitutes it every time. (s15 is still right: the parent's transfer is a CGT event.)  
+**F5 – silent default – s 116-20(5).** Net GST on a sale is not part of capital proceeds. The file handles input tax credits on the cost side but has no GST input on the sale side. s16 (a company that claimed credits on the asset) may be affected. Make GST on the sale a required input whenever credits are stated.  
+**F6 – missing refusal – s 112-30 / Q16.** Two disposals of the same asset (a holding sold in two lots, or part of a block) each use the full cost base. Refuse this for now; key the cost base on the disposal in v2.  
+**F7 – wording – s 104-10(3)(b), s 109-5.** Change the date inputs to "contract date, or change of ownership if there is no contract".  
+**F8 – silent default.** These aren't modelled or refused: proceeds that can't be valued, aren't received or are repaid (ss 116-30(2)(a), 116-45, 116-50); recoupments (ss 110-40(3), 110-45(3), 110-55(6)); a previous owner's deductible capital expenditure (s 110-45(4)); and s 110-55(3) and (5). Either refuse them or define the inputs to cover them.  
+**F9 – silent default – s 110-45.** The cut-off is 7.30 pm on 13 May 1997, but the file treats the whole day as "before". Refuse that date, as you already do for 21 September 1999.  
+**F10 – minor wrong figure – s 103-30.** Input tax credits are taken off as a lump, so credits on costs of ownership also reduce the reduced cost base, which doesn't include those costs (in my test case, $9,900 instead of $10,000). Apply credits element by element. Also, "deducted amounts" should read "deducted or can deduct", and "money proceeds" should read "received or entitled to receive".
+
+## 3. Break-it: a fact pattern where the file gives a plausible wrong figure
+Facts (in the file's sentences):
+```
+t2 is an entity of kind individual.
+d1 is a disposal of house two by t2.
+d1 has contract date 2025-03-01.
+house two was acquired by t2 on 1995-01-01.
+d1 has money proceeds of 700000.
+house two has first element cost of 300000.
+house two has capital improvement costs of 100000.
+house two has deducted amounts of 50000.
+house two is neither a collectable nor a personal use asset.
+t2 was an Australian resident and not a temporary resident throughout the ownership of house two.
+```
+(The $100,000 is a 2005 extension; the $50,000 is Div 43 claimed on it.)
+
+Figure you expect, with provisions: cost base $350,000 (s 110-45(1A) and (2)), gain $350,000, discount 50% (s 115-100(a)), net capital gain **$175,000**.  
+Figure you believe the file gives, if you traced it: cost base $400,000 (the pre-13 May 1997 rule ignores deducted amounts), net capital gain **$150,000**. Traced by hand and confirmed by running the file.
+
+More cases (full facts available on request):
+
+| Case | Expected | File |
+|---|---|---|
+| b1 – one holding sold in two halves (F6) | net capital gain $3,000 | net capital loss $4,000 |
+| b3 – GST-registered company sells land for $1.65m incl. GST, bought within the year for $1.1m incl. GST (F5) | $500,000 | $650,000 |
+| b4 – family company issues shares to an individual for $1,000 when they're worth $10,000; sold for $30,000 (F3) | $14,500 | $10,000 |
+| b7 – unit trust issues units for nil, worth $4,000; sold for $6,000 (F4) | $3,000 | $1,000 |
+
+## 4. Scenarios you traced by hand
+s1, s3, s13, s15, s16, s25, s50, s55, s56, s42–s47. All reproduce. s16 is right only if no GST was charged on the sale (F5).
+
+## 5. Open questions (`open_questions.md`): answers, numbered
+Q2 (loss order): The minimising order is fine as a default; it's what an advised taxpayer would choose. But the Act leaves the order to the taxpayer, so allow an override and flag any answer that relies on the default.  
+Others:
+- Q5: Third element only (ss 108-17, 108-30; the note sits under s 110-25(4)). The file is right.
+- Q9: Confirmed. With no proceeds, market value is taken as received (s 116-30(1)), and s 116-30(3) doesn't affect A1.
+- Q13: The same issue applies to 13 May 1997 (F9).
+- Q14: Round only the final net capital gain, to whole dollars.
+- Q16: Yes, it matters (F6, b1).
+
+## 6. ATO record-keeping tool, scenario s7 (optional)
+Net capital gain the tool gives: not attempted (outside 14a).
+
+## 7. Provisions you read yourself
+ss 103-30, 104-10, 104-35(5), 108-17, 108-30, 110-25, 110-35, 110-40, 110-45, 110-55, 112-20, 112-30, 116-20, 116-30, 116-45, 116-50.
+
+## 8. Unstated assumptions, scope gaps, anything else
+Most of the problems come from lumped inputs. "Deducted amounts" and "input tax credits" are single numbers, but the law treats them by element and by date. Splitting them by element fixes F1, F2 and F10 together. The inputs also carry law the file never states, such as what "deducted amounts" covers and the assumption that "acquired for no consideration" came from another entity's CGT event.
+
+## 9. Which of these did you use, and which helped?
+[x] the comments  [x] the scenarios  [x] the expected-answer lines  [x] the Act alongside  [ ] a diagram of your own  [x] running the file  [x] AI  
+Which helped most: the comments with section references, read against the Act.
+
+## 10. What would have made the file faster to review?
+A one-page table of inputs giving the legal meaning of each one.
+
+## 11. Attestation
+*I may have used AI tools to research or discuss the legislation. The verdict, findings and fact patterns above are my own professional judgement, and I have read the provisions I rely on.*  
+Signed: DM
+
+## 12. Signature (separate from the verdict)
+
+Sections 1–11 are your **review**: what you found. This section is a different act: whether you put your name against this exact file as stating the law. You are paid for the review whatever you answer here. You can give a FIX verdict above and still answer "yes once fixed" here; you can give an ACCEPT verdict above and still answer "no" here (for example, if you accept the rules but do not wish to be named against them).
+
+What a signature means: it binds to the file hash printed at the top of this form and to the scope stated in the file's header, for the law as retrieved on 25 October 2026. It lapses automatically when the file changes (a new hash) or when the relevant provisions are amended. It is recorded in LodgeiT's public registry against your name (or initials, or "verified practitioner", as you chose above) and the hash; it is never attached to any individual answer the file gives to a caller.
+
+**I sign `cgt_a1.le` SHA-256 `3cdb679a…2ad00` as stating the law for the scope in its header:**
+
+[ ] **Yes.**  
+[x] **No.** (No reason required.)  
+[ ] **Yes, once findings ______ (numbers from §2–§3) are fixed.** LodgeiT will send you the revised file, its new hash, and a note matching each fix to your finding. Your signature attaches to the new hash only after you reply "confirmed" to that note; a fix that does not match your finding, or any other change, returns the question to you.
+
+Name: D.M.  
+Credential and number (TPB registration / practising certificate / CA / CPA): CPA (number withheld)  
+Date: 8 December 2026  
+Signed: DM
+
+*LodgeiT will email you a receipt quoting the hash, your name as displayed, the date and your answer. Keep it; it is the record of what you signed.*

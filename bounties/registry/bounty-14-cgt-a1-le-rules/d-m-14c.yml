@@ -1,0 +1,125 @@
+# Reviewer verdict — bounty-14c-the-discount
+
+> **Reviewer:** D.M., CPA
+> **Consent posture:** initialled
+> **Reward accepted (AUD, ex GST):** $1,300 — review fee plus finding bonus (10 findings × $100); payable on invoice
+> **Verdict outcome:** FIX
+> **Verdict date:** 2026-12-09
+> **File reviewed:** cgt_a1.le v1.2, SHA-256 3cdb679a02e4cda09101cd8014b1b3db34de32be4603a1b4f5ff9b9953f2ad00
+> **PII sweep:** applied (reviewer name and credential number reduced to initials; no email or phone in body). Returned form SHA-256 recorded in the harvest mirror (bounties/harvest/verdicts.jsonl).
+
+---
+
+# Verdict form: Bounty #14, CGT event A1 rules
+
+**File reviewed:** `cgt_a1.le` v1.2, SHA-256 `3cdb679a02e4cda09101cd8014b1b3db34de32be4603a1b4f5ff9b9953f2ad00`  
+**Reasoner:** LogicalEnglish2 commit `bc5cb5d1717634d6ca131e9689f49a0762310d3e`, SWI-Prolog 9.0.4  
+**Form version:** 1.2.1 (adds §12, signature)  
+**Reviewer:** D.M. **Credential:** CPA **Date:** 9 December 2026  
+**Display on the registry:** [ ] named  [x] initials  [ ] anonymous
+
+Family reviewed: **14c** (Part H: the discount).
+
+## 1. Verdict
+[ ] ACCEPT — the rules state the law for the declared scope  
+[x] FIX — accept once the findings below are addressed  
+[ ] REJECT — reason: ______________________
+
+The core tests are right: s 115-10, s 115-15, the 12-month count, the 50% and 33⅓% rates, and the s 115-115(2) formula. But the file misses the 2026 CGT reform (F1), treats indexation as always a choice (F2), and lets weak residency inputs through (F3–F5). The expected answers for s24 and s51 are wrong.
+
+## 2. Rule families (does the comment state the subsection correctly, and does the rule do what the comment says?)
+| Family | Provisions | Correct? (yes / partly / no) | Finding, with the provision |
+|---|---|---|---|
+| A1, time of event, income year | ss 104-10(1),(3) | 14a | |
+| Capital proceeds | ss 116-20, 116-30(1),(2) | 14a | |
+| Cost base and reduced cost base | ss 110-25, 110-35, 110-45(2), 110-55, 112-20, 103-30, 108-17, 108-30 | 14a | Indexation: F2. |
+| Gain or loss; s 118-20 | ss 104-10(4), 118-20 | Not reviewed (14b) | |
+| Disregards | ss 104-10(5)(a), 118-5, 118-10, 118-24, 118-25, 118-37, 118-60, 118-300, 108-20(1), IT(TP)A s 102-25 | Not reviewed (14b) | |
+| Discount | ss 115-10, 115-15, 115-25(1), 115-100, 115-105, 115-115(2); TD 2002/10 | Partly | Right for events before 1 July 2027, but the s 115-100 citations are out of date. F1–F10. |
+| Method statement and losses | ss 102-5, 102-10, 102-15, 108-10, 960-20(1) | Not reviewed (14d) | Only the mixed-percentage refusal (F6). |
+| Refusals and scope | header | Partly (14c only) | The file should refuse, but doesn't: events from 1 July 2027 (F1), automatic indexation (F2), an earlier roll-over (F7), s 115-45 (F8). |
+
+**F1 – wrong figure / missing refusal – Treasury Laws Amendment (Tax Reform No. 1) Act 2026.** Schedule 1 Part 1 commenced on 1 July 2026, before the file's retrieval date. For events from 1 July 2027, individuals and trusts are treated as selling just before 1 July 2027 (ss 112-155, 112-165). Only the gain up to that point gets the discount. The later gain is indexed (s 110-36(1A)) and gets 0%, unless an exception such as new dwellings applies (ss 115-100(f), 115-102). The file has no date limit and gives 50% on the whole gain (c1). Refuse events from 1 July 2027, and update the citations: individuals are now s 115-100(aa) and trusts s 115-100(ab).  
+**F2 – wrong figure – ss 110-36(1),(2), 114-5(2).** Only individuals, trusts, complying super entities and listed investment companies choose indexation (and life insurers, for complying super assets). Other companies index automatically on assets acquired at or before 11.45 am on 21 September 1999 and held for 12 months (§3). For events before that time, indexation applies to everyone. So the s51 d1 gain is $177.80 (factor 1.222), and the 2000 total is $277.80, not $300.  
+**F3 – silent default – residency at the event.** When "foreign or temporary resident during part of the discount testing period" is stated, the file never asks whether the person was foreign at the sale. If they were, its own Div 855 refusal should apply, and a gain on an asset that isn't taxable Australian property is disregarded (ss 855-10, 768-915). s23 gives $7,263.27 either way. Make residency at the event a required input.  
+**F4 – documentation – s 115-115(2).** The formula counts days as an Australian resident "(but not a temporary resident)". The input leaves those words out, so practitioners will count days on a temporary visa. In s23, if 600 of the 1,000 days were temporary, the answer is $8,905.31, not $7,263.27.  
+**F5 – missing refusal – day count.** The day count isn't checked. Entering 2,000 days in s23 (the period is only 1,827 days) gives a 54.7% discount. In s24 the facts conflict: resident throughout the ownership of shares ten means at least 1,461 resident days, not 1,000.  
+**F6 – over-refusal – s24.** The working mentions a 50% gain that isn't in the facts. With one discount gain there's no choice of order, so the refusal reason is wrong. The answer is (10,000 − 1,000) × 0.726327 = $6,536.95. Refuse only when there are two or more different percentages.  
+**F7 – missing refusal – s 115-30.** An asset from an earlier roll-over, such as scrip for scrip or a marriage breakdown transfer, counts as acquired at the original time (table items 1 and 2). The file only catches a roll-over on this disposal, so it can deny a discount the law allows (c4).  
+**F8 – missing refusal – s 115-45.** There's no discount on a share, or a unit or other fixed interest in a trust, where you and your associates own 10% or more, and most of the entity's cost bases and gains come from assets held under 12 months. Widely held entities are excepted (s 115-50). The file gives 50%. Add a marker and a refusal.  
+**F9 – documentation – s 115-120.** The refusal treats s 115-120 as a rule about a trust's own foreign residency. It's actually about a trustee assessed under s 98 of the ITAA 1936 for a foreign or temporary resident beneficiary. The refusal also fires for companies, where no discount is at stake.  
+**F10 – documentation – 12-month edge.** The file follows para 3 of TD 2002/10 (the day after the anniversary). Under para 2 (366 whole days in a leap year), an asset bought on 28 February 2023 and sold on 29 February 2024 arguably fails, but the file gives the discount. Refuse that date or note the reading. The acquisition input should also say "contract date, or when ownership started if there's no contract" (s 109-5).
+
+## 3. Break-it: a fact pattern where the file gives a plausible wrong figure
+Facts (in the file's sentences):
+```
+c2 co is an entity of kind company.
+d1 is a disposal of land two by c2 co.
+d1 has contract date 2025-03-01.
+land two was acquired by c2 co on 1995-03-01.
+d1 has money proceeds of 500000.
+land two has first element cost of 100000.
+land two is neither a collectable nor a personal use asset.
+c2 co was an Australian resident and not a temporary resident throughout the ownership of land two.
+```
+Figure you expect, with provisions: indexation is automatic for a company (s 110-36(1),(2)). The factor is 68.7 / 63.8 = 1.077 (s 960-275), so the cost base is $107,700. There's no discount (s 115-10). Net capital gain **$392,300**.  
+Figure you believe the file gives, if you traced it: no indexation and no refusal, so **$400,000**. Traced by hand; please confirm by running it.
+
+| Case | Expected | File |
+|---|---|---|
+| c1 – resident individual; shares bought 1 Jan 2020 for $10,000, sold 1 Sep 2027 for $30,000 (F1) | Refuse: needs the market value just before 1 July 2027 | $10,000 |
+| c2 – s51 as written (F2) | $277.80 | $300 |
+| c3 – s23, with 600 of the 1,000 days as a temporary resident (F4) | $8,905.31 | $7,263.27 |
+| c4 – resident individual; shares acquired 10 Jan 2025 by scrip for scrip for shares held since 2015; sold 1 June 2025, gain $10,000 (F7) | $5,000 | $10,000 |
+
+## 4. Scenarios you traced by hand
+s2, s4, s5, s23, s24, s33, s34, s41, s49, s51, s52, s60. All reproduce on the file's logic, but s51 (F2) and s24 (F6) are wrong in law, and s23 is right only if upsilon was resident at the sale (F3).
+
+## 5. Open questions (`open_questions.md`): answers, numbered
+Q2 (loss order): As in my 14a review: fine as a default, but allow an override and flag any answer that relies on it.  
+Others:
+- Q3: Yes. Apply losses to non-discount gains first, then apportioned gains, then 50% gains. Don't refuse when there's only one percentage (F6).
+- Q12: Take dated residency periods (resident / temporary / foreign) and compute the count, as the ATO tool does. This fixes F3–F5.
+- Q13: Fine, but refuse only where a discount is at stake (not for companies or losses, s41 d3).
+- Q14: Show the fraction to four decimals (s5 shows 0.67) and round only the final net capital gain.
+- Q17: Fine for someone resident the whole time. Otherwise use dated periods, not income years, and require residency at the event.
+- s52: Yes, all four dates are right. One edge case: F10.
+
+## 6. ATO record-keeping tool, scenario s7 (optional)
+Net capital gain the tool gives: not attempted (outside 14c).
+
+## 7. Provisions you read yourself
+ss 109-5, 110-36, 112-115, 112-150, 112-155, 112-165, 112-175, 114-1, 114-5, 114-10, 115-5, 115-10, 115-15, 115-20, 115-25, 115-30, 115-34, 115-40, 115-45, 115-50, 115-100, 115-102, 115-105, 115-110, 115-115, 115-120, 768-915, 855-10, 960-275 (compilation No. 266, 1 July 2026); TD 2002/10; Treasury Laws Amendment (Tax Reform No. 1) Act 2026, Schedule 1.
+
+## 8. Unstated assumptions, scope gaps, anything else
+The file's citations predate Act No. 49 of 2026, so the other families need rechecking too. Two examples: pre-CGT assets come into CGT from 1 July 2027 (s 112-175, affecting 14b), and the discount moves to step 5 of the method statement from 2027-28 (affecting 14d).
+
+## 9. Which of these did you use, and which helped?
+[x] the comments  [x] the scenarios  [x] the expected-answer lines  [x] the Act alongside  [ ] a diagram of your own  [ ] running the file  [x] AI  
+Which helped most: AI, along with the working comments above each scenario.
+
+## 10. What would have made the file faster to review?
+The compilation number checked and a date limit, stated in the header.
+
+## 11. Attestation
+*I may have used AI tools to research or discuss the legislation. The verdict, findings and fact patterns above are my own professional judgement, and I have read the provisions I rely on.*  
+Signed: DM
+
+## 12. Signature (separate from the verdict)
+
+Sections 1–11 are your **review**: what you found. This section is a different act: whether you put your name against this exact file as stating the law. You are paid for the review whatever you answer here. You can give a FIX verdict above and still answer "yes once fixed" here; you can give an ACCEPT verdict above and still answer "no" here (for example, if you accept the rules but do not wish to be named against them).
+
+What a signature means: it binds to the file hash printed at the top of this form and to the scope stated in the file's header, for the law as retrieved on 25 October 2026. It lapses automatically when the file changes (a new hash) or when the relevant provisions are amended. It is recorded in LodgeiT's public registry against your name (or initials, or "verified practitioner", as you chose above) and the hash; it is never attached to any individual answer the file gives to a caller.
+
+**I sign `cgt_a1.le` SHA-256 `3cdb679a…2ad00` as stating the law for the scope in its header:**
+
+[ ] **Yes.**  
+[x] **No.** (No reason required.)  
+[ ] **Yes, once findings ______ (numbers from §2–§3) are fixed.** LodgeiT will send you the revised file, its new hash, and a note matching each fix to your finding. Your signature attaches to the new hash only after you reply "confirmed" to that note; a fix that does not match your finding, or any other change, returns the question to you.
+
+Name: D.M.  
+Credential and number (TPB registration / practising certificate / CA / CPA): CPA (number withheld)  
+Date: 9 December 2026  
+Signed: DM
+
+*LodgeiT will email you a receipt quoting the hash, your name as displayed, the date and your answer. Keep it; it is the record of what you signed.*
