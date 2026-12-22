@@ -220,7 +220,7 @@ in_review:
     note: 'Revision 2 in review — 1 of 3 verdicts received; revision 3 in preparation.'
   - bounty: bounty-14-cgt-a1-le-rules
     status: in_review
-    note: 'CGT event A1. 14a-14d verdicts received (FIX); fixes in preparation; 14e open.'
+    note: 'CGT event A1. 14a-14d verdicts received (FIX); revised file cgt_a1.le v1.3 published (SHA-256 c4b7a724…); 14e and 14f open.'
     families:
       - family: 14a-event-proceeds-cost-base
         status: verdict received
@@ -248,12 +248,18 @@ in_review:
         reserved: '2026-11-12'
       - family: 14e-break-it
         status: open
+      - family: 14f-cgt-a1-sign-off
+        status: open
 
 closed:
   - bounty: bounty-11-div36-loss-sequencing-le-rules
     note: 'Closed 21 September 2026.'
 
 open:
+  - bounty: bounty-14f-cgt-a1-sign-off
+    prize_aud: 200
+    label: 'sign-off'
+    note: 'Open on the revised cgt_a1.le v1.3 (SHA-256 c4b7a724820eca3c79cfe8754151043c5645944a591e5a72119ebac351675e13). Reviewers who completed any of 14a-14d first. $200 ex GST.'
   - bounty: bounty-13-coal-lsl-levy
     prize_aud: 800
     label: 'Coal LSL levy'
