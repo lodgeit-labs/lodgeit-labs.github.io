@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Division 35 non-commercial business losses | LodgeiT Bounties</title>
+    <meta name="description" content="Review the Division 35 non-commercial loss rules, written as Logical English. Four tests, the $250,000 income requirement, deferral and exempt income. $900 ex GST. No software to run.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lodgeit: { blue: '#0066FF', light: '#4D94FF', dark: '#004CCC' },
+                        obsidian: '#0a0f1a',
+                        slate: { 850: '#151e2e', 900: '#0f172a', 950: '#0b1120' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(0, 102, 255, 0.4)',
+                        'glow': '0 0 40px rgba(0, 102, 255, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0a0f1a; color: #e2e8f0; }
+        .gradient-text {
+            background: linear-gradient(to right, #ffffff, #4D94FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(0, 102, 255, 0.2);
+            border-color: #4D94FF;
+        }
+        pre { background: #0b1120; border: 1px solid #1e293b; border-radius: 0.5rem; padding: 1rem; overflow-x: auto; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+        .prose-lodgeit p { margin-bottom: 1rem; line-height: 1.75; color: #cbd5e1; }
+        .prose-lodgeit h3 { font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-top: 2rem; margin-bottom: 1rem; }
+        .prose-lodgeit h4 { font-size: 1.05rem; font-weight: 700; color: #ffffff; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+        .prose-lodgeit ul { list-style: none; padding-left: 0; margin-bottom: 1rem; }
+        .prose-lodgeit ul li { padding-left: 1.5rem; position: relative; margin-bottom: 0.5rem; color: #cbd5e1; line-height: 1.7; }
+        .prose-lodgeit ul li::before { content: '—'; position: absolute; left: 0; color: #4D94FF; }
+        .prose-lodgeit ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+        .prose-lodgeit ol li { margin-bottom: 0.5rem; color: #cbd5e1; line-height: 1.7; }
+        .prose-lodgeit table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+        .prose-lodgeit th, .prose-lodgeit td { border: 1px solid #1e293b; padding: 0.6rem 0.8rem; text-align: left; }
+        .prose-lodgeit th { background: #0b1120; color: #ffffff; font-weight: 700; }
+        .prose-lodgeit td { color: #cbd5e1; }
+        .prose-lodgeit strong { color: #ffffff; font-weight: 700; }
+        .prose-lodgeit em { color: #94a3b8; }
+        .prose-lodgeit blockquote { border-left: 3px solid #4D94FF; padding-left: 1rem; margin: 1.5rem 0; color: #94a3b8; font-style: italic; }
+    </style>
+</head>
+<body class="font-sans antialiased grid-bg selection:bg-lodgeit-blue selection:text-white min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-obsidian/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-3">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-8 w-auto">
+                <span class="text-lodgeit-light font-mono text-sm font-bold tracking-tight mt-1">.ORG</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+                <a href="/#discipline" class="hover:text-white transition">Discipline</a>
+                <a href="/#ecosystem" class="hover:text-white transition">Ecosystem</a>
+                <a href="/blog/" class="hover:text-white transition">Blog</a>
+                <a href="/bounties/" class="hover:text-white transition">Bounties</a>
+                <a href="https://github.com/lodgeit-labs" target="_blank" class="hover:text-white transition">GitHub Organization</a>
+                <a href="https://lodgeit.net.au" target="_blank" class="hover:text-white transition">LodgeiT Commercial</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- Breadcrumb -->
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <p class="font-mono text-xs text-slate-500">
+                <a href="/bounties/" class="hover:text-lodgeit-light transition">&larr; Bounties</a>
+                &nbsp;/&nbsp; Bounty #18
+            </p>
+        </div>
+
+        <!-- Hero -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex items-center justify-between mb-6 gap-4">
+                <span class="text-lodgeit-light font-mono text-xs uppercase tracking-widest">Bounty #18 &middot; Rule review &middot; <span class="text-green-400">RESERVED &middot; D.M.</span></span>
+                <span class="text-white bg-lodgeit-blue px-4 py-2 rounded-full text-sm font-mono font-bold whitespace-nowrap">$900 ex GST</span>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-black text-white leading-tight mb-6">
+                <span class="gradient-text">Division 35: non-commercial business losses</span>
+            </h1>
+            <p class="text-slate-300 text-lg leading-relaxed mb-6">
+                When can a sole trader use a business loss against other income, and when is it deferred? We have written Division 35 as rules a machine can run and a practitioner can read. We want you to tell us where they are wrong.
+            </p>
+            <p class="text-slate-400 text-base leading-relaxed mb-6">
+                How we work: <a href="/bounties/logical-english-best-practice/" class="text-lodgeit-light hover:text-white underline">Rules, models and human judgement &mdash; how LodgeiT writes tax law as Logical English</a>.
+            </p>
+            <div class="flex flex-wrap gap-3 text-xs font-mono">
+                <span class="text-slate-400 bg-slate-800/50 border border-slate-700 px-3 py-1 rounded-full">ss 35-10 &middot; 35-15 &middot; 35-30 to 35-50 ITAA 1997</span>
+                <span class="text-slate-400 bg-slate-800/50 border border-slate-700 px-3 py-1 rounded-full">~5 hrs</span>
+                <span class="text-slate-400 bg-slate-800/50 border border-slate-700 px-3 py-1 rounded-full">Due Monday 4 January 2027</span>
+                <span class="text-slate-400 bg-slate-800/50 border border-slate-700 px-3 py-1 rounded-full">Rules, not a calculator</span>
+            </div>
+        </section>
+
+        <!-- Body -->
+        <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 prose-lodgeit">
+
+            <h3>What you are checking</h3>
+            <p>
+                The law itself, written out as rules. You do not install or run anything. Every rule has a plain-English comment above it saying what we think the subsection means. You tell us whether the comment is right, and whether the rule does what the comment says.
+            </p>
+            <p>
+                For one individual, one business activity and one income year, the file works out:
+            </p>
+            <ul>
+                <li>which of the four tests are satisfied: $20,000 of assessable income, profits in 3 of 5 years, $500,000 of real property, $100,000 of other assets;</li>
+                <li>the $250,000 income requirement figure;</li>
+                <li>whether the loss is deductible now or deferred, and how much of an earlier deferred loss comes through;</li>
+                <li>how much of the loss exempt income uses up.</li>
+            </ul>
+            <p>
+                It gives a figure, or names the fact that is missing, or refuses with a reason. It does not guess.
+            </p>
+
+            <h3>What we most want your view on</h3>
+            <p>
+                Three points where the Act leaves room. The full list, with the worked cases, is in <a href="artefacts/04-questions-for-reviewers.md" class="text-lodgeit-light hover:text-white underline">the questions file</a>.
+            </p>
+
+            <table>
+                <thead><tr><th>Question</th><th>The file</th><th>The other reading</th></tr></thead>
+                <tbody>
+                    <tr><td>Once a test is passed, can the old deferred loss reduce salary? (scenario B4)</td><td>Yes: taxable income $65,500</td><td>No: $67,000</td></tr>
+                    <tr><td>Does exempt income reduce the deferred loss in a year a test is passed? (scenario H2)</td><td>No: $71,000</td><td>Yes: $74,000</td></tr>
+                    <tr><td>In a profit year with no test passed, does exempt income cut the deferred loss first? (scenario H3)</td><td>Yes: $83,000</td><td>No: $80,000</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Scope</h3>
+            <p>
+                One Australian sole trader with one business activity, income years 2018&ndash;19 to 2026&ndash;27. The file refuses, with a reason: partnerships, unrelated second activities, bankruptcy, s 40-880 costs, reliance on the ATO safe harbour in PCG 2022/1, and facts that contradict each other. Whether the Commissioner has exercised the s 35-55 discretion is a fact you state; the file does not predict it.
+            </p>
+            <p>
+                It fits beside our <a href="/bounties/bounty-12-div36-loss-sequencing-revision-2/" class="text-lodgeit-light hover:text-white underline">Division 36 rules</a>, which work out the net exempt income this file starts from.
+            </p>
+
+            <h3>The file</h3>
+
+            <p class="text-slate-400 text-sm">
+                div35.le version 1.0, SHA-256 <code style="overflow-wrap:anywhere">000d5e196475989f8489f7dac4b92f22bbc94559c30bce44a3f1e3d566177e75</code>, 155 rules (52 state the law or the scope; 103 are marked mechanical), 174 fictional scenarios, 1,290 tests, 1,290 passing, verifier clean, measured on LogicalEnglish2 @ <code>a4c314b</code>, SWI-Prolog 9.0.4: the same pin as Division 36 revision 3.1.
+            </p>
+            <p>
+                Expected figures were worked by hand from the Act before the file was run. A second calculator written from the Act agreed on 2,500 random cases, and a separate agent working from the Act alone agreed on the deductible and deferred amounts in all 28 cases it was given. The results, and the faults our own testing found, are in <a href="artefacts/findings_log.md" class="text-lodgeit-light hover:text-white underline">the findings log</a>.
+            </p>
+            <p>
+                The file is <strong>under review</strong>. No practitioner has signed it, and this bounty does not ask you to. Terms for using it: <a href="/bounties/using-these-files/" class="text-lodgeit-light hover:text-white underline">Using these files</a>.
+            </p>
+
+            <h3>A REJECT is worth the same as an ACCEPT</h3>
+            <p>
+                If the file is sound, say so and take the fee. If it is rotten, say that and take the same fee. <strong>A polite approval of something wrong is the one outcome we can&rsquo;t use.</strong>
+            </p>
+
+            <h3>What it pays</h3>
+            <ul>
+                <li><strong>$900 ex GST</strong> for a completed review, whatever your verdict.</li>
+                <li><strong>A bonus for each accepted finding</strong>, on top: $100 for a plausible wrong figure, $75 for a fact the file silently assumed, $50 for a wrong refusal or a missing one, $25 for a test, comment or document defect. No cap.</li>
+                <li>Paid on receipt of your invoice, by AUD bank transfer, once your completed verdict is accepted. The method is at <a href="/bounties/how-bounties-are-calculated/" class="text-lodgeit-light hover:text-white underline">How a bounty is calculated</a>.</li>
+            </ul>
+
+            <h3>A completed review</h3>
+            <ul>
+                <li>The verdict form, filled in.</li>
+                <li>At least three scenarios traced by hand.</li>
+                <li>At least two fact patterns of your own, with the figure you expect. We run them and send you what the file said.</li>
+                <li>Answers to questions 1, 2 and 5.</li>
+            </ul>
+
+            <h3>Timeline</h3>
+            <p>
+                <strong>24 December 2026:</strong> version 1.0 issued.<br><strong>Monday 4 January 2027:</strong> verdict due. Say if you need longer.
+            </p>
+
+            <h3>Send your verdict</h3>
+            <p>
+                This bounty is reserved for D.M. Return the verdict form as the .md file attached to an email to <a href="mailto:support@lodgeit.net.au?subject=Bounty%20%2318%20verdict" class="text-lodgeit-light hover:text-white underline">support@lodgeit.net.au</a>, subject &ldquo;Bounty #18 verdict&rdquo;. Questions are welcome at any stage: if a line is unclear, we wrote it badly and want to know.
+            </p>
+            <p>
+                Named credit in the public registry is the default. You can choose initials or anonymous; it does not change the fee.
+            </p>
+
+        </article>
+
+        <!-- Review pack -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-800/50">
+            <p class="text-lodgeit-light font-mono text-xs uppercase tracking-widest mb-4">Download the pack</p>
+            <h2 class="text-3xl font-bold text-white mb-4">The review pack</h2>
+            <p class="text-slate-400 leading-relaxed mb-6">
+                Text files &mdash; open in Notepad, TextEdit, or your browser. Start with the cover note, then how to read. You need the first five; the rest are our evidence.
+            </p>
+            <div class="grid gap-3">
+                <a href="artefacts/00-cover-note.md" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">00-cover-note.md</div>
+                            <div class="text-white group-hover:text-blue-400 transition">Cover note &mdash; what this is, the terms, and what a completed review looks like</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+                <a href="artefacts/01-how-to-read.md" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">01-how-to-read.md</div>
+                            <div class="text-white group-hover:text-blue-400 transition">How to read the rules &mdash; ten minutes, no technical background needed</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+                <a href="artefacts/02-div35-rules.le.txt" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">02-div35-rules.le.txt</div>
+                            <div class="text-white group-hover:text-blue-400 transition">The rules themselves &mdash; 155 rules, 174 scenarios, 1,290 tests (opens as text in your browser; rename to <code class="text-slate-400">.le</code> for the canonical extension)</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+                <a href="artefacts/03-verdict-form.md" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">03-verdict-form.md</div>
+                            <div class="text-white group-hover:text-blue-400 transition">Verdict form &mdash; fill it in and return it as the .md attached to your email</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+                <a href="artefacts/04-questions-for-reviewers.md" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">04-questions-for-reviewers.md</div>
+                            <div class="text-white group-hover:text-blue-400 transition">Questions for reviewers &mdash; eleven points where the Act leaves room, each with a worked case</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+                <a href="artefacts/scenario_table.md" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">scenario_table.md</div>
+                            <div class="text-white group-hover:text-blue-400 transition">Scenario table &mdash; every scenario, its working and the expected answers</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+                <a href="artefacts/independent_check.md" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">independent_check.md</div>
+                            <div class="text-white group-hover:text-blue-400 transition">Independent check &mdash; 28 scenarios worked again from the Act by a separate agent</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+                <a href="artefacts/findings_log.md" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">findings_log.md</div>
+                            <div class="text-white group-hover:text-blue-400 transition">Findings log &mdash; what our own testing found and fixed, and every check result</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+                <a href="artefacts/05-div35_test_run.txt" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">05-div35_test_run.txt</div>
+                            <div class="text-white group-hover:text-blue-400 transition">Test run &mdash; 1,290 of 1,290 passing, printed as it came out</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+                <a href="artefacts/MANIFEST.txt" class="block group rounded-xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="font-mono text-xs text-lodgeit-light mb-1">MANIFEST.txt</div>
+                            <div class="text-white group-hover:text-blue-400 transition">Manifest &mdash; SHA-256 and byte length of each file</div>
+                        </div>
+                        <div class="text-slate-500 group-hover:text-lodgeit-light transition text-2xl ml-4">&darr;</div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Nav to next / index -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-800/50">
+            <div class="flex justify-between items-center">
+                <a href="/bounties/" class="text-lodgeit-light hover:text-white transition font-mono text-sm">
+                    &larr; All bounties
+                </a>
+                <a href="mailto:support@lodgeit.net.au" class="text-lodgeit-light hover:text-white transition font-mono text-sm">Get in touch &rarr;</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-8 mt-8">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+            <p>&copy; 2026 LodgeiT Labs. The methodology is the moat.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/blog/" class="hover:text-white transition">Blog</a>
+                <a href="/bounties/" class="hover:text-white transition">Bounties</a>
+                <a href="https://github.com/lodgeit-labs" target="_blank" class="hover:text-white transition">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
