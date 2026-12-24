@@ -216,6 +216,13 @@ entries:
 in_progress: []
 
 in_review:
+  - bounty: bounty-18-div35-non-commercial-losses-le-rules
+    status: in_review
+    prize_aud: 900
+    label: 'Division 35 non-commercial losses'
+    reviewer: 'D.M.'
+    reserved: '2026-12-24'
+    note: 'Reserved 24 December 2026 for D.M.; verdict due 4 January 2027. Rule file div35.le v1.0 (SHA-256 000d5e196475989f8489f7dac4b92f22bbc94559c30bce44a3f1e3d566177e75). $900 ex GST plus graded finding bonus. No verdict yet.'
   - bounty: bounty-17-quotient-register-benchmark
     note: 'Reserved 24 December 2026 for Parallax (single claimant); implementation and sponsor-run batch execution underway. Not a tax bounty: a software and inference benchmark. $2,000 AUD ex GST, compute reimbursed at invoice. No verdict yet.'
   - bounty: bounty-12-div36-loss-sequencing-revision-2

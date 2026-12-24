@@ -8,17 +8,17 @@ It is a **mirror, not the register**. The register is
 [bounties/registry/index.yml](../registry/index.yml) and the bounty pages. Where this
 directory and the register disagree, the register governs.
 
-Generated 2026-12-22 by LodgeiT Labs. Rebuilt when a verdict or a rule file lands.
+Generated 2026-12-24 by LodgeiT Labs. Rebuilt when a verdict or a rule file lands.
 
 ## Files
 
 | File | Records | What it is |
 |---|---:|---|
-| `bounties.json` | 17 bounties | Catalogue: id, type, status, fee, statutory anchors, path, families |
+| `bounties.json` | 18 bounties | Catalogue: id, type, status, fee, statutory anchors, path, families |
 | `verdicts.jsonl` | 16 verdicts | One line per verdict: who, consent, verdict, date, hashes |
 | `findings.jsonl` | 37 findings | Defects reported on `cgt_a1.le` v1.2 (Bounty #14a–14d), one line each |
 | `breakit.jsonl` | 18 cases | Break-it fact patterns returned with those verdicts |
-| `rules.jsonl` | 5 rule files | Rule-file versions with SHA-256, reasoner pin, counts |
+| `rules.jsonl` | 6 rule files | Rule-file versions with SHA-256, reasoner pin, counts |
 | `scenarios.jsonl` | 62 scenarios | `cgt_a1.le` v1.2 scenarios: hand working and expected answers |
 | `probe-scenarios-2026-12-22.le.txt` | 18 scenarios | The adjudication probes (append to `cgt_a1.le` v1.2; each `expects answers` is the reviewer's claimed file answer) |
 | `MANIFEST.sha256` | — | SHA-256 of every file above |
@@ -36,8 +36,9 @@ Verify from this directory: `sha256sum -c MANIFEST.sha256`.
   transcribed here.
 - Rule files: `cgt_a1.le` v1.2 (the file reviewed, hash unchanged), `cgt_a1.le` v1.3
   (the revised file published 22 December 2026 — 102 scenarios, 239 tests; the 14f
-  sign-off is open on its hash) and the Division 36 revisions published on Bounties
-  #11 and #12.
+  sign-off is open on its hash), the Division 36 revisions published on Bounties
+  #11 and #12, and `div35.le` v1.0 (Bounty #18, reserved for its first review; its
+  scenarios are in the bounty folder, not mirrored here).
 
 ## Field reference
 
@@ -49,7 +50,7 @@ Top level: `schema` (`lodgeit.bounty-harvest/v0.1`), `generated_at`, `bounty_cou
 | Field | Meaning |
 |---|---|
 | `id` | Directory name; the stable bounty id |
-| `number` | Bounty number (1–17) |
+| `number` | Bounty number (1–18) |
 | `title` | Public title |
 | `type` | `calculator_review` · `rule_review` · `legal_opinion` · `research_benchmark` |
 | `status` | `paid_reviewed` · `in_review` · `open` · `closed` · `not_open_yet` |

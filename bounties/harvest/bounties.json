@@ -1,9 +1,9 @@
 {
   "schema": "lodgeit.bounty-harvest/v0.1",
-  "generated_at": "2026-12-22",
+  "generated_at": "2026-12-24",
   "generator": "LodgeiT Labs (ClawDog) — derived from the bounties registry and the bounty pages",
   "note": "Catalogue of the bounty programme. Statuses mirror bounties/registry/index.yml.",
-  "bounty_count": 17,
+  "bounty_count": 18,
   "bounties": [
     {
       "id": "bounty-01-div7a-minimum-yearly-repayment",
@@ -235,6 +235,18 @@
       "statutory_anchors": null,
       "url": "https://lodgeit.org/bounties/bounty-17-quotient-register-benchmark/",
       "path": "bounties/bounty-17-quotient-register-benchmark/"
+    },
+    {
+      "id": "bounty-18-div35-non-commercial-losses-le-rules",
+      "number": 18,
+      "type": "rule_review",
+      "status": "in_review",
+      "title": "Division 35 non-commercial business losses — Logical English rules",
+      "fee_ex_gst": 900,
+      "statutory_anchors": "Div 35 ITAA 1997 (ss 35-10, 35-15, 35-30 to 35-50)",
+      "url": "https://lodgeit.org/bounties/bounty-18-div35-non-commercial-losses-le-rules/",
+      "path": "bounties/bounty-18-div35-non-commercial-losses-le-rules/",
+      "rule_file": "bounties/bounty-18-div35-non-commercial-losses-le-rules/artefacts/02-div35-rules.le.txt"
     }
   ]
 }
