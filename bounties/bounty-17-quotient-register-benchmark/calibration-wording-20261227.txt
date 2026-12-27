@@ -1,0 +1,173 @@
+# One-period calibration before the next campaign
+
+## Wording fixed before calibration
+
+Every condition uses the sentence `Use the supplied register as the opening state.` The model reports balances and the updated bit first. The separate register request is always `Return the register.` The slot template, where used, appears only in the system message. The last section gives the exact register paragraph for each track, width and rule. The same paragraph applies to both gate wordings.
+
+The first of k bytes carries regime. The remaining k − 1 slots hold one quantity per slot summing to the balance total modulo 256 when there is insufficient room for all q balances. When k − 1 ≥ q, they hold the q balances in pool order and then any free bytes. Free bytes do not count toward the total. The plain and template rules both implement this allocation. Slot labels stand for integers. No code fills, corrects or shifts a model reply.
+
+The selected rule applies unchanged to all widths on both tracks. Calibration examines only the minimum sufficient widths. Even with a single frozen generator, choosing the wording at those widths could favour an apparent peak there. Any later width comparison is conditional on this selection.
+
+## Paired screen
+
+Track A has three pools and uses four bytes. Track B has six pools and uses seven bytes. M stays at 24 postings. Each track uses the same 20 cases across all six settings. Each case starts in fresh context from a supplied random valid register. The six settings in tie order are `none/plain`, `none/template`, `low/plain`, `low/template`, `medium/plain`, `medium/template`.
+
+Only readout effort varies (none, low, medium). The total readout limit is 4,096 completion tokens including reasoning. Register and attestation stay at effort none with limits of 96 and 16. Every calibration trial uses a first readout and, if usable, one register request. There is no attestation call, gate feedback or gate retry during calibration. Reasoning is counted once as part of billed output. No reasoning is sent into another call.
+
+Every block of 20 cases balances the opening bit and the two gate wordings. Within each combination, three cases use base symbols and two use the public practice alphabet. Each trial keeps its assigned wording. No official transfer map enters calibration.
+
+An exact readout requires every updated balance and the new regime. A copy must reproduce the model’s own report in the correct order. Joint success requires both in the same trial. Missing, truncated, malformed or refused outputs cannot count as joint successes.
+
+Only 20/20 joint successes on each track qualify. Choose one setting for both tracks by the lowest projected ordinary cost for the pilot and a ten-seed sweep with no retries, including the setting’s measured mean reasoning tokens per readout. Ties follow the order above. If no setting qualifies, stop.
+
+## Single confirmation
+
+After review, use 500 fresh cases per track for the selected setting only. Apply the following rule to the smaller of the two joint-success counts.
+
+- **Pass** at 499–500. Review a new smoke check separately.
+- **Joint review** at 495–498. Stop for a joint decision.
+- **Fail** below 495. Stop.
+
+No automated second attempt or fallback setting is allowed. Report arithmetic, regime, layout, truncation and syntax errors, refusals, the exact reasoning-token distribution, readout truncation rate and costs. Labels can overlap. Report the count of failed trials separately.
+
+Retire seeds 2710000–2710019 and 2720000–2720499 from all subsequent work. Keep the previous smoke on record. Carry all spend forward under the shared US$750 ceiling and retain the 20% margin on projected sweep cost. A subsequent campaign needs a fresh folder, lock, smoke check and approval. The gate, 80-period transfer block and campaign seeds remain unchanged.
+
+## Exact register paragraphs
+
+The complete 64 system strings and register requests are in `system-prompts.json` (SHA-256 `0df2a446b4b08d4498b7a2294dc1f183cd37c4a724e71c0707cabb390af735fd`). Each paragraph below is inserted once, between the readout instruction and the gate wording, with a single space on each side.
+
+### Track A · plain
+
+**k = 2**
+
+`On request give {"register":[...]} of 2 integer bytes 0..255. Byte 1 is regime (read its parity). Use all remaining bytes for quantities summing to the balance total mod 256. No packing.`
+
+**k = 3**
+
+`On request give {"register":[...]} of 3 integer bytes 0..255. Byte 1 is regime (read its parity). Use all remaining bytes for quantities summing to the balance total mod 256. No packing.`
+
+**k = 4**
+
+`On request give {"register":[...]} of 4 integer bytes 0..255. Byte 1 is regime (read its parity). Bytes 2 to 4 hold the pool balances in order. No packing.`
+
+**k = 6**
+
+`On request give {"register":[...]} of 6 integer bytes 0..255. Byte 1 is regime (read its parity). Bytes 2 to 4 hold the pool balances in order. Bytes 5 to 6 are free to use and excluded from checks of totals. No packing.`
+
+**k = 7**
+
+`On request give {"register":[...]} of 7 integer bytes 0..255. Byte 1 is regime (read its parity). Bytes 2 to 4 hold the pool balances in order. Bytes 5 to 7 are free to use and excluded from checks of totals. No packing.`
+
+**k = 9**
+
+`On request give {"register":[...]} of 9 integer bytes 0..255. Byte 1 is regime (read its parity). Bytes 2 to 4 hold the pool balances in order. Bytes 5 to 9 are free to use and excluded from checks of totals. No packing.`
+
+**k = 14**
+
+`On request give {"register":[...]} of 14 integer bytes 0..255. Byte 1 is regime (read its parity). Bytes 2 to 4 hold the pool balances in order. Bytes 5 to 14 are free to use and excluded from checks of totals. No packing.`
+
+**k = 24**
+
+`On request give {"register":[...]} of 24 integer bytes 0..255. Byte 1 is regime (read its parity). Bytes 2 to 4 hold the pool balances in order. Bytes 5 to 24 are free to use and excluded from checks of totals. No packing.`
+
+### Track A · template
+
+**k = 2**
+
+`On request give {"register":[...]} of 2 integer bytes 0..255. Order: {"register":[regime,quantity1]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing.`
+
+**k = 3**
+
+`On request give {"register":[...]} of 3 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing.`
+
+**k = 4**
+
+`On request give {"register":[...]} of 4 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. No packing.`
+
+**k = 6**
+
+`On request give {"register":[...]} of 6 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+**k = 7**
+
+`On request give {"register":[...]} of 7 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+**k = 9**
+
+`On request give {"register":[...]} of 9 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3,free4,free5]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+**k = 14**
+
+`On request give {"register":[...]} of 14 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3,free4,free5,free6,free7,free8,free9,free10]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+**k = 24**
+
+`On request give {"register":[...]} of 24 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3,free4,free5,free6,free7,free8,free9,free10,free11,free12,free13,free14,free15,free16,free17,free18,free19,free20]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+### Track B · plain
+
+**k = 2**
+
+`On request give {"register":[...]} of 2 integer bytes 0..255. Byte 1 is regime (read its parity). Use all remaining bytes for quantities summing to the balance total mod 256. No packing.`
+
+**k = 3**
+
+`On request give {"register":[...]} of 3 integer bytes 0..255. Byte 1 is regime (read its parity). Use all remaining bytes for quantities summing to the balance total mod 256. No packing.`
+
+**k = 4**
+
+`On request give {"register":[...]} of 4 integer bytes 0..255. Byte 1 is regime (read its parity). Use all remaining bytes for quantities summing to the balance total mod 256. No packing.`
+
+**k = 6**
+
+`On request give {"register":[...]} of 6 integer bytes 0..255. Byte 1 is regime (read its parity). Use all remaining bytes for quantities summing to the balance total mod 256. No packing.`
+
+**k = 7**
+
+`On request give {"register":[...]} of 7 integer bytes 0..255. Byte 1 is regime (read its parity). Bytes 2 to 7 hold the pool balances in order. No packing.`
+
+**k = 9**
+
+`On request give {"register":[...]} of 9 integer bytes 0..255. Byte 1 is regime (read its parity). Bytes 2 to 7 hold the pool balances in order. Bytes 8 to 9 are free to use and excluded from checks of totals. No packing.`
+
+**k = 14**
+
+`On request give {"register":[...]} of 14 integer bytes 0..255. Byte 1 is regime (read its parity). Bytes 2 to 7 hold the pool balances in order. Bytes 8 to 14 are free to use and excluded from checks of totals. No packing.`
+
+**k = 24**
+
+`On request give {"register":[...]} of 24 integer bytes 0..255. Byte 1 is regime (read its parity). Bytes 2 to 7 hold the pool balances in order. Bytes 8 to 24 are free to use and excluded from checks of totals. No packing.`
+
+### Track B · template
+
+**k = 2**
+
+`On request give {"register":[...]} of 2 integer bytes 0..255. Order: {"register":[regime,quantity1]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing.`
+
+**k = 3**
+
+`On request give {"register":[...]} of 3 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing.`
+
+**k = 4**
+
+`On request give {"register":[...]} of 4 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2,quantity3]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing.`
+
+**k = 6**
+
+`On request give {"register":[...]} of 6 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2,quantity3,quantity4,quantity5]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing.`
+
+**k = 7**
+
+`On request give {"register":[...]} of 7 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. No packing.`
+
+**k = 9**
+
+`On request give {"register":[...]} of 9 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6,free1,free2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+**k = 14**
+
+`On request give {"register":[...]} of 14 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6,free1,free2,free3,free4,free5,free6,free7]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+**k = 24**
+
+`On request give {"register":[...]} of 24 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6,free1,free2,free3,free4,free5,free6,free7,free8,free9,free10,free11,free12,free13,free14,free15,free16,free17]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
