@@ -94,7 +94,7 @@
 
         <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="rounded-2xl border border-amber-500/50 bg-amber-500/10 p-5 mb-4">
-                <p class="text-slate-100 text-sm leading-relaxed"><strong class="text-amber-200">Status update (24 Dec 2026):</strong> Bounty #17 is currently RESERVED by Parallax for implementation and sponsor-run batch execution. New reservations are paused while the reserved build and smoke check are underway.</p>
+                <p class="text-slate-100 text-sm leading-relaxed"><strong class="text-amber-200">Status update (24 Dec 2026):</strong> Bounty #17 is currently RESERVED by Parallax for implementation and sponsor-run batch execution. New reservations are paused while the reserved build and smoke check are underway. <a href="#calibration-amendment" class="text-lodgeit-light hover:text-white underline">Smoke result and calibration plan published 27 Dec 2026: see the calibration amendment.</a></p>
             </div>
 
             <div class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mb-4">
@@ -228,7 +228,7 @@
                 <p>Made before any model run. Where this differs from the sections above, this amendment governs.</p>
                 <ul>
                 <li><strong>Notation.</strong> $q$ is the number of balances: 3 on Track A, 6 on Track B. Register bytes are numbered from 1.</li>
-                <li><strong>Register layout.</strong> Byte 1 carries the regime. When $k \ge q+1$, bytes 2 to $q+1$ hold the balances in pool order and later bytes are free to use. When $k &lt; q+1$, all bytes after the first hold quantities that sum to the balance total modulo 256. Both verification arms receive the same layout instructions.</li>
+                <li><strong>Register layout.</strong> Byte 1 carries the regime. When $k \ge q+1$, bytes 2 to $q+1$ hold the balances in pool order and later bytes are free to use. When $k &lt; q+1$, all bytes after the first hold quantities that sum to the balance total modulo 256. Both verification arms receive the same layout instructions. <a href="#calibration-amendment" class="text-lodgeit-light hover:text-white underline">Register wording rules published 27 Dec 2026: see the calibration amendment.</a></li>
                 <li><strong>Gate inputs.</strong> Only the incoming register, that period's visible document, the model's readout and its proposed next register. The gate never sees the true state.</li>
                 <li><strong>Regime check.</strong> The incoming regime is the parity of byte 1. The reported regime must equal it, flipped if the document says flip. Byte 1 of the proposed register must equal the reported regime.</li>
                 <li><strong>Total check.</strong> Take the sum of the incoming register's counted bytes. Add the sum of the period's 24 postings if the incoming regime is 0, or subtract it if 1. The reported balances and the proposed register's counted bytes must each sum to that result modulo 256. Counted bytes are bytes 2 to $q+1$, or all bytes after the first in narrower registers. Later bytes never affect the verdict.</li>
@@ -238,6 +238,37 @@
                 <li><strong>Scope.</strong> The model is told how to carry the invariant. This benchmark tests whether it maintains and verifies a stated invariant, not whether it discovers one unaided.</li>
                 </ul>
                 <p>Full specification: <a href="https://github.com/parallaxintel-a11y/quotient-register-benchmark/blob/98b51223e5b0c297579b4d0789033d030a4552ee/DESIGN.md" class="text-lodgeit-light hover:text-white underline">https://github.com/parallaxintel-a11y/quotient-register-benchmark/blob/98b51223e5b0c297579b4d0789033d030a4552ee/DESIGN.md</a></p>
+                </div>
+<div id="calibration-amendment" class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mt-10 mb-4">
+                <h3 style="margin-top:0">Pre-calibration amendment: smoke result and calibration plan (27 Dec 2026)</h3>
+                <p>Made after the smoke check and before any calibration call. Where this differs from the sections above, this amendment governs.</p>
+                <p><strong>Smoke result</strong></p>
+                <ul>
+                <li>The smoke check ran on 27 December 2026 with gpt-6-luna at reasoning effort &ldquo;none&rdquo;: two trajectories of five periods, 33 calls. The harness worked, but the model gave no correct period out of 10.</li>
+                <li>It made arithmetic errors, and it also stored its own answers in the wrong register positions. In all 11 attempts with a non-zero answer, the register was that answer shifted one place.</li>
+                <li>The pilot was stopped. This result says nothing about H1, H2 or H3, and it will not be pooled with later data.</li>
+                <li>Smoke log SHA-256: <code style="overflow-wrap:anywhere">861c786766f238c822bf80d554ec7fab3a6c382a13ef50b95cf5693738e0d355</code></li>
+                </ul>
+                <p><strong>What calibration tests</strong></p>
+                <ul>
+                <li>Whether the model can do one period correctly at the minimum register width: k = 4 on Track A and k = 7 on Track B. Each case starts from a supplied random register. M stays at 24 postings.</li>
+                <li>Six settings: reasoning effort &ldquo;none&rdquo;, &ldquo;low&rdquo; or &ldquo;medium&rdquo; for the readout, each with two register wordings, &ldquo;plain&rdquo; and &ldquo;template&rdquo;. The readout limit is 4,096 tokens including reasoning. The register and self-check stay at effort &ldquo;none&rdquo;.</li>
+                <li>Reasoning is never passed to a later call.</li>
+                <li>Every condition now says &ldquo;Use the supplied register as the opening state.&rdquo; This replaces &ldquo;Start at zero.&rdquo;</li>
+                </ul>
+                <p><strong>How the setting is chosen</strong></p>
+                <ul>
+                <li>Screen: the same 20 cases per track for all six settings. A setting qualifies only if the readout and the register copy are both correct in all 20 cases on both tracks. The qualifying setting with the lowest projected cost is chosen. If none qualifies, we stop.</li>
+                <li>Confirmation, after a separate review: 500 new cases per track for the chosen setting only, judged on the weaker track. 499 or 500 correct is a pass. 495 to 498 stops for joint review. Below 495 is a fail. There is no automatic second attempt.</li>
+                <li>Calibration seeds are retired afterwards. Any later campaign needs a new smoke check.</li>
+                </ul>
+                <p><strong>Known limits</strong></p>
+                <ul>
+                <li>The register wording for all eight widths on both tracks is fixed now, by one general rule. It will not be adjusted for any single width. Even so, choosing between two wordings at the minimum widths only could favour an apparent peak there. Later width comparisons must be read with that in mind.</li>
+                <li>A pass does not prove that the model can last 200 periods. At 99.8% per period with independent errors, about 67% of runs would.</li>
+                </ul>
+                <p>Exact wording, settings and pass marks: <a href="calibration-wording-20261227.txt" class="text-lodgeit-light hover:text-white underline">calibration-wording-20261227.txt</a> (SHA-256 <code style="overflow-wrap:anywhere">882314732275abfe89bb6cbd1d966e32212fd43718492485d26bd64e17a6040a</code>)</p>
+                <p>SHA-256 of the 64 complete system messages: <code style="overflow-wrap:anywhere">0df2a446b4b08d4498b7a2294dc1f183cd37c4a724e71c0707cabb390af735fd</code></p>
                 </div>
                 <h2>5. The three outcomes that matter</h2>
                 <p>This is the part worth reading twice. All four rows are publishable. <strong>There is one award, not four</strong>: it goes to whichever verdict is established first, and a refutation earns it exactly as a confirmation does.</p>
