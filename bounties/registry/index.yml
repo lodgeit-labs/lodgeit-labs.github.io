@@ -216,6 +216,13 @@ entries:
 in_progress: []
 
 in_review:
+  - bounty: bounty-19-base-rate-entity-le-rules
+    status: in_review
+    prize_aud: 900
+    label: 'base rate entities'
+    reviewer: 'D.M.'
+    reserved: '2026-12-28'
+    note: 'Reserved 28 December 2026 for D.M.; verdict due 4 January 2027. Rule file bre.le v1.0 (SHA-256 990fb93903b6b54bc181f949dc83d3ecd1c12f790c9d7219423fa1078ac01d15). $900 ex GST plus graded finding bonus. No verdict yet.'
   - bounty: bounty-18-div35-non-commercial-losses-le-rules
     status: in_review
     prize_aud: 900

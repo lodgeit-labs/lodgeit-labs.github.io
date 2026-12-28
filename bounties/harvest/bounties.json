@@ -1,9 +1,9 @@
 {
   "schema": "lodgeit.bounty-harvest/v0.1",
-  "generated_at": "2026-12-24",
+  "generated_at": "2026-12-28",
   "generator": "LodgeiT Labs (ClawDog) — derived from the bounties registry and the bounty pages",
   "note": "Catalogue of the bounty programme. Statuses mirror bounties/registry/index.yml.",
-  "bounty_count": 18,
+  "bounty_count": 19,
   "bounties": [
     {
       "id": "bounty-01-div7a-minimum-yearly-repayment",
@@ -247,6 +247,18 @@
       "url": "https://lodgeit.org/bounties/bounty-18-div35-non-commercial-losses-le-rules/",
       "path": "bounties/bounty-18-div35-non-commercial-losses-le-rules/",
       "rule_file": "bounties/bounty-18-div35-non-commercial-losses-le-rules/artefacts/02-div35-rules.le.txt"
+    },
+    {
+      "id": "bounty-19-base-rate-entity-le-rules",
+      "number": 19,
+      "type": "rule_review",
+      "status": "in_review",
+      "title": "Base rate entities, 25% or 30% — Logical English rules",
+      "fee_ex_gst": 900,
+      "statutory_anchors": "ss 23, 23AA, 23AB ITRA 1986; ss 202-60, 995-1(1) ITAA 1997",
+      "url": "https://lodgeit.org/bounties/bounty-19-base-rate-entity-le-rules/",
+      "path": "bounties/bounty-19-base-rate-entity-le-rules/",
+      "rule_file": "bounties/bounty-19-base-rate-entity-le-rules/artefacts/02-bre-rules.le.txt"
     }
   ]
 }
