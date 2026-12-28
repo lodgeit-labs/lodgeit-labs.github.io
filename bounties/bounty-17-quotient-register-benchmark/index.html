@@ -94,7 +94,7 @@
 
         <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="rounded-2xl border border-amber-500/50 bg-amber-500/10 p-5 mb-4">
-                <p class="text-slate-100 text-sm leading-relaxed"><strong class="text-amber-200">Status update (24 Dec 2026):</strong> Bounty #17 is currently RESERVED by Parallax for implementation and sponsor-run batch execution. New reservations are paused while the reserved build and smoke check are underway. <a href="#calibration-amendment" class="text-lodgeit-light hover:text-white underline">Smoke result and calibration plan published 27 Dec 2026: see the calibration amendment.</a></p>
+                <p class="text-slate-100 text-sm leading-relaxed"><strong class="text-amber-200">Status update (24 Dec 2026):</strong> Bounty #17 is currently RESERVED by Parallax for implementation and sponsor-run batch execution. New reservations are paused while the reserved build and smoke check are underway. <a href="#calibration-amendment" class="text-lodgeit-light hover:text-white underline">Smoke result and calibration plan published 27 Dec 2026: see the calibration amendment.</a> <a href="#terra-amendment" class="text-lodgeit-light hover:text-white underline">Screen result and change of model published 28 Dec 2026: see the Terra amendment.</a></p>
             </div>
 
             <div class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mb-4">
@@ -241,7 +241,7 @@
                 </div>
 <div id="calibration-amendment" class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mt-10 mb-4">
                 <h3 style="margin-top:0">Pre-calibration amendment: smoke result and calibration plan (27 Dec 2026)</h3>
-                <p>Made after the smoke check and before any calibration call. Where this differs from the sections above, this amendment governs.</p>
+                <p>Made after the smoke check and before any calibration call. Where this differs from the sections above, this amendment governs. <a href="#terra-amendment" class="text-lodgeit-light hover:text-white underline">Screen result published 28 Dec 2026: see the Terra amendment.</a></p>
                 <p><strong>Smoke result</strong></p>
                 <ul>
                 <li>The smoke check ran on 27 December 2026 with gpt-6-luna at reasoning effort &ldquo;none&rdquo;: two trajectories of five periods, 33 calls. The harness worked, but the model gave no correct period out of 10.</li>
@@ -269,6 +269,44 @@
                 </ul>
                 <p>Exact wording, settings and pass marks: <a href="calibration-wording-20261227.txt" class="text-lodgeit-light hover:text-white underline">calibration-wording-20261227.txt</a> (SHA-256 <code style="overflow-wrap:anywhere">882314732275abfe89bb6cbd1d966e32212fd43718492485d26bd64e17a6040a</code>)</p>
                 <p>SHA-256 of the 64 complete system messages: <code style="overflow-wrap:anywhere">0df2a446b4b08d4498b7a2294dc1f183cd37c4a724e71c0707cabb390af735fd</code></p>
+                </div>
+<div id="terra-amendment" class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mt-10 mb-4">
+                <h3 style="margin-top:0">Pre-confirmation amendment: failed screen and change of model (28 Dec 2026)</h3>
+                <p>Made after the calibration screen and before the confirmation. Where this differs from the sections above, this amendment governs.</p>
+                <p><strong>Screen result: no setting qualified</strong></p>
+                <ul>
+                <li>The screen ran on 27 December 2026 with gpt-6-luna. A setting needed 20 correct cases out of 20 on both tracks. The best results were 12 and 15 (low, template) and 14 and 14 (medium, template), for Tracks A and B.</li>
+                <li>We stopped under the published rule. No confirmation was run for gpt-6-luna.</li>
+                <li>The template wording fixed the register layout. Arithmetic was the remaining limit.</li>
+                <li>Three numerically correct answers were rejected because the model added a self-check field that only the soft wording mentions. The scores stand as recorded. The soft wording is corrected below.</li>
+                <li>Screen evidence SHA-256: <code style="overflow-wrap:anywhere">351101aaff826665ad820eb6941fe36be7a37c495b5ab04c8e9fd6784f68c26c</code></li>
+                </ul>
+                <p><strong>Exploratory check</strong></p>
+                <ul>
+                <li>After the screen, LodgeiT tried a stronger model on 50 new cases per track. This was exploration, not a published stage, and it guided the choice below.</li>
+                <li>gpt-6.1-terra at reasoning effort &ldquo;low&rdquo; was fully correct in 100 of 100 cases. At &ldquo;medium&rdquo; it was correct in 99 of 100.</li>
+                </ul>
+                <p><strong>What changes</strong></p>
+                <ul>
+                <li>Model: gpt-6.1-terra, with reasoning effort &ldquo;low&rdquo; for the readout and &ldquo;none&rdquo; for the register and self-check.</li>
+                <li>Register wording: the template rule at all eight widths on both tracks.</li>
+                <li>Soft wording now says: <code>Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply.</code></li>
+                <li>The gate, retry rule, transfer block, 24 postings, widths and campaign seeds do not change.</li>
+                </ul>
+                <p><strong>One confirmation</strong></p>
+                <ul>
+                <li>500 new cases per track, at k = 4 on Track A and k = 7 on Track B, judged on the weaker track. 499 or 500 correct is a pass. 495 to 498 stops for joint review. Below 495 is a fail.</li>
+                <li>There is no second attempt and no fallback setting. A pass does not start any later stage.</li>
+                </ul>
+                <p><strong>Known limits</strong></p>
+                <ul>
+                <li>The model and the soft wording changed together, so their effects cannot be separated.</li>
+                <li>Both were chosen using results at the minimum widths only. This could favour an apparent peak there, and any later finding must be read with that in mind.</li>
+                <li>No smoke, screen, exploratory or confirmation result will be counted towards H1, H2 or H3.</li>
+                <li>The cost of a full sweep with this model is not settled. No sweep size has been agreed.</li>
+                </ul>
+                <p>Exact wording and rules, drafted 27 December 2026: <a href="terra-wording-20261227.txt" class="text-lodgeit-light hover:text-white underline">terra-wording-20261227.txt</a> (SHA-256 <code style="overflow-wrap:anywhere">a9986719e38725d6a256a7e145f32ffcd1464e3446e338f4f9d9d0cb895244aa</code>)</p>
+                <p>SHA-256 of the 32 complete system messages: <code style="overflow-wrap:anywhere">b4db58945fc68b579f58836070d7d87fca8cfb7e1c6537a2b25549451c67b41d</code></p>
                 </div>
                 <h2>5. The three outcomes that matter</h2>
                 <p>This is the part worth reading twice. All four rows are publishable. <strong>There is one award, not four</strong>: it goes to whichever verdict is established first, and a refutation earns it exactly as a confirmation does.</p>

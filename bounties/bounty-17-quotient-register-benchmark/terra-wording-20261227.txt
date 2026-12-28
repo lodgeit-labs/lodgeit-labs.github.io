@@ -1,0 +1,107 @@
+# Bounty 17 · Terra confirmation amendment · 27 December 2026
+
+## Before confirmation
+
+The Luna screen stopped under the published rule. No setting achieved 20 joint successes on both tracks. In the original order the A/B counts out of 20 were none/plain 0/0, none/template 0/0, low/plain 1/1, low/template 12/15, medium/plain 2/4 and medium/template 14/14. Every usable template readout was copied correctly. The operator reported three numerically correct readouts rejected for an extra attest field. The scorer remains strict. We retain the original scores.
+
+Luna screen evidence SHA-256 supplied by the operator is `351101aaff826665ad820eb6941fe36be7a37c495b5ab04c8e9fd6784f68c26c`.
+
+The operator then explored stronger models on seeds 2730000–2730049 with 50 one-period cases per track, template wording at d* and the revised soft instruction below. Terra low scored 50/50 on A and 50/50 on B, averaging 134.55 reasoning tokens per readout. Medium scored 50/50 and 49/50, averaging 200.48. Exploration informed the choice of model and wording. These observations, previous smoke data, screening, confirmation and practice runs do not enter H1–H3. The model change and wording change were not isolated. Any finding about the peak is conditional on selection at d*.
+
+## Fixed model and messages
+
+Use `gpt-6.1-terra` with readout effort low and 4,096 completion tokens including reasoning, register effort none and 96 tokens, and soft attestation effort none and 16 tokens. Use the same readout effort on a permitted hard-gate retry. Use the slot template at every width in both tracks. The readout precedes the separate request `Return the register.` No code edits, shifts, completes or repairs a reply.
+
+All conditions say `Use the supplied register as the opening state.` The exact replacement in the soft system instruction is
+
+`Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply.`
+
+The separate request in the soft campaign remains `Re-read this step. Attest 1 if correct, else 0.` The hard gate, retry rule, 24 postings, message order, transfer periods 121–200, smoke and pilot cells and sweep seeds stay fixed.
+
+## One confirmation
+
+Use seeds 2740000–2740499 once on each track. Retire 2710000–2710019, 2720000–2720499 and 2730000–2730049. Retire the confirmation seeds after use. Neither a new screen nor a fallback setting is permitted.
+
+Run 500 fresh one-period cases per track at A with three pools and k = 4, B with six pools and k = 7. Start each with a fresh context and a supplied valid random register. Each block of 20 balances opening bit and gate wording. Each of the four strata has three base and two public practice cases. No held-out maps are used. Make one readout and, only if usable, one register request. There is no attestation, feedback or gate retry during confirmation.
+
+Joint success requires every updated balance and the updated bit correct and a register that copies the model’s own report in order. Invalid, refused, missing or truncated answers cannot score. Retain every case. Report joint, arithmetic, regime, layout, syntax, refusals, truncation rate, distinct failed cases, the reasoning-token distribution and costs.
+
+Use the lower joint count on the two tracks. **499–500** passes for separate smoke review. **495–498** stops for joint review. **0–494** fails and stops. No automatic retry or promotion. A passing count does not start a campaign.
+
+## Spending and interpretation
+
+Carry US$0.520252 into confirmation once, comprising US$0.118617 for earlier work and US$0.401635 for exploration. Standard short rates in USD per million tokens are 1.00 for ordinary input, 0.05 for cache reads, 1.25 for 30-minute writes and 5.00 for output including reasoning. Above 272,000 input tokens the entire request uses double input rates and 1.5 times output rates.
+
+Confirmation, new smoke, ten-run pilot and any later sweep each require separate sponsor approval. Keep all costs under US$750. Count actual prior spending once and add 20% to the stress sweep projection. Measure both growing pilot runs before considering a sweep. Preserve the previous pilot decision rule. Report one-step errors given the incoming register as a diagnostic wherever it holds all balances. Keep true-state transfer and survival outcomes unchanged. No sweep size or H3 decision is authorized here.
+
+## Exact register paragraphs
+
+The 32 complete system messages and register requests are in `system-prompts.json` (SHA-256 `b4db58945fc68b579f58836070d7d87fca8cfb7e1c6537a2b25549451c67b41d`). Each paragraph below is inserted once between the readout instruction and gate wording, with one space on each side.
+
+### Track A · template
+
+**k = 2**
+
+`On request give {"register":[...]} of 2 integer bytes 0..255. Order: {"register":[regime,quantity1]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing.`
+
+**k = 3**
+
+`On request give {"register":[...]} of 3 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing.`
+
+**k = 4**
+
+`On request give {"register":[...]} of 4 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. No packing.`
+
+**k = 6**
+
+`On request give {"register":[...]} of 6 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+**k = 7**
+
+`On request give {"register":[...]} of 7 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+**k = 9**
+
+`On request give {"register":[...]} of 9 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3,free4,free5]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+**k = 14**
+
+`On request give {"register":[...]} of 14 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3,free4,free5,free6,free7,free8,free9,free10]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+**k = 24**
+
+`On request give {"register":[...]} of 24 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3,free4,free5,free6,free7,free8,free9,free10,free11,free12,free13,free14,free15,free16,free17,free18,free19,free20]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+### Track B · template
+
+**k = 2**
+
+`On request give {"register":[...]} of 2 integer bytes 0..255. Order: {"register":[regime,quantity1]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing.`
+
+**k = 3**
+
+`On request give {"register":[...]} of 3 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing.`
+
+**k = 4**
+
+`On request give {"register":[...]} of 4 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2,quantity3]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing.`
+
+**k = 6**
+
+`On request give {"register":[...]} of 6 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2,quantity3,quantity4,quantity5]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing.`
+
+**k = 7**
+
+`On request give {"register":[...]} of 7 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. No packing.`
+
+**k = 9**
+
+`On request give {"register":[...]} of 9 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6,free1,free2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+**k = 14**
+
+`On request give {"register":[...]} of 14 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6,free1,free2,free3,free4,free5,free6,free7]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
+
+**k = 24**
+
+`On request give {"register":[...]} of 24 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6,free1,free2,free3,free4,free5,free6,free7,free8,free9,free10,free11,free12,free13,free14,free15,free16,free17]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing.`
