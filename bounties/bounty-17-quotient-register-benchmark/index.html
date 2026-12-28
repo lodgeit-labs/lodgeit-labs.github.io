@@ -94,7 +94,7 @@
 
         <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="rounded-2xl border border-amber-500/50 bg-amber-500/10 p-5 mb-4">
-                <p class="text-slate-100 text-sm leading-relaxed"><strong class="text-amber-200">Status update (24 Dec 2026):</strong> Bounty #17 is currently RESERVED by Parallax for implementation and sponsor-run batch execution. New reservations are paused while the reserved build and smoke check are underway. <a href="#calibration-amendment" class="text-lodgeit-light hover:text-white underline">Smoke result and calibration plan published 27 Dec 2026: see the calibration amendment.</a> <a href="#terra-amendment" class="text-lodgeit-light hover:text-white underline">Screen result and change of model published 28 Dec 2026: see the Terra amendment.</a></p>
+                <p class="text-slate-100 text-sm leading-relaxed"><strong class="text-amber-200">Status update (24 Dec 2026):</strong> Bounty #17 is currently RESERVED by Parallax for implementation and sponsor-run batch execution. New reservations are paused while the reserved build and smoke check are underway. <a href="#calibration-amendment" class="text-lodgeit-light hover:text-white underline">Smoke result and calibration plan published 27 Dec 2026: see the calibration amendment.</a> <a href="#terra-amendment" class="text-lodgeit-light hover:text-white underline">Screen result and change of model published 28 Dec 2026: see the Terra amendment.</a> <a href="#forty-amendment" class="text-lodgeit-light hover:text-white underline">Confirmation result and 40-period redesign published 28 Dec 2026: see the 40-period amendment.</a></p>
             </div>
 
             <div class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mb-4">
@@ -272,7 +272,7 @@
                 </div>
 <div id="terra-amendment" class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mt-10 mb-4">
                 <h3 style="margin-top:0">Pre-confirmation amendment: failed screen and change of model (28 Dec 2026)</h3>
-                <p>Made after the calibration screen and before the confirmation. Where this differs from the sections above, this amendment governs.</p>
+                <p>Made after the calibration screen and before the confirmation. Where this differs from the sections above, this amendment governs. <a href="#forty-amendment" class="text-lodgeit-light hover:text-white underline">Confirmation result published 28 Dec 2026: see the 40-period amendment.</a></p>
                 <p><strong>Screen result: no setting qualified</strong></p>
                 <ul>
                 <li>The screen ran on 27 December 2026 with gpt-6-luna. A setting needed 20 correct cases out of 20 on both tracks. The best results were 12 and 15 (low, template) and 14 and 14 (medium, template), for Tracks A and B.</li>
@@ -307,6 +307,50 @@
                 </ul>
                 <p>Exact wording and rules, drafted 27 December 2026: <a href="terra-wording-20261227.txt" class="text-lodgeit-light hover:text-white underline">terra-wording-20261227.txt</a> (SHA-256 <code style="overflow-wrap:anywhere">a9986719e38725d6a256a7e145f32ffcd1464e3446e338f4f9d9d0cb895244aa</code>)</p>
                 <p>SHA-256 of the 32 complete system messages: <code style="overflow-wrap:anywhere">b4db58945fc68b579f58836070d7d87fca8cfb7e1c6537a2b25549451c67b41d</code></p>
+                </div>
+<div id="forty-amendment" class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mt-10 mb-4">
+                <h3 style="margin-top:0">Pre-screen amendment: failed confirmation and 40-period redesign (28 Dec 2026)</h3>
+                <p>Made after the Terra confirmation and before any run of the new design. Where this differs from the sections above, this amendment governs.</p>
+                <p><strong>Confirmation result: fail</strong></p>
+                <ul>
+                <li>The single confirmation of gpt-6.1-terra ran on 28 December 2026. It needed at least 495 correct cases out of 500 on both tracks. The results were 493 on Track A and 492 on Track B.</li>
+                <li>The result stands. There was no second attempt, and those cases are retired.</li>
+                <li>All 15 errors were wrong balances. In nine of them the errors cancelled in the total, so the hard gate would have caught only six.</li>
+                <li>Confirmation evidence SHA-256: <code style="overflow-wrap:anywhere">65bb11e4cd93ee0b3b5d754c680b1ddf849ff3a56a66a221cec0bdd591638283</code></li>
+                </ul>
+                <p><strong>Why the design changes</strong></p>
+                <ul>
+                <li>At about 98.5% accuracy per step, and assuming independent errors, only about 5% of runs would stay correct for 200 periods. About 55% would stay correct for 40.</li>
+                <li>Runs are therefore shortened from 200 periods to 40. Periods 1 to 24 use the base names. Periods 25 to 40 each use a new set of names and operation words.</li>
+                <li>The model, reasoning settings, instructions, gate, retry rule, widths and 24 postings per period do not change.</li>
+                </ul>
+                <p><strong>Stages</strong></p>
+                <ul>
+                <li>Screen: 40 runs per track at k = 4 on Track A and k = 7 on Track B, with a hard wipe and hard gate. The track with fewer correct final answers decides. 16 or more is a pass, 12 to 15 stops for joint review, and below 12 is a fail. There is one attempt.</li>
+                <li>Smoke run: two runs of five periods. Pilot: ten runs of 40 periods.</li>
+                <li>Sweep: 2,040 runs. This is the original 640, plus 700 extra hard-gate runs and 700 matching soft runs under the hard wipe.</li>
+                <li>Each stage needs separate sponsor approval. No stage starts the next one.</li>
+                </ul>
+                <p><strong>What will be tested</strong></p>
+                <ul>
+                <li>H1: whether the hard gate improves survival over soft self-attestation, using 960 matched pairs. Wiped runs supply 800 of them.</li>
+                <li>H3a (new): whether accuracy in periods 25 to 40 is higher at the minimum sufficient width than the average of the wider widths, on both tracks.</li>
+                <li>H2 becomes descriptive. The original H3 stays untested, and H3a cannot establish it.</li>
+                <li>These tests are the initial proposal. An independent statistician may comment before the sweep. The final version will be published before any sweep call.</li>
+                </ul>
+                <p><strong>Survival rule</strong></p>
+                <ul>
+                <li>In both arms, a run survives if every period has a correct final readout and a valid register.</li>
+                <li>A badly formatted self-check does not end survival. Only the soft arm has a self-check, so counting it could have made the hard gate look better than it is. Self-check failures are reported separately.</li>
+                </ul>
+                <p><strong>Known limits</strong></p>
+                <ul>
+                <li>The model and wording were chosen using results at the minimum widths only. This could favour an apparent peak there.</li>
+                <li>The shorter design was chosen after seeing the failed confirmation.</li>
+                <li>No screen, smoke, pilot or earlier result will be counted towards H1, H2 or H3a.</li>
+                </ul>
+                <p>Exact wording and rules, drafted 28 December 2026: <a href="forty-wording-20261228.txt" class="text-lodgeit-light hover:text-white underline">forty-wording-20261228.txt</a> (SHA-256 <code style="overflow-wrap:anywhere">ec0095adec4f343cfe6a74b7d67f0314313fa99e8f3843ca68c6241d9bb582cd</code>)</p>
+                <p>SHA-256 of the 32 complete system messages, unchanged: <code style="overflow-wrap:anywhere">b4db58945fc68b579f58836070d7d87fca8cfb7e1c6537a2b25549451c67b41d</code></p>
                 </div>
                 <h2>5. The three outcomes that matter</h2>
                 <p>This is the part worth reading twice. All four rows are publishable. <strong>There is one award, not four</strong>: it goes to whichever verdict is established first, and a refutation earns it exactly as a confirmation does.</p>
