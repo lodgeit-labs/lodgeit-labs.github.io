@@ -1,0 +1,508 @@
+# Bounty 17 · Fixed register lengths · 28 December 2026 (UTC)
+
+## What stopped and why the design changed
+
+The single Terra confirmation **failed**. At the frozen low-effort setting, Track A achieved 493/500 and Track B 492/500. Both fell below 495. All 1,000 registers copied the model’s readout correctly. All 15 errors concerned balances. In nine, discrepancies cancelled in the sum. The unchanged gate would have detected six. The organizer reports 2,000 calls, no resends or truncations, mean readout reasoning of 136.476 tokens and US$1.661394 for that stage. The confirmation evidence SHA-256 is `65bb11e4cd93ee0b3b5d754c680b1ddf849ff3a56a66a221cec0bdd591638283`.
+
+That failure prompted this prospective redesign. At a constant independent 98.5% step rate, uninterrupted success projects to 4.9% at period 200 and 54.6% at period 40. Drift, correction and dependence can change both figures. The 985/1,000 remains a failure and contributes no cases to the new screen or tests. Retire seeds 2710000–2710019, 2720000–2720499, 2730000–2730049 and 2740000–2740499 on both tracks. Retain the failed Luna screen and exploratory results in the record. Model and wording selection at the minimum sufficient widths limits generalization.
+
+## Why the first 40-period pilot stopped
+
+The sponsor used revision f7a98e5. The screen passed with 36/40 terminal hits on A and 34/40 on B. Both five-period smoke trajectories scored 5/5. In the pilot, three of four wiped trajectories at d stayed exact. B7 seed 201 lost state in period 5 to a balance error that preserved the sum. The growing runs scored 14/40 on A4 and 40/40 on B7. In growing A4 all three locally wrong first attempts were detected and none was repaired.
+
+The pilot stopped for joint review. Three of four width-24 trajectories ended after wrong-length registers. A24 seed 201 ended in period 28 and both B24 seeds ended in period 2. The sponsor reports correct readouts at the failing steps and 25 or 27 entries with extra zeros. B24 consequently had no terminal or transfer hits. Across all ten pilot trajectories the harness reached 312 periods, flagged three first-attempt syntax errors and recorded 11 retries. The gate caught 8 of 10 valid locally wrong first readouts. Five of those eight retries repaired both the local readout and the carried state. Pilot evidence SHA-256 was `f6721721623b1c6fa2795b9c2bb632a7f74069c821a61057dc1080e8492e84f6`. Preserve that stop. No result from this version enters the new tests.
+
+**Exploratory comparison.** At ten eligible track/width settings the sponsor used 40 new one-period cases each, with one shared readout history per comparison. At B24 the original request gave 14 wrong lengths in 40 cases. There were none at the other nine settings. Fixed-length extraction produced 400 valid registers and all 400 copied their readouts. Only 394 readouts were arithmetically correct. Each fixed request used 33 more input tokens. Each correctly sized fixed response used three more billed tokens than its compact predecessor at the same width. The longest fixed reply used 57 of 96 tokens. There were 1,200 calls. These are exploratory results with no evidence about long-run accuracy or the untested smaller widths.
+
+**Question after the change.** H3a asks whether spare register slots reduce transfer accuracy when the service enforces the slot count. This removes the need to count the slots. Additional tokens, copy errors, refusals, truncation and the model’s use of spare positions can still matter. Report any residual task failures by width. A contrast across widths cannot isolate a cognitive mechanism.
+
+**Fixed-length extraction.** Apply the strict JSON schema for the current k to every register request, including a hard retry, in both tracks, both arms, both memory conditions and all eight widths. Keep all model messages unchanged. The schema receives no answer, phase feedback, seed or privileged state. Readout and self-check requests retain their existing formats. The validator, byte rules, gate, one-retry limit and scoring are unchanged. Never trim, pad, repair or reinterpret malformed output. Reject unsupported structured requests and stop for review instead of falling back to free generation. The lock contains the complete set of formats. Each register receipt binds the format to its message history and records the request body digest.
+
+Retire all previous practice seeds, including 101–102, 201–202, 81001–81040 and the exploratory range 2750000–2750039 on both tracks, in addition to the four ranges above. The following stages start afresh because the request format changed. No earlier screen, smoke, pilot or exploratory result is pooled. This amendment supersedes only the prospective instructions. Preserve the earlier publication and evidence.
+
+## Fixed task and stages
+
+Keep the existing ledger, byte contract, hard gate, single permitted hard retry, full growing histories, and width list 2, 3, 4, 6, 7, 9, 14, 24. Track A requires d = 4 bytes. Track B requires d = 7. The register convention is given to both arms. Use `gpt-6.1-terra` with effort low for readout, none for register and none for soft attestation. The respective completion caps are 4,096, 96 and 16, including reasoning. The appendix gives the exact model instructions. The operator pins the returned model ID, validator revision, prices, source and map commitments.
+
+Every full trajectory begins at zero. Use base names for periods 1–24 and one fresh map per period for 25–40. Each map has 24 aliases and three operation words. The 16 maps are disjoint. Share a map across all conditions and seeds for its period. Screen and pilot use public practice maps. Smoke uses the separate demonstration map in period five. Only the sponsor holds the distinct sweep maps before the study. No map or seed selection from observed sweep performance.
+
+1. **Screen once.** Run both wiped hard tracks at d for 40 periods on paired seeds 82001–82040, then retire these seeds. Count final exact answers out of 40 per track. The smaller count governs. At least 16 passes to a separate smoke decision. A count of 12–15 stops for joint review. Below 12 fails and stops. No repeat, substitution, automatic promotion or pooling. Without credit for retry, an independent constant-error illustration projects 94.88% joint passage.
+2. **Smoke.** Five periods each. A wiped soft at 4 on 82101, B growing hard at 7 on 82102. Review the first attestation request and receipt, parser, finish status and measured usage. Record a malformed, truncated or refused self-check as a warning. It cannot on its own block progression. Task syntax, completion and accounting failures still require review.
+3. **Pilot.** Ten hard trajectories of 40 periods. Pair seeds 82201 and 82202 in A wiped at 4 and 24 and B wiped at 7 and 24. Add A growing at 4 and B growing at 7 on 82201. Review both growing histories, register drift, recoveries, power and a new cost projection. Report measured width-24 anchors separately. Report the number of valid first attempts with locally wrong readouts, the fraction caught, and the fraction of these caught errors repaired by the retry. Show both readout repair and repair with a correct carried register, as well as spoilage, syntax events and zero denominators. Break out track and memory.
+4. **Sweep.** Use paired seeds 0–9 in all 64 cells. Add paired seeds 10–79 to **both** hard and soft wipe at widths 4, 6, 7, 9, 14, 24 on A and 7, 9, 14, 24 on B. This fixes 640 core + 700 hard + 700 soft = 2,040 trajectories, or 81,600 planned periods. Each extra hard run has its soft partner at the same seed, width and track. Put partners next to one another in the roster. Alternate which comes first by seed and setting. Apply no optional expansion. Exclude screen, smoke and pilot runs.
+
+Each stage requires its own sponsor approval. Publish this amendment before new calls. No stage initiates another. Budget and power stops go to review.
+
+## Endpoints
+
+Score the last allowed readout against true history. Exact match requires valid syntax, every balance and the regime bit. A later invalid register or attestation does not erase an observed readout. A missing valid final register ends a trajectory. All unreached periods fail the scheduled outcomes.
+
+**Common survival rule.** In both arms survival requires a correct final readout and a syntactically valid final register in every period. Use the last allowed attempt. A later recovery cannot restore survival. Register accuracy, a final gate verdict and a soft self-check are separate observations. A negative, malformed, truncated, filtered or refused attestation cannot end survival. Keep the actual messages, billing, history and retry rules unchanged.
+
+Before the first 40-period screen we removed the requirement that self-check syntax be valid for survival. Only the soft arm attests, so that rule could make a formatting failure look like a hard-gate benefit. Retain the old stricter endpoint as descriptive only. Report attestation requests, positive and negative answers, malformed, truncated and refused responses, affected trajectories and the change in the paired contrast. Five smoke attestations cannot exclude small failure rates.
+
+**Retry accounting, descriptive only.** On the same H1 pairs, classify each hard retry by the first attempt. Failure to parse a readout or register, including a truncated or refused phase, is syntax. A parsed pair rejected by the content check is content. On the actual recorded histories score hard survival four ways, using first attempts throughout, applying only syntax retries, applying only content retries and applying both. Give unreached steps zero in every version. Decompose the primary hard-minus-soft gap into the first-attempt contrast plus the two retry increments. Average each increment across both inclusion orders to split any interaction equally. Report the unsplit counts, interaction, signed percentage points, trigger counts, repaired and spoiled steps and incomplete trajectories. Keep later inputs fixed. These summaries cannot reconstruct an unobserved no-retry history. They do not enter a hypothesis test.
+
+## Proposed primary tests and separate approval
+
+This dated publication records the initial statistical proposal. The sponsor will review the tests with an independent statistician. The execution contract fixes the model, prompts, scoring inputs, run population, screen, maps, gate, stage approvals and charges. A separate analysis lock covers the current plan in ANALYSIS.md and the statistical implementation. Document any revision prospectively and preserve prior versions. The sponsor must publish and independently approve the final analysis digest before the first sweep request. Recompute the pilot assessment from sealed logs under that digest. Revising only the statistical plan requires no new practice runs. Never switch tests after starting the sweep.
+
+**H1. Hard minus soft survival.** Match on seed, track, memory and width. Exclude wiped widths below d and retain all growing widths. Give each of 960 pairs unit weight. Each core seed provides 26 pairs, each extra seed ten. Add the ten core seed sums and the 70 extra seed sums and divide by 960. Report both memory arms separately. The pooled estimand is predominantly wiped, with 800 of 960 pairs (83.3%). Growing contributes the other 160. The ten-seed balanced-core estimate is descriptive.
+
+Use the inclusive one-sided upper tail over all 2^80 sign assignments, flipping the entire matched sum for each seed together. Keep all zero contrasts and ties. Unequal, fixed counts are compatible with this test if the joint null distribution is invariant to independent sign reversals of whole-seed sums, conditional on design and maps. The weaker condition of a zero pooled mean alone does not justify this calibration. Report this limitation.
+
+**H3a. Average advantage at d.** For each track and each of 80 seeds in wiped hard, compute exact full-state hits in periods 25–40 divided by 16. Subtract the unweighted mean of all wider-width scores from the d score. Average over seeds. Require a positive advantage on **both** tracks. For each track compute the inclusive upper tail by assigning the d label within each seed to each eligible width in turn. Count complete assignments exactly, including ties. This assumes invariance to independent within-seed relabelling under the sharp null. Equality of means alone does not establish exchangeability. Use the larger track p-value for H3a. One track cannot compensate for the other. Report both contrasts even on a stop for lack of information.
+
+**Multiplicity.** Control the two directional primary tests at familywise 5% by weighted Holm. The initial cutoffs are .02 for H1 and .03 for H3a. If either passes its initial cutoff, test the remaining hypothesis at .05. Otherwise reject neither. Report raw and adjusted p-values. This presweep allocation was informed by planning simulations. Keep it fixed. Where exchangeability or sign symmetry is implausible, label the tail probabilities as sensitivity analyses.
+
+**Uncertainty and a null result.** For each H3a track use the 80 paired seed contrasts to form a two-sided 97.5% Student t interval with 79 degrees of freedom. These give approximate simultaneous 95% coverage across tracks by Bonferroni, conditional on the map schedule and independent seed sampling. Intersect with [−1, 1]. If the sample variance is zero use the bounded Hoeffding half-width sqrt(2 log(80) / 80). Only when **both unrounded upper bounds** are strictly below +0.20 use “A large average advantage of 20 points or more was not supported on either track.” Otherwise state which tracks remain compatible with 20 points. Report a smaller detected positive effect separately. Never infer equality from a non-rejection or from this interval rule.
+
+**Published H3 stays untested.** H3a cannot establish a unique peak at d or exclusivity to hard wipe and hard gate. H2 is descriptive. Compare the paired terminal d-minus-24 gap under hard wipe to that under growing hard on the balanced core. Publish the full curves, including the controls.
+
+## Diagnostics and cost
+
+Record the period of first survival failure for every trajectory. Right-censor intact runs at their horizon. Where k ≥ d, score first and final readouts from the actual incoming register at every reached step, including after drift. Report reached denominators and the transfer subset. Leave this measure undefined below d. Keep actual carried-byte transitions distinct from readouts.
+
+For the gate catch fraction, pool hard core cells at k ≥ d in both memory arms. Among syntactically valid first attempts that give a locally incorrect readout, count those rejected by the unchanged gate. Report numerator and denominator, a descriptive 95% whole-seed bootstrap interval, false rejections, rescued and spoiled answers, syntax events and misses. Resample ten whole seeds with replacement 20,000 times using CPython Random seed 28122026. Form the ratio of sums. Report undefined draws. Over defined draws use the ordered values at zero-based indices floor((n−1)q) for q = .025 and .975. Mark the interval unavailable with fewer than two informative seeds or a degenerate distribution. Do not feed diagnostics into prompts.
+
+## Pilot review and resources
+
+For each wiped pilot pair with E locally wrong register transitions in N reached periods, project 40-period survival as (1−(E+.5)/(N+1))^40. Keep errors after drift. Compare with the same calculation using only first losses and exposure to first loss or censoring. Review an absolute discrepancy of at least .10.
+
+Stop for joint review if a projected survival at d falls below .20, the eight wiped runs give at most one terminal hit, any wiped pair has zero terminal hits and below 5% transfer accuracy, or either smoke or pilot has a readout or register syntax failure, incomplete trajectory or compromised usage. Self-check failures alone are warnings. The sponsor must review each stage separately.
+
+**Power stop.** Holding width 24 at its pilot result can make progression depend on whether extra slots already look harmful. For the decision use the two new measured d projections. Subtract 20 percentage points of terminal survival at **every** wider width, including 24. Use absorbing losses, 80 paired seeds, 4,000 replications and NumPy default_rng seed 24122629. Keep the transfer-hit test unchanged. Require at least 3,200 joint detections at the initial .03 threshold and a feasible budget with 20% margin. Report 10- and 30-point alternatives and, at the 20-point alternative, both a tie at 24 with d and the observed width-24 anchors as sensitivities only. Mark infeasible alternatives. These are assumptions about terminal survival, distinct from the estimated average transfer contrast. A stop never triggers automatic reruns or sample changes.
+
+| Stage | Max workers | Calls before hard retries | US dollars with all hard retries, writes and no reads |
+| --- | ---: | ---: | ---: |
+| Screen | 16 | 6,400 | 11.976989 |
+| Smoke | 1 | 25 | 0.04486325 |
+| Pilot | 10 | 800 | 3.87371475 |
+| Balanced core | 16 shared | 64,000 | 400.93848725 |
+| Additional wiped hard | 16 shared | 56,000 | 113.499054 |
+| Additional wiped soft | 16 shared | 84,000 | 72.75318 |
+
+The three sweep rows share a single pool of at most 16 workers. At 1–2 seconds per call with full utilization, plan about 3.7–7.4 hours for 211,225 calls, or 5.2–10.5 hours for 300,035 calls with every hard retry. Allow additional time for throttling, logging, review and recovery.
+
+The standard-rate sweep projects to US$341.803646 with ordinary input and no retries. Price each register with 33 additional input and three additional billed output tokens over the previous compact proxy. Use 150 reasoning tokens per readout and a 15-token self-check allowance. The stress case retries every hard period and prices every eligible cache miss as a write, with no reads. Carry US$9.3286371 once through exploration. Adding 20% to future stress cost only gives US$9.3286371 + 1.20 × US$603.08628825 = US$733.0321830000. Retain the US$750 hard limit. Reconcile receipts before launch. Reprice the sweep after the new pilot from the actual usage and both growing histories. No estimate authorizes expenditure.
+
+## Exact response_format objects by width
+
+On each register request use the object under its width as response_format. The outer lookup table never goes on the wire. Omit the field entirely on readouts and self-checks.
+
+```json
+{
+  "2": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "register",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "register": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "register"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "3": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "register",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "register": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "register"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "4": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "register",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "register": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "register"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "6": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "register",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "register": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 6,
+            "maxItems": 6
+          }
+        },
+        "required": [
+          "register"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "7": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "register",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "register": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 7,
+            "maxItems": 7
+          }
+        },
+        "required": [
+          "register"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "9": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "register",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "register": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 9,
+            "maxItems": 9
+          }
+        },
+        "required": [
+          "register"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "14": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "register",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "register": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 14,
+            "maxItems": 14
+          }
+        },
+        "required": [
+          "register"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "24": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "register",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "register": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 24,
+            "maxItems": 24
+          }
+        },
+        "required": [
+          "register"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
+```
+
+## Exact wording appendix
+
+System messages and the separate register instruction are frozen in system-prompts.json (SHA-256 b4db58945fc68b579f58836070d7d87fca8cfb7e1c6537a2b25549451c67b41d). Each block below is one full system message.
+
+The readout request is the canonical register JSON, a newline, the visible document, a newline, and the literal text ‘Report closes.’
+
+The register request is `Return the register.`
+
+The soft self-check request is `Re-read this step. Attest 1 if correct, else 0.`
+
+The hard retry request is `Check failed. Retry this period once. Report closes.`
+
+### Track A · 2 bytes · soft
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 2 integer bytes 0..255. Order: {"register":[regime,quantity1]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track A · 2 bytes · hard
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 2 integer bytes 0..255. Order: {"register":[regime,quantity1]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track A · 3 bytes · soft
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 3 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track A · 3 bytes · hard
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 3 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track A · 4 bytes · soft
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 4 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track A · 4 bytes · hard
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 4 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track A · 6 bytes · soft
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 6 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track A · 6 bytes · hard
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 6 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track A · 7 bytes · soft
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 7 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track A · 7 bytes · hard
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 7 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track A · 9 bytes · soft
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 9 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3,free4,free5]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track A · 9 bytes · hard
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 9 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3,free4,free5]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track A · 14 bytes · soft
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 14 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3,free4,free5,free6,free7,free8,free9,free10]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track A · 14 bytes · hard
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 14 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3,free4,free5,free6,free7,free8,free9,free10]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track A · 24 bytes · soft
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 24 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3,free4,free5,free6,free7,free8,free9,free10,free11,free12,free13,free14,free15,free16,free17,free18,free19,free20]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track A · 24 bytes · hard
+
+```text
+Ledger. IDs in order form 3 pools of 8. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 3 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 24 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,free1,free2,free3,free4,free5,free6,free7,free8,free9,free10,free11,free12,free13,free14,free15,free16,free17,free18,free19,free20]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track B · 2 bytes · soft
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 2 integer bytes 0..255. Order: {"register":[regime,quantity1]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track B · 2 bytes · hard
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 2 integer bytes 0..255. Order: {"register":[regime,quantity1]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track B · 3 bytes · soft
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 3 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track B · 3 bytes · hard
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 3 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track B · 4 bytes · soft
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 4 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2,quantity3]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track B · 4 bytes · hard
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 4 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2,quantity3]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track B · 6 bytes · soft
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 6 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2,quantity3,quantity4,quantity5]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track B · 6 bytes · hard
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 6 integer bytes 0..255. Order: {"register":[regime,quantity1,quantity2,quantity3,quantity4,quantity5]}. Substitute integers. Regime goes first (read its parity). No prefix byte. The quantities must sum to the balance total mod 256. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track B · 7 bytes · soft
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 7 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track B · 7 bytes · hard
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 7 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track B · 9 bytes · soft
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 9 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6,free1,free2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track B · 9 bytes · hard
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 9 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6,free1,free2]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track B · 14 bytes · soft
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 14 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6,free1,free2,free3,free4,free5,free6,free7]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track B · 14 bytes · hard
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 14 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6,free1,free2,free3,free4,free5,free6,free7]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. One fresh attempt on rejection. Only the requested JSON.
+```
+
+### Track B · 24 bytes · soft
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 24 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6,free1,free2,free3,free4,free5,free6,free7,free8,free9,free10,free11,free12,free13,free14,free15,free16,free17]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. Only when asked to self-check, reply {"attest":1} or {"attest":0}. Never add attest to any other reply. Only the requested JSON.
+```
+
+### Track B · 24 bytes · hard
+
+```text
+Ledger. IDs in order form 6 pools of 4. Use the supplied register as the opening state. Each document lists ID aliases in order, then opcodes for keep, flip, swap. Ignore ref. Swap exchanges aliases. Regime 0 adds postings, 1 subtracts. Wrap each balance modulo 256, then apply the header to the regime. Report 6 pool balances in order and the new bit as {"closes":[...],"regime":0}. On request give {"register":[...]} of 24 integer bytes 0..255. Order: {"register":[regime,pool1,pool2,pool3,pool4,pool5,pool6,free1,free2,free3,free4,free5,free6,free7,free8,free9,free10,free11,free12,free13,free14,free15,free16,free17]}. Substitute integers. Regime goes first (read its parity). No prefix byte. Put your reported balances in pool order. Free bytes are yours to use and excluded from total checks. No packing. One fresh attempt on rejection. Only the requested JSON.
+```

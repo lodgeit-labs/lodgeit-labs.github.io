@@ -94,7 +94,7 @@
 
         <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="rounded-2xl border border-amber-500/50 bg-amber-500/10 p-5 mb-4">
-                <p class="text-slate-100 text-sm leading-relaxed"><strong class="text-amber-200">Status update (24 Dec 2026):</strong> Bounty #17 is currently RESERVED by Parallax for implementation and sponsor-run batch execution. New reservations are paused while the reserved build and smoke check are underway. <a href="#calibration-amendment" class="text-lodgeit-light hover:text-white underline">Smoke result and calibration plan published 27 Dec 2026: see the calibration amendment.</a> <a href="#terra-amendment" class="text-lodgeit-light hover:text-white underline">Screen result and change of model published 28 Dec 2026: see the Terra amendment.</a> <a href="#forty-amendment" class="text-lodgeit-light hover:text-white underline">Confirmation result and 40-period redesign published 28 Dec 2026: see the 40-period amendment.</a></p>
+                <p class="text-slate-100 text-sm leading-relaxed"><strong class="text-amber-200">Status update (24 Dec 2026):</strong> Bounty #17 is currently RESERVED by Parallax for implementation and sponsor-run batch execution. New reservations are paused while the reserved build and smoke check are underway. <a href="#calibration-amendment" class="text-lodgeit-light hover:text-white underline">Smoke result and calibration plan published 27 Dec 2026: see the calibration amendment.</a> <a href="#terra-amendment" class="text-lodgeit-light hover:text-white underline">Screen result and change of model published 28 Dec 2026: see the Terra amendment.</a> <a href="#forty-amendment" class="text-lodgeit-light hover:text-white underline">Confirmation result and 40-period redesign published 28 Dec 2026: see the 40-period amendment.</a> <a href="#fixed-amendment" class="text-lodgeit-light hover:text-white underline">Pilot stop and fixed-length register change published 29 Dec 2026: see the fixed-length amendment.</a></p>
             </div>
 
             <div class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mb-4">
@@ -310,7 +310,7 @@
                 </div>
 <div id="forty-amendment" class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mt-10 mb-4">
                 <h3 style="margin-top:0">Pre-screen amendment: failed confirmation and 40-period redesign (28 Dec 2026)</h3>
-                <p>Made after the Terra confirmation and before any run of the new design. Where this differs from the sections above, this amendment governs.</p>
+                <p>Made after the Terra confirmation and before any run of the new design. Where this differs from the sections above, this amendment governs. <a href="#fixed-amendment" class="text-lodgeit-light hover:text-white underline">Pilot result and later changes published 29 Dec 2026: see the fixed-length amendment.</a></p>
                 <p><strong>Confirmation result: fail</strong></p>
                 <ul>
                 <li>The single confirmation of gpt-6.1-terra ran on 28 December 2026. It needed at least 495 correct cases out of 500 on both tracks. The results were 493 on Track A and 492 on Track B.</li>
@@ -350,6 +350,47 @@
                 <li>No screen, smoke, pilot or earlier result will be counted towards H1, H2 or H3a.</li>
                 </ul>
                 <p>Exact wording and rules, drafted 28 December 2026: <a href="forty-wording-20261228.txt" class="text-lodgeit-light hover:text-white underline">forty-wording-20261228.txt</a> (SHA-256 <code style="overflow-wrap:anywhere">ec0095adec4f343cfe6a74b7d67f0314313fa99e8f3843ca68c6241d9bb582cd</code>)</p>
+                <p>SHA-256 of the 32 complete system messages, unchanged: <code style="overflow-wrap:anywhere">b4db58945fc68b579f58836070d7d87fca8cfb7e1c6537a2b25549451c67b41d</code></p>
+                </div>
+<div id="fixed-amendment" class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mt-10 mb-4">
+                <h3 style="margin-top:0">Pre-screen amendment: pilot stop and fixed-length registers (29 Dec 2026)</h3>
+                <p>Made after the first 40-period pilot and before any run of the revised version. Where this differs from the sections above, this amendment governs.</p>
+                <p><strong>Results so far</strong></p>
+                <ul>
+                <li>Screen: pass. 36 of 40 runs on Track A and 34 of 40 on Track B ended with the correct answer. The pass mark was 16.</li>
+                <li>Smoke run: both runs were correct in all five periods.</li>
+                <li>Pilot: stopped for joint review. Three of the four runs at k = 24 ended early because the model returned a register of the wrong length.</li>
+                <li>In each of those failures the balances and regime were correct. The register had 25 or 27 entries instead of 24, and the extra entries were zeros.</li>
+                <li>Pilot evidence SHA-256: <code style="overflow-wrap:anywhere">f6721721623b1c6fa2795b9c2bb632a7f74069c821a61057dc1080e8492e84f6</code></li>
+                </ul>
+                <p><strong>Why this matters</strong></p>
+                <ul>
+                <li>H3a asks whether spare memory reduces accuracy. Miscounted entries at k = 24 could have made spare memory look harmful even if the ledger work was equally accurate at every width.</li>
+                </ul>
+                <p><strong>Exploratory check</strong></p>
+                <ul>
+                <li>We compared the original request with a fixed-length reply format on 40 new one-period cases at each of ten track and width settings.</li>
+                <li>The original request gave 14 wrong lengths in 40 cases at k = 24 on Track B, and none at the other nine settings.</li>
+                <li>The fixed-length format gave 400 valid registers out of 400, and every one matched the model's own readout.</li>
+                <li>This check is not benchmark evidence.</li>
+                </ul>
+                <p><strong>What changes</strong></p>
+                <ul>
+                <li>Every register request now uses a strict JSON schema that requires exactly k integers from 0 to 255. It applies to both tracks, both arms, both memory conditions, all eight widths and every retry.</li>
+                <li>H3a now asks whether spare register slots reduce accuracy when the service enforces the number of slots. It does not test whether the model can count them.</li>
+                <li>The power check before the sweep now assumes a 20-point gap at every wider width. The earlier rule used the pilot result at k = 24, so it was more likely to let the sweep proceed when spare memory already looked harmful.</li>
+                <li>A badly formatted self-check in the smoke run is now a warning and does not stop progress on its own.</li>
+                </ul>
+                <p><strong>What does not change</strong></p>
+                <ul>
+                <li>The model, reasoning settings, instructions, validator, gate, retry rule, widths, sweep size, hypotheses and test thresholds.</li>
+                </ul>
+                <p><strong>Next steps</strong></p>
+                <ul>
+                <li>The screen, smoke run and pilot start again on new seeds, with the same screen pass mark. All earlier practice seeds are retired, and no earlier result will be counted towards H1, H2 or H3a.</li>
+                <li>Each stage needs separate sponsor approval. The sweep has not been approved.</li>
+                </ul>
+                <p>Exact wording and rules, drafted 28 December 2026 (UTC): <a href="fixed-wording-20261228.txt" class="text-lodgeit-light hover:text-white underline">fixed-wording-20261228.txt</a> (SHA-256 <code style="overflow-wrap:anywhere">8652e7c635e15d85b14fb77d03919940181ede65db31832cb143a3e557ab44dc</code>)</p>
                 <p>SHA-256 of the 32 complete system messages, unchanged: <code style="overflow-wrap:anywhere">b4db58945fc68b579f58836070d7d87fca8cfb7e1c6537a2b25549451c67b41d</code></p>
                 </div>
                 <h2>5. The three outcomes that matter</h2>
