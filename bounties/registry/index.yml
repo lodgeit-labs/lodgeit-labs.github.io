@@ -153,16 +153,16 @@ entries:
     yaml_path: bounties/registry/bounty-10-psi-attribution/louise-ingoe.yml
     sha256: 7e3f04473c2b3ce9f9e00826b889faa79e82d2a21ed5e5d269b54d24fbfa4aed
   - bounty: bounty-03-instant-asset-write-off
-    # No credential is recorded for this verdict on the owner's records; add it here when known.
     reviewer: 'D.M.'
+    credential: 'CPA'
     consent: initialled
     reward_aud: 450
     verdict: FIX
     date: '2026-10-15'
     status: paid_reviewed
-    yaml_path: null
-    sha256: null
-    note: 'Submitted 15 Oct, accepted 16 Oct, paid 20 Oct ($450). Credit agreed as D.M. Verdict file awaited from the owner; its SHA-256 lands on this row when it does.'
+    yaml_path: bounties/registry/bounty-03-instant-asset-write-off/d-m.yml
+    sha256: e5864be12d42e98cd8d06909f021eb69dcd60dcffcbcf0d50e9fd002d76288f9
+    note: 'Submitted 15 Oct, accepted 16 Oct, paid 20 Oct ($450). Credit agreed as D.M. Verdict file received 31 Dec 2026 (PII-swept); SHA-256 recorded.'
   - bounty: bounty-14a-event-proceeds-cost-base
     family: 14a
     reviewer: 'D.M.'
@@ -222,21 +222,27 @@ in_review:
     label: 'base rate entities'
     reviewer: 'D.M.'
     reserved: '2026-12-28'
-    note: 'Reserved 28 December 2026 for D.M.; verdict due 4 January 2027. Rule file bre.le v1.0 (SHA-256 990fb93903b6b54bc181f949dc83d3ecd1c12f790c9d7219423fa1078ac01d15). $900 ex GST plus graded finding bonus. No verdict yet.'
+    note: 'Reserved 28 December 2026 for D.M.; verdict due 4 January 2027. Rule file bre.le v1.0 (SHA-256 990fb93903b6b54bc181f949dc83d3ecd1c12f790c9d7219423fa1078ac01d15). $900 ex GST plus graded finding bonus. Verdict received 31 December 2026 from D.M. (CPA), FIX (39 findings); pending acceptance.'
   - bounty: bounty-18-div35-non-commercial-losses-le-rules
     status: in_review
     prize_aud: 900
     label: 'Division 35 non-commercial losses'
     reviewer: 'D.M.'
     reserved: '2026-12-24'
-    note: 'Reserved 24 December 2026 for D.M.; verdict due 4 January 2027. Rule file div35.le v1.0 (SHA-256 000d5e196475989f8489f7dac4b92f22bbc94559c30bce44a3f1e3d566177e75). $900 ex GST plus graded finding bonus. No verdict yet.'
+    note: 'Reserved 24 December 2026 for D.M.; verdict due 4 January 2027. Rule file div35.le v1.0 (SHA-256 000d5e196475989f8489f7dac4b92f22bbc94559c30bce44a3f1e3d566177e75). $900 ex GST plus graded finding bonus. Verdict received 27 December 2026 from D.M. (CPA), FIX (36 findings); pending acceptance.'
   - bounty: bounty-17-quotient-register-benchmark
     note: 'Reserved 24 December 2026 for Parallax (single claimant); implementation and sponsor-run batch execution underway. Not a tax bounty: a software and inference benchmark. $2,000 AUD ex GST, compute reimbursed at invoice. No verdict yet.'
   - bounty: bounty-12-div36-loss-sequencing-revision-2
     note: 'Revision 2 in review — 1 of 3 verdicts received; revision 3 in preparation.'
+  - bounty: bounty-13-coal-lsl-levy
+    status: in_review
+    prize_aud: 800
+    label: 'Coal LSL levy'
+    reviewer: 'D.M.'
+    note: 'Verdict received 25 December 2026 from D.M. (CPA), FIX (three fixes: pre-2024 casual days, eligible-wages rounding, nil casual loading); pending acceptance. Prize $800 ex GST plus graded finding bonus.'
   - bounty: bounty-14-cgt-a1-le-rules
     status: in_review
-    note: 'CGT event A1. 14a-14d verdicts received (FIX); revised file cgt_a1.le v1.3 published (SHA-256 c4b7a724…); 14e and 14f open.'
+    note: 'CGT event A1. 14a-14d verdicts received (FIX); revised file cgt_a1.le v1.3 published (SHA-256 c4b7a724…); 14e and 14f open. Conditional 14f sign-off received 24 December 2026, pending a v1.4.'
     families:
       - family: 14a-event-proceeds-cost-base
         status: verdict received
@@ -275,11 +281,7 @@ open:
   - bounty: bounty-14f-cgt-a1-sign-off
     prize_aud: 200
     label: 'sign-off'
-    note: 'Open on the revised cgt_a1.le v1.3 (SHA-256 c4b7a724820eca3c79cfe8754151043c5645944a591e5a72119ebac351675e13). Reviewers who completed any of 14a-14d first. $200 ex GST.'
-  - bounty: bounty-13-coal-lsl-levy
-    prize_aud: 800
-    label: 'Coal LSL levy'
-    note: 'Open, seeking reviewer. Prize $800 ex GST. Conformance-passed; needs practitioner attestation. No verdict yet.'
+    note: 'Open on the revised cgt_a1.le v1.3 (SHA-256 c4b7a724820eca3c79cfe8754151043c5645944a591e5a72119ebac351675e13). Reviewers who completed any of 14a-14d first. $200 ex GST. A conditional sign-off was received from D.M. on 24 December 2026 (yes, once the listed findings are fixed); it does not count toward the tier until D.M. confirms against a new hash. 11 of the 37 findings remain and six new findings (N1-N6) were raised; a v1.4 is needed.'
   - bounty: bounty-15-legal-opinion-signer-payment
     prize_aud: 2400
     label: 'legal opinion'

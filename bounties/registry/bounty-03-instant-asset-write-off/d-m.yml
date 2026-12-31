@@ -1,0 +1,202 @@
+# Reviewer verdict — bounty-03-instant-asset-write-off
+
+> **Reviewer:** D.M., CPA
+> **Consent posture:** initialled
+> **Reward paid (AUD):** $450
+> **Verdict outcome:** FIX
+> **Verdict date:** 2026-10-15
+> **File reviewed:** Instant Asset Write-Off eligibility calculator, v0.1.3
+> **PII sweep:** applied (reviewer name reduced to initials; no email or phone in body). Returned form SHA-256 recorded in the harvest mirror (bounties/harvest/verdicts.jsonl).
+
+---
+
+# Reviewer Verdict — Instant Asset Write-Off eligibility
+
+**Bounty:** bounty-03-instant-asset-write-off
+
+## 1\. Top-level verdict
+
+*Choose one: **ACCEPT** / <b>REJECT</b> / <b>FIX</b>.*
+
+* **ACCEPT** — the calculator's statute-to-predicate translation is correct on the facts of the brief. Minor stylistic comments allowed.
+* **REJECT** — the calculator's translation is materially wrong. State the section/case-law authority you rely on.
+* **FIX** — the translation is mostly correct but has a specific error that can be fixed with a targeted change. Describe the fix.
+
+**Your top-level verdict:** FIX
+
+The engine gets every result in the worked example right, including the $33,800 total. But I found five problems in the predicates that the example happens not to test:
+
+1. The law says cost must be *less than* $20,000. The code only rejects when `cost > threshold`, so a $20,000 asset gets through. It should be `>=`.
+2. The write-off year turns on first use *or* installation ready for use, whichever comes first. The engine only looks at first use.
+3. The deduction should be the taxable purpose proportion of the cost, not the full cost. The threshold is still tested on full cost.
+4. Nothing checks that the taxpayer has actually chosen simplified depreciation, or that the asset isn't excluded under s 328-175.
+5. The $20,000 doesn't come from regulation, and it isn't in ITAA 1997 s 328-180, which still says $1,000. It comes from IT(TP)A s 328-180(4).
+
+\---
+
+## 2\. Per-question verdicts
+
+```yaml
+per\_question\_verdicts:
+  - question\_number: 1
+    verdict: "FIX"              # ACCEPT / REJECT / FIX
+    citation\_authority: "s 328-180(4) IT(TP)A 1997, as amended by Treasury Laws Amendment (Tax Incentives and Integrity) Act 2025 (No. 29, 2025), Sch 4"   # section reference or case citation
+    reasoning: |
+      The $20,000 figure is right for assets first used or installed ready
+      for use between 1 July 2024 and 30 June 2025. The brief gets the source
+      wrong, though. It's primary legislation, not a regulation. IT(TP)A
+      s 328-180(4) temporarily lifts the $1,000 limit in ITAA 1997
+      s 328-180. Also, the test is "less than", so the `>` comparison is out
+      by one.
+    edge\_case\_notes: |
+      Worth adding a boundary test: $20,000.00 should fail and $19,999.99
+      should pass.
+  - question\_number: 2
+    verdict: "ACCEPT"              # ACCEPT / REJECT / FIX
+    citation\_authority: "s 328-110(1)(b)(i)-(ii), (3), (4) ITAA 1997"   # section reference or case citation
+    reasoning: |
+      The SBE threshold is aggregated turnover under $10m, and DEF at $2.4m
+      is well inside it. I'd just make sure is\_sbe() checks all three
+      routes. The first is last year's turnover (s 328-110(1)(b)(i)). The
+      second is likely turnover this year (s 328-110(1)(b)(ii)), which
+      s 328-110(3) shuts off after two straight years at $10m or more. The
+      third is actual turnover worked out at year end (s 328-110(4)). The
+      example only uses the first.
+    edge\_case\_notes: |
+      A business at $10.5m last year and $8m this year should still be an
+      SBE.
+  - question\_number: 3
+    verdict: "FIX"              # ACCEPT / REJECT / FIX
+    citation\_authority: "s 328-180 IT(TP)A 1997 / ITAA 1997; s 40-60 ITAA 1997; Subdiv 328-D ITAA 1997"   # section reference or case citation
+    reasoning: |
+      NOT ELIGIBLE is the right answer. The write-off falls in the year the
+      asset is first used or installed ready for use, not the year it's
+      bought. The 25 June delivery doesn't change that. A scooter you can't
+      legally ride isn't ready for delivery work, so it isn't ready for use
+      until 20 July.
+
+      I've marked it FIX because the engine got there by looking only at
+      first use. Suppose the scooter had arrived roadworthy on 25 June but
+      no one rode it until 20 July. It should then be written off in
+      FY2024-25, and the engine would put it in the wrong year.
+
+      Two smaller points on the worked example. The FY2025-26 extension is
+      now law (Act No. 72, 2025), so the scooter qualifies in FY2025-26. And
+      for an SBE on simplified depreciation, the fallback for an asset that
+      misses out is the Subdiv 328-D pool, not "ordinary Division 40".
+    edge\_case\_notes: |
+      If the scooter was roadworthy on 25 June and first ridden on 20 July,
+      it falls in FY2024-25. If it wasn't roadworthy until 20 July, it falls
+      in FY2025-26.
+  - question\_number: 4
+    verdict: "ACCEPT"              # ACCEPT / REJECT / FIX
+    citation\_authority: "s 40-30(4) ITAA 1997; TR 2024/1; s 40-195 ITAA 1997; cf. s 40-80(2); Part IVA ITAA 1936"   # section reference or case citation
+    reasoning: |
+      Treating these as two assets is right. There's no "set" rule in Div
+      328. The set rule the brief seems to have in mind is in s 40-80(2),
+      and that only applies to the $300 deduction for non-business assets.
+      The real question is whether this is one asset or two. That's a
+      matter of fact and degree under s 40-30(4), and TR 2024/1 answers it
+      by looking at how integrated the items are. A grinder that comes
+      apart from the machine, does its own job and can be replaced on its
+      own is a separate asset.
+
+      Describing them as an "espresso set" on a $23,100 invoice doesn't
+      change that. The combined price just gets split between the two
+      assets (s 40-195). I wouldn't want the engine grouping assets by
+      invoice. If someone splits an asset artificially, that's a Part IVA
+      issue.
+
+      Separate \& Identifiable - yes those facts settle it, as per TR 2024/1.
+      Points to two assets.
+    edge\_case\_notes: |
+      A bean-to-cup machine with a built-in grinder would be one asset.
+  - question\_number: 5
+    verdict: "ACCEPT"              # ACCEPT / REJECT / FIX
+    citation\_authority: "s 328-115(3), s 328-125(1), (2), (6), s 328-130 ITAA 1997; TD 2023/5"   # section reference or case citation
+    reasoning: |
+      Aggregated turnover pulls in connected entities and affiliates, minus
+      any dealings between them (s 328-115(3)). If the common owner holds
+      40% or more of both companies, they're connected (s 328-125(1)-(2)).
+      The Commissioner can switch that off in the 40-50% band, but only if
+      someone else actually controls the company (s 328-125(6); TD 2023/5).
+      If DEF Baked Goods' turnover takes the group to $10m, all
+      write-offs go.
+
+      I've accepted this one. My one concern is that the engine just takes
+      a single turnover figure from the user, so it isn't doing any
+      aggregation itself.
+    edge\_case\_notes: |
+      $2.4m + ($8.5m - $1.2m intra-group) = $9.7m, so still an SBE. Push the bakery
+      to $9.0m and the total is $10.2m, so not an SBE.
+  - question\_number: 6
+    verdict: "FIX"              # ACCEPT / REJECT / FIX
+    citation\_authority: "s 27-80, ss 40-185, 40-190, s 328-175 ITAA 1997; Div 240 ITAA 1936"   # section reference or case citation
+    reasoning: |
+      These are the gaps I'd expect the engine to trip on.
+
+      1. An asset at exactly $20,000 (see Q1).
+      2. GST. Cost is only GST-exclusive if the taxpayer can claim the
+         input tax credit (s 27-80). If DEF weren't registered, the
+         espresso machine would be $20,790 and would fail.
+      3. Trade-ins. They don't reduce the cost (s 40-185).
+      4. Financed purchases. With a chattel mortgage or hire purchase
+         (Div 240 ITAA 1936), cost is the purchase price, not the total
+         repayments. A lessee can't claim the write-off at all.
+      5. Installation costs paid before year end are part of the cost
+         (s 40-190) and can push an asset over the line.
+      6. The year table. FY2025-26 at $20,000 is law. Seems to be extended.
+    edge\_case\_notes: |
+      Tests I'd add first: exactly $20,000, a non-GST-registered taxpayer,
+      a trade-in, installation pushing an asset over $20,000, and part
+      private use.
+```
+
+\---
+
+## 3\. Citation audit
+
+*List every statutory section, ATO ruling, or case-law citation the calculator/brief relies on. Mark each: ✓ correct citation / ✗ wrong citation / ⚠ citation exists but is misapplied.*
+
+|#|Authority as cited|Your assessment|Notes|
+|-|-|-|-|
+|1|s 328-180 ITAA 1997 as the $20k anchor|⚠|That section still says $1,000. The $20k sits in IT(TP)A s 328-180(4).|
+|2|Threshold "set by regulation"|✗|It's primary legislation: Act No. 29, 2025 and Act No. 72, 2025.|
+|3|s 328-180(1)(b) for the cost test|⚠|Should point to IT(TP)A s 328-180(4). The code uses `>` where the law says "less than".|
+|4|s 328-110 SBE test|✓||
+|5|s 328-115 aggregation|✓|Read with ss 328-125 and 328-130.|
+|6|Per-asset treatment under s 328-180|✓|Right outcome. Whether it's one asset or two is a question under s 40-30(4) and TR 2024/1.|
+|7|"Held ready for use"|⚠|The statute says "installed ready for use".|
+|8|"Ordinary Division 40" fallback for Asset E|⚠|Should be the Subdiv 328-D pool. FY25–26 is now enacted.|
+
+\---
+
+## 4\. Edge cases surfaced
+
+*Anything the brief did not cover that you think should be tested by a future revision.*
+
+1. An asset that costs exactly $20,000. It should fail.
+2. An asset installed ready for use before 30 June but not used until after.
+3. What goes into cost: GST for unregistered businesses (s 27-80), trade-ins (s 40-185), installation (s 40-190) and financed purchases.
+4. Part private use. The deduction should be the business share, but the threshold applies to the full cost.
+5. The engine should ask for related-entity turnover and work out aggregated turnover itself, and should check that the business has chosen simplified depreciation (s 328-175), rather than assuming both.
+
+\---
+
+## 5\. TaxGenii appendix coverage feedback
+
+*Was the pre-loaded statutory appendix (file 05) adequate? What was missing?*
+
+The biggest gap is that it anchors on ITAA 1997 s 328-180, which says $1,000, and never mentions IT(TP)A s 328-180(4), which is where the $20,000 actually comes from. It also leaves out both 2025 amending Acts (No. 29 and No. 72), TR 2024/1 for Q4 and TD 2023/5 for Q5.
+
+\---
+
+## 6\. Attestation
+
+I have reviewed this bounty artefact bundle on the facts as presented. My verdict above reflects my professional judgement as at the submission date. I understand my verdict will be minted into the public reviewer registry with the attribution posture stated in the frontmatter.
+
+**Signed:** D.M
+**Name:** D.M.
+**Credential:** CPA
+**Date:** 15/10/2026
+
