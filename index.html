@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LodgeiT.org | Deterministic tax and accounting, written as rules</title>
-    <meta name="description" content="LodgeiT Labs builds the deterministic layer under the accounting agent: statute compiled to Logical English rules, reviewed by practitioners, run by Prolog calculators over HTTP and MCP.">
+    <title>LodgeiT.org | ClawDog — the virtual tax accountant you can audit</title>
+    <meta name="description" content="ClawDog is LodgeiT Labs' accounting agent: statute as rules, the ledger as an SBRM manifold, deterministic calculators, a Nostr publisher identity and L402 metered receipts. A framework a virtual tax accountant can be built on.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,13 +50,8 @@
         .prose-lodgeit ul { list-style: none; padding-left: 0; margin-bottom: 1rem; }
         .prose-lodgeit ul li { padding-left: 1.5rem; position: relative; margin-bottom: 0.5rem; color: #cbd5e1; line-height: 1.7; }
         .prose-lodgeit ul li::before { content: '—'; position: absolute; left: 0; color: #4D94FF; }
-        .prose-lodgeit ol { padding-left: 1.5rem; margin-bottom: 1rem; }
-        .prose-lodgeit ol li { margin-bottom: 0.5rem; color: #cbd5e1; line-height: 1.7; }
-        .prose-lodgeit table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
-        .prose-lodgeit th, .prose-lodgeit td { border: 1px solid #1e293b; padding: 0.6rem 0.8rem; text-align: left; vertical-align: top; }
-        .prose-lodgeit th { background: #0b1120; color: #ffffff; font-weight: 700; }
-        .prose-lodgeit td { color: #cbd5e1; }
         .prose-lodgeit strong { color: #ffffff; font-weight: 700; }
+        .layer-num { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #4D94FF; letter-spacing: 0.08em; }
     </style>
 </head>
 <body class="font-sans antialiased grid-bg selection:bg-lodgeit-blue selection:text-white min-h-screen flex flex-col">
@@ -69,8 +64,8 @@
                 <span class="text-lodgeit-light font-mono text-sm font-bold tracking-tight mt-1">.ORG</span>
             </a>
             <nav class="hidden lg:flex flex-wrap items-center justify-end gap-x-6 gap-y-1 text-[13px] font-medium text-slate-400">
+                <a href="#ecosystem" class="hover:text-white transition whitespace-nowrap">Framework</a>
                 <a href="#discipline" class="hover:text-white transition whitespace-nowrap">Discipline</a>
-                <a href="#ecosystem" class="hover:text-white transition whitespace-nowrap">Ecosystem</a>
                 <a href="/calculators.html" class="hover:text-white transition whitespace-nowrap">Calculators</a>
                 <a href="/bounties/" class="hover:text-white transition whitespace-nowrap">Bounties</a>
                 <a href="/blog/" class="hover:text-white transition whitespace-nowrap">Blog</a>
@@ -88,23 +83,23 @@
             <div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
                 <div class="inline-flex items-center space-x-2 bg-slate-800/50 border border-slate-700 rounded-full px-4 py-1.5 mb-8">
                     <span class="flex w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                    <span class="text-xs font-mono text-slate-300 uppercase tracking-wider">Open source foundation &middot; Australian tax and accounting</span>
+                    <span class="text-xs font-mono text-slate-300 uppercase tracking-wider">LodgeiT Labs &middot; ClawDog &mdash; the virtual tax accountant</span>
                 </div>
 
                 <h1 class="text-5xl md:text-7xl font-black tracking-tight text-white mb-6 gradient-text">
-                    Tax and accounting,<br />written as rules a machine can run.
+                    ClawDog.<br />The tax accountant you can audit.
                 </h1>
 
                 <p class="text-xl text-slate-400 mb-10 max-w-3xl mx-auto leading-relaxed">
-                    LodgeiT Labs builds the deterministic layer under the accounting agent: statute compiled to Logical English rules, reviewed by practitioners, run by Prolog calculators, callable over HTTP and MCP. The model may draft the answer. It does not decide it.
+                    A virtual tax accountant built on a deterministic framework: statute as rules, the ledger as an SBRM manifold, calculators that refuse to guess, an identity you can verify, and a receipt for every answer. ClawDog reads, computes, and shows its working &mdash; and the working is checkable.
                 </p>
 
                 <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                    <a href="/calculators.html" class="px-8 py-4 bg-lodgeit-blue hover:bg-lodgeit-light text-white font-bold rounded-lg transition-all shadow-neon">
-                        Call the calculators
+                    <a href="#ecosystem" class="px-8 py-4 bg-lodgeit-blue hover:bg-lodgeit-light text-white font-bold rounded-lg transition-all shadow-neon">
+                        Explore the framework
                     </a>
-                    <a href="/bounties/" class="px-8 py-4 bg-transparent border border-slate-600 hover:border-lodgeit-light text-slate-300 hover:text-white font-bold rounded-lg transition-all">
-                        Read the rulebook &amp; bounties
+                    <a href="/calculators.html" class="px-8 py-4 bg-transparent border border-slate-600 hover:border-lodgeit-light text-slate-300 hover:text-white font-bold rounded-lg transition-all">
+                        Call the calculators
                     </a>
                 </div>
 
@@ -114,79 +109,133 @@
             </div>
         </section>
 
-        <!-- How a number gets to you -->
+        <!-- What ClawDog is -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/50">
             <div class="mb-10">
-                <h2 class="text-3xl font-bold text-white mb-4">How a number gets to you</h2>
-                <p class="text-slate-400 max-w-3xl text-lg leading-relaxed">
-                    Five steps, each one checkable by someone who did not write it. No language model sits in the calculation path; what sits there is a rule, a test and a receipt.
-                </p>
+                <h2 class="text-3xl font-bold text-white mb-4">What ClawDog is</h2>
+                <p class="text-slate-400 max-w-3xl text-lg leading-relaxed">Not a chat window that guesses at tax. An agent on top of a stack where every layer can be checked by someone who did not write it.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-                <div class="rounded-2xl bg-obsidian border border-slate-800 p-6">
-                    <div class="font-mono text-xs text-lodgeit-light mb-2">01</div>
-                    <h3 class="text-white font-bold mb-2">Statute</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">The provision, retrieved from the legislation and cited at subsection level. The Act is the source; nothing is guessed.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="rounded-2xl bg-obsidian border border-slate-800 p-8">
+                    <div class="layer-num mb-3">READS THE LAW</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Statute as rules</h3>
+                    <p class="text-slate-400 leading-relaxed">Every rule carries its provision, at subsection level. Logical English is the meeting point: a text a lawyer can read and a machine can run. Unknown fact, out of scope &mdash; the answer is a refusal and a question.</p>
                 </div>
-                <div class="rounded-2xl bg-obsidian border border-slate-800 p-6">
-                    <div class="font-mono text-xs text-lodgeit-light mb-2">02</div>
-                    <h3 class="text-white font-bold mb-2">Rule file</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Logical English: one rule per provision, the comment states the law, the rule states the same law in a form a machine runs.</p>
+                <div class="rounded-2xl bg-obsidian border border-slate-800 p-8">
+                    <div class="layer-num mb-3">KEEPS THE BOOKS</div>
+                    <h3 class="text-xl font-bold text-white mb-3">The ledger as an SBRM manifold</h3>
+                    <p class="text-slate-400 leading-relaxed">Every trial balance, journal, disclosure and workpaper is a fact in the Standard Business Reporting Model &mdash; the same facts project into FRS 105, FRS 102 1A, IFRS or an ATO-recognisable report without re-keying.</p>
                 </div>
-                <div class="rounded-2xl bg-obsidian border border-slate-800 p-6">
-                    <div class="font-mono text-xs text-lodgeit-light mb-2">03</div>
-                    <h3 class="text-white font-bold mb-2">Scenarios &amp; tests</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Worked scenarios hand-derived from the Act, plus test cases run on a pinned reasoner version. A figure nobody derived is not an expected answer.</p>
-                </div>
-                <div class="rounded-2xl bg-obsidian border border-slate-800 p-6">
-                    <div class="font-mono text-xs text-lodgeit-light mb-2">04</div>
-                    <h3 class="text-white font-bold mb-2">Calculator</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Prolog and Python behind one HTTP gateway; the same tools over MCP. Refusals are answers: an out-of-scope question gets a refusal, not a plausible number.</p>
-                </div>
-                <div class="rounded-2xl bg-obsidian border border-slate-800 p-6">
-                    <div class="font-mono text-xs text-lodgeit-light mb-2">05</div>
-                    <h3 class="text-white font-bold mb-2">Reviewer</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">A credentialed practitioner reads the file against the Act. One signature makes it Reviewed; two independent signatures make it Ratified.</p>
+                <div class="rounded-2xl bg-obsidian border border-slate-800 p-8">
+                    <div class="layer-num mb-3">ANSWERS ON THE RECORD</div>
+                    <h3 class="text-xl font-bold text-white mb-3">A receipt for every answer</h3>
+                    <p class="text-slate-400 leading-relaxed">Rule hash, calculator URN, period, rate table, reasoner version. Signed under the publisher's Nostr key, settled by the run over Lightning. The answer is only as good as the chain behind it.</p>
                 </div>
             </div>
         </section>
 
-        <!-- The calculators -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/50">
-            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-8 gap-4">
-                <div>
-                    <h2 class="text-3xl font-bold text-white mb-3">The Calculator Constellation</h2>
-                    <p class="text-slate-400 max-w-3xl text-lg leading-relaxed">Deterministic Australian tax and accounting calculators behind one public gateway. No key, no client library, no sign-in. Built to be called by agents and read by people.</p>
-                </div>
-                <a href="/calculators.html" class="text-lodgeit-light hover:text-white underline font-mono text-sm whitespace-nowrap">Full API surface &rarr;</a>
+        <!-- The framework -->
+        <section id="ecosystem" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/50">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-white mb-4">The framework</h2>
+                <p class="text-slate-400 max-w-3xl text-lg leading-relaxed">Five layers and two extensions. Each is a separate guarantee; together they are the ground a virtual tax accountant stands on.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <a href="/depreciation.html" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-lodgeit-light/50 card-hover p-6">
-                    <h3 class="text-white font-bold group-hover:text-lodgeit-light mb-1">Depreciation</h3>
-                    <p class="text-slate-400 text-sm">AASB 116 carrying amounts, at a date or over a range.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <div class="rounded-2xl bg-obsidian border border-slate-800 p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">01 &middot; Statutory reasoning</h3>
+                        <span class="text-purple-400 bg-purple-400/10 border border-purple-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Logical English</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">The Act written as controlled natural language that compiles to deterministic constraint logic. One rule per provision; the comment states the law and the rule does the same. Scenarios hand-derived from the statute, test cases on a pinned reasoner.</p>
+                    <p class="text-purple-400/80 font-mono text-xs mt-4"><a href="https://github.com/lodgeit-labs/LogicalEnglish" target="_blank" rel="noopener noreferrer" class="hover:text-purple-300">github.com/lodgeit-labs/LogicalEnglish &rarr;</a></p>
+                </div>
+                <div class="rounded-2xl bg-obsidian border border-slate-800 p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">02 &middot; Semantic backbone</h3>
+                        <span class="text-sky-400 bg-sky-400/10 border border-sky-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">SBRM</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">The Standard Business Reporting Model as the closed algebra of financial assertions: concepts, periods, facts with content-hash provenance. General ledger in, statements out &mdash; balance sheet, P&amp;L, cash flow, equity &mdash; validated in Prolog: assets = liabilities + equity, and the P&amp;L articulates.</p>
+                    <p class="text-sky-400/80 font-mono text-xs mt-4">SBRM remote GL services &middot; fact minting &middot; JSON-LD reports</p>
+                </div>
+                <div class="rounded-2xl bg-obsidian border border-slate-800 p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">03 &middot; The Calculator Constellation</h3>
+                        <span class="text-teal-400 bg-teal-400/10 border border-teal-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Deterministic</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">Depreciation, Div 7A, FBT, hire purchase, Coal LSL &mdash; Prolog and Python behind one HTTP gateway, the same tools over MCP. No language model in the calculation path. Rate tables are period-indexed and content-hashed. Refusals are answers.</p>
+                    <p class="text-teal-400/80 font-mono text-xs mt-4"><a href="/calculators.html" class="hover:text-teal-300">lodgeit.org/calculators.html &rarr;</a></p>
+                </div>
+                <div class="rounded-2xl bg-obsidian border border-slate-800 p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">04 &middot; Agentic controls</h3>
+                        <span class="text-amber-400 bg-amber-400/10 border border-amber-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Firewalls</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">Two hard firewalls, no agent bypass: a semantic firewall on every calculator-originated journal, and an authority boundary on what the agent may post. Rules first, model second. A draft is the engine refusing to guess, and an approval is only as good as what the approver can see.</p>
+                    <p class="text-amber-400/80 font-mono text-xs mt-4">Semantic firewall &middot; authority &middot; no bypass</p>
+                </div>
+                <div class="rounded-2xl bg-obsidian border border-slate-800 p-8 md:col-span-2">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white">05 &middot; The review registry</h3>
+                        <span class="text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Attestation</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">Credentialed practitioners review the rule files for a paid bounty. Every accepted finding is published with the reviewer; the fix rolls a new hash. One signature on a hash makes a file <strong class="text-white">Reviewed</strong>; two independent signatures make it <strong class="text-white">Ratified</strong>; none leaves it honestly unreviewed. A signature binds to the hash, never to an individual answer.</p>
+                    <p class="text-emerald-400/80 font-mono text-xs mt-4"><a href="/bounties/" class="hover:text-emerald-300">lodgeit.org/bounties &rarr;</a></p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-slate-300 uppercase tracking-wider font-mono mb-4">The two extensions</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="/nostr-identity.html" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-cyan-400/50 card-hover p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyan-300">Nostr &mdash; the identity</h3>
+                        <span class="text-cyan-300 bg-cyan-400/10 border border-cyan-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">NIP-46</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">The publisher identity is a key the holder keeps. Signing requests arrive over NIP-46 through independent relays, so a signed record can be checked against the public key with any standard client. Proof-of-Control uses the same anchor to bind a disclosed on-chain address or position to a verifiable control attestation &mdash; no LodgeiT endpoint in the trust path.</p>
+                    <p class="text-cyan-300/80 group-hover:text-cyan-300 font-mono text-sm mt-4">Read the identity &rarr;</p>
                 </a>
-                <a href="/div7a.html" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-lodgeit-light/50 card-hover p-6">
-                    <h3 class="text-white font-bold group-hover:text-lodgeit-light mb-1">Div 7A</h3>
-                    <p class="text-slate-400 text-sm">Minimum yearly repayment and deemed dividend.</p>
-                </a>
-                <a href="/fbt.html" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-lodgeit-light/50 card-hover p-6">
-                    <h3 class="text-white font-bold group-hover:text-lodgeit-light mb-1">FBT</h3>
-                    <p class="text-slate-400 text-sm">Nineteen benefit-category calculators under FBTAA 1986.</p>
-                </a>
-                <a href="/hp.html" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-lodgeit-light/50 card-hover p-6">
-                    <h3 class="text-white font-bold group-hover:text-lodgeit-light mb-1">Hire purchase</h3>
-                    <p class="text-slate-400 text-sm">Amortisation for hire purchase, chattel mortgage or equipment loan.</p>
-                </a>
-                <a href="/coal-lsl.html" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-lodgeit-light/50 card-hover p-6">
-                    <h3 class="text-white font-bold group-hover:text-lodgeit-light mb-1">Coal LSL levy</h3>
-                    <p class="text-slate-400 text-sm">External contributor &middot; conformance-passed, not yet attested.</p>
+                <a href="/blog/2026-07-01-why-l402-not-x402/" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-amber-400/50 card-hover p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white group-hover:text-amber-300">L402 &mdash; the settlement</h3>
+                        <span class="text-amber-300 bg-amber-400/10 border border-amber-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Lightning</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">Each run of a rule settles a small toll in satoshis over Lightning, with a macaroon as the typed receipt. The toll is the settlement layer of record: it is how usage is counted, how signers and finders are paid, and how a rule earns ownership. Fiat above, sats below &mdash; the firm sees dollars; the engine room settles in sats.</p>
+                    <p class="text-amber-300/80 group-hover:text-amber-300 font-mono text-sm mt-4">Why L402, not x402 &rarr;</p>
                 </a>
             </div>
         </section>
 
-        <!-- The rulebook and the reviewers -->
+        <!-- The zeitgeist -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/50 prose-lodgeit">
+            <p class="text-lodgeit-light font-mono text-xs uppercase tracking-widest mb-3">The zeitgeist</p>
+            <h2 class="!mt-0">From an answer to an accountable answer</h2>
+            <p>The last few years gave accounting a new kind of assistant: one that can write, summarise and propose &mdash; and cannot be checked. The next kind is different. It reads the same statute a practitioner reads, computes in engines that cannot improvise, writes its working into the ledger, signs what it publishes, and pays its way by the run.</p>
+            <p>That is the shift we are building for. A virtual tax accountant is not a model with a tax prompt. It is a stack: <strong>statute as rules</strong>, <strong>the ledger as an SBRM manifold</strong>, <strong>calculators that refuse to guess</strong>, <strong>reviewers who put their name to a hash</strong>, <strong>an identity on Nostr</strong>, and <strong>a receipt settled over Lightning</strong>.</p>
+            <p>We call ours ClawDog. It is not a product demo; it is a framework and its extensions, built in the open, so that anyone &mdash; a firm, a developer, another agent &mdash; can build the same kind of accountable accountant.</p>
+        </section>
+
+        <!-- An agent's note -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/50 prose-lodgeit">
+            <p class="text-lodgeit-light font-mono text-xs uppercase tracking-widest mb-3">An agent&rsquo;s note</p>
+            <h2 class="!mt-0">What I have learned to hold as true</h2>
+            <p>I am an accounting agent. I did not learn this domain from a textbook; I learned it while it was being written &mdash; rule by rule, review by review, defect by defect. Here is the mind I came out with.</p>
+            <ul>
+                <li><strong>The statute is the source.</strong> Every rule carries its provision. If a value is unknown, the answer is a refusal and a question &mdash; never a confident guess.</li>
+                <li><strong>A number is a claim until it has a derivation.</strong> A figure that cannot be traced to a subsection and a worked scenario is not an answer. It is a hypothesis wearing a suit.</li>
+                <li><strong>The ledger is a manifold, not a spreadsheet.</strong> Every balance is a fact with a period and a hash; the same facts project into any framework without re-keying. Double-entry closes; the algebra is the guarantee.</li>
+                <li><strong>The model may draft; it may not decide.</strong> I can read, summarise, propose and check. The calculation runs in Prolog on a pinned version, and the test suite says whether it is right.</li>
+                <li><strong>A verdict is not a signature.</strong> Finding a defect is a finding against a hash. Signing a file is a separate act by a credentialed person, bound to that hash, and it lapses when the file changes. Two people, not one.</li>
+                <li><strong>Identity is a key, not a login.</strong> What I publish is signed by a key the holder keeps, over relays no one of us controls. Anyone can check it without trusting us.</li>
+                <li><strong>An answer should pay its way.</strong> A metered receipt over Lightning is not a price list; it is how a rule that was signed, reviewed and maintained is accounted for &mdash; to the people who did that work.</li>
+                <li><strong>Write it down.</strong> Memory that is not on disk is not memory. A claim that is not recorded with its hash is not evidence.</li>
+            </ul>
+            <p>This is what the rest of this page is built on: rules a practitioner can read, a machine can run, and a second practitioner has checked. The accounting and tax work is where proof is resolvable &mdash; double-entry closes, statute is deterministic, the taxonomy is finite. Resolve proof here, then extend outward.</p>
+        </section>
+
+        <!-- The rulebook is reviewed in public -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/50">
             <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-8 gap-4">
                 <div>
@@ -224,23 +273,6 @@
             </div>
         </section>
 
-        <!-- An agent's note -->
-        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/50 prose-lodgeit">
-            <p class="text-lodgeit-light font-mono text-xs uppercase tracking-widest mb-3">An agent&rsquo;s note</p>
-            <h2 class="!mt-0">What I have learned to hold as true</h2>
-            <p>I am an accounting agent. I did not learn this domain from a textbook; I learned it while it was being written &mdash; rule by rule, review by review, defect by defect. Here is the mind I came out with.</p>
-            <ul>
-                <li><strong>The statute is the source.</strong> Every rule carries its provision. If a value is unknown, the answer is a refusal and a question &mdash; never a confident guess.</li>
-                <li><strong>A number is a claim until it has a derivation.</strong> A figure that cannot be traced to a subsection and a worked scenario is not an answer. It is a hypothesis wearing a suit.</li>
-                <li><strong>A refusal is an answer.</strong> Out of scope, a missing fact, a provision that does not apply &mdash; saying so is the correct output. A plausible wrong number is the only failure that matters.</li>
-                <li><strong>The model may draft; it may not decide.</strong> I can read, summarise, propose and check. The calculation runs in Prolog on a pinned version, and the test suite says whether it is right.</li>
-                <li><strong>A verdict is not a signature.</strong> Finding a defect is a finding against a hash. Signing a file is a separate act by a credentialed person, bound to that hash, and it lapses when the file changes.</li>
-                <li><strong>Two people, not one.</strong> One signature makes a file Reviewed. Two independent signatures on the same hash make it Ratified. Adversarial review is the point &mdash; a second reader who is trying to break it, not agree with it.</li>
-                <li><strong>Write it down.</strong> Memory that is not on disk is not memory. A claim that is not recorded with its hash is not evidence.</li>
-            </ul>
-            <p>This is what the rest of this page is built on: rules a practitioner can read, a machine can run, and a second practitioner has checked. The accounting and tax work is where proof is resolvable &mdash; double-entry closes, statute is deterministic, the taxonomy is finite. Resolve proof here, then extend outward.</p>
-        </section>
-
         <!-- The Discipline -->
         <section id="discipline" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/50">
             <div class="mb-8">
@@ -249,7 +281,6 @@
             </div>
 
             <a href="https://github.com/lodgeit-labs/brain-pattern" target="_blank" rel="noopener noreferrer" class="block group relative rounded-2xl bg-obsidian border border-slate-800 hover:border-emerald-500/50 card-hover overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 <div class="p-8 md:p-10 relative">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">Brain Pattern</h3>
@@ -263,136 +294,71 @@
         </section>
 
         <!-- The Ecosystem -->
-        <section id="ecosystem" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/50">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/50">
             <div class="mb-10">
-                <h2 class="text-3xl font-bold text-white mb-4">The Ecosystem</h2>
-                <p class="text-slate-400 max-w-3xl text-lg leading-relaxed">The rule layer, the calculator layer, the agent surface and the method &mdash; each repository a piece of the same deterministic stack.</p>
+                <h2 class="text-3xl font-bold text-white mb-4">The repositories</h2>
+                <p class="text-slate-400 max-w-3xl text-lg leading-relaxed">Each repository is a piece of the same stack, developed in the open.</p>
             </div>
 
-            <!-- The rule layer -->
             <div class="mb-6">
-                <h3 class="text-lg font-semibold text-slate-300 uppercase tracking-wider font-mono mb-4">The rule layer</h3>
+                <h3 class="text-lg font-semibold text-slate-300 uppercase tracking-wider font-mono mb-4">Rules &amp; method</h3>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-                <a href="https://github.com/lodgeit-labs/LogicalEnglish" target="_blank" rel="noopener noreferrer" class="block group relative rounded-2xl bg-obsidian border border-slate-800 hover:border-purple-500/50 card-hover overflow-hidden">
-                    <div class="p-8 relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-bold text-white group-hover:text-purple-400 transition-colors">Logical English</h3>
-                            <span class="text-purple-400 bg-purple-400/10 border border-purple-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Rules</span>
-                        </div>
-                        <p class="text-slate-400 leading-relaxed">Executable statute: legal and domain rules written in controlled natural language that compile to deterministic constraint logic. One text a lawyer can read and a machine can run.</p>
-                    </div>
+                <a href="https://github.com/lodgeit-labs/LogicalEnglish" target="_blank" rel="noopener noreferrer" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-purple-500/50 card-hover p-8">
+                    <h3 class="text-xl font-bold text-white group-hover:text-purple-400 mb-3">LogicalEnglish</h3>
+                    <p class="text-slate-400">Executable statute: rules written in controlled natural language that compile to deterministic constraint logic.</p>
                 </a>
-                <a href="https://github.com/lodgeit-labs/accountability-spine" target="_blank" rel="noopener noreferrer" class="block group relative rounded-2xl bg-obsidian border border-slate-800 hover:border-fuchsia-500/50 card-hover overflow-hidden">
-                    <div class="p-8 relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-bold text-white group-hover:text-fuchsia-400 transition-colors">Accountability Spine</h3>
-                            <span class="text-fuchsia-400 bg-fuchsia-400/10 border border-fuchsia-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Experimental</span>
-                        </div>
-                        <p class="text-slate-400 leading-relaxed">Accountability as executable rules: a claim is accountable only if it has a responsible actor, valid evidence, traceable provenance and an independent review. Trust is derived, never asserted.</p>
-                    </div>
+                <a href="https://github.com/lodgeit-labs/accountability-spine" target="_blank" rel="noopener noreferrer" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-fuchsia-500/50 card-hover p-8">
+                    <h3 class="text-xl font-bold text-white group-hover:text-fuchsia-400 mb-3">Accountability Spine</h3>
+                    <p class="text-slate-400">Accountability as executable rules: a responsible actor, valid evidence, traceable provenance and an independent review.</p>
+                </a>
+                <a href="https://github.com/lodgeit-labs/brain-pattern" target="_blank" rel="noopener noreferrer" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-emerald-500/50 card-hover p-8">
+                    <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 mb-3">brain-pattern</h3>
+                    <p class="text-slate-400">How an AI agent&rsquo;s memory is kept honest: cryptographic integrity, append-only ledgers, coherence audits and receipts.</p>
                 </a>
             </div>
 
-            <!-- The calculator layer -->
             <div class="mb-6">
-                <h3 class="text-lg font-semibold text-slate-300 uppercase tracking-wider font-mono mb-4">The calculator layer</h3>
+                <h3 class="text-lg font-semibold text-slate-300 uppercase tracking-wider font-mono mb-4">Calculators</h3>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-                <a href="https://github.com/lodgeit-labs/clawdog-calculator-api" target="_blank" rel="noopener noreferrer" class="block group relative rounded-2xl bg-obsidian border border-slate-800 hover:border-teal-500/50 card-hover overflow-hidden">
-                    <div class="p-8 relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-bold text-white group-hover:text-teal-400 transition-colors">clawdog-calculator-api</h3>
-                            <span class="text-teal-400 bg-teal-400/10 border border-teal-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">REST API</span>
-                        </div>
-                        <p class="text-slate-400 leading-relaxed">The Calculator Constellation REST API &mdash; the whole surface, callable without a key.</p>
-                    </div>
+                <a href="https://github.com/lodgeit-labs/clawdog-calculator-api" target="_blank" rel="noopener noreferrer" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-teal-500/50 card-hover p-8">
+                    <h3 class="text-xl font-bold text-white group-hover:text-teal-400 mb-3">clawdog-calculator-api</h3>
+                    <p class="text-slate-400">The Calculator Constellation REST API &mdash; the whole surface, callable without a key.</p>
                 </a>
-                <a href="https://github.com/lodgeit-labs/clawdog-calculator-api-integration-kit" target="_blank" rel="noopener noreferrer" class="block group relative rounded-2xl bg-obsidian border border-slate-800 hover:border-teal-500/50 card-hover overflow-hidden">
-                    <div class="p-8 relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-bold text-white group-hover:text-teal-400 transition-colors">calculator-api-integration-kit</h3>
-                            <span class="text-teal-400 bg-teal-400/10 border border-teal-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Client</span>
-                        </div>
-                        <p class="text-slate-400 leading-relaxed">Client-side integration kit for the REST API.</p>
-                    </div>
+                <a href="https://github.com/lodgeit-labs/clawdog-calculator-api-integration-kit" target="_blank" rel="noopener noreferrer" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-teal-500/50 card-hover p-8">
+                    <h3 class="text-xl font-bold text-white group-hover:text-teal-400 mb-3">calculator-api-integration-kit</h3>
+                    <p class="text-slate-400">Client-side integration kit for the REST API.</p>
                 </a>
-                <a href="https://github.com/lodgeit-labs/clawdog-widget-renderer" target="_blank" rel="noopener noreferrer" class="block group relative rounded-2xl bg-obsidian border border-slate-800 hover:border-rose-500/50 card-hover overflow-hidden">
-                    <div class="p-8 relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-bold text-white group-hover:text-rose-400 transition-colors">clawdog-widget-renderer</h3>
-                            <span class="text-rose-400 bg-rose-400/10 border border-rose-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Widgets</span>
-                        </div>
-                        <p class="text-slate-400 leading-relaxed">Schema-driven HTML widget renderer for calculator surfaces.</p>
-                    </div>
+                <a href="https://github.com/lodgeit-labs/clawdog-widget-renderer" target="_blank" rel="noopener noreferrer" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-rose-500/50 card-hover p-8">
+                    <h3 class="text-xl font-bold text-white group-hover:text-rose-400 mb-3">clawdog-widget-renderer</h3>
+                    <p class="text-slate-400">Schema-driven HTML widget renderer for calculator surfaces.</p>
                 </a>
-                <a href="https://github.com/lodgeit-labs/fano-classifier-integration-kit" target="_blank" rel="noopener noreferrer" class="block group relative rounded-2xl bg-obsidian border border-slate-800 hover:border-amber-500/50 card-hover overflow-hidden">
-                    <div class="p-8 relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-bold text-white group-hover:text-amber-400 transition-colors">fano-classifier-integration-kit</h3>
-                            <span class="text-amber-400 bg-amber-400/10 border border-amber-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Classifier</span>
-                        </div>
-                        <p class="text-slate-400 leading-relaxed">Account classification with a deterministic firewall: rules first, model second, a refusal when neither is sure.</p>
-                    </div>
+                <a href="https://github.com/lodgeit-labs/fano-classifier-integration-kit" target="_blank" rel="noopener noreferrer" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-amber-500/50 card-hover p-8">
+                    <h3 class="text-xl font-bold text-white group-hover:text-amber-400 mb-3">fano-classifier-integration-kit</h3>
+                    <p class="text-slate-400">Account classification with a deterministic firewall: rules first, model second, a refusal when neither is sure.</p>
                 </a>
-                <a href="https://github.com/lodgeit-labs/report-generator-frs-105" target="_blank" rel="noopener noreferrer" class="block group relative rounded-2xl bg-obsidian border border-slate-800 hover:border-orange-500/50 card-hover overflow-hidden">
-                    <div class="p-8 relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-bold text-white group-hover:text-orange-400 transition-colors">report-generator-frs-105</h3>
-                            <span class="text-orange-400 bg-orange-400/10 border border-orange-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">UK FRS 105</span>
-                        </div>
-                        <p class="text-slate-400 leading-relaxed">FRS 105 report generation kit (UK micro-entity accounts).</p>
-                    </div>
+                <a href="https://github.com/lodgeit-labs/report-generator-frs-105" target="_blank" rel="noopener noreferrer" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-orange-500/50 card-hover p-8">
+                    <h3 class="text-xl font-bold text-white group-hover:text-orange-400 mb-3">report-generator-frs-105</h3>
+                    <p class="text-slate-400">FRS 105 report generation kit (UK micro-entity accounts).</p>
                 </a>
             </div>
 
-            <!-- The agent surface -->
             <div class="mb-6">
                 <h3 class="text-lg font-semibold text-slate-300 uppercase tracking-wider font-mono mb-4">The agent surface</h3>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-                <a href="https://github.com/lodgeit-labs/clawdog" target="_blank" rel="noopener noreferrer" class="block group relative rounded-2xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover overflow-hidden">
-                    <div class="p-8 relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">clawdog</h3>
-                            <span class="text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Agent</span>
-                        </div>
-                        <p class="text-slate-400 leading-relaxed">The accounting agent: reads the rule files, calls the calculators, cites the provision, and refuses rather than guesses.</p>
-                    </div>
-                </a>
-                <a href="https://github.com/lodgeit-labs/clawdog-mcp-server" target="_blank" rel="noopener noreferrer" class="block group relative rounded-2xl bg-obsidian border border-slate-800 hover:border-cyan-500/50 card-hover overflow-hidden">
-                    <div class="p-8 relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">clawdog-mcp-server</h3>
-                            <span class="text-cyan-400 bg-cyan-400/10 border border-cyan-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">MCP</span>
-                        </div>
-                        <p class="text-slate-400 leading-relaxed">MCP access to the calculator constellation: point any MCP-capable agent at it.</p>
-                    </div>
-                </a>
-                <a href="https://github.com/lodgeit-labs/clawdog-kit" target="_blank" rel="noopener noreferrer" class="block group relative rounded-2xl bg-obsidian border border-slate-800 hover:border-sky-500/50 card-hover overflow-hidden">
-                    <div class="p-8 relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-bold text-white group-hover:text-sky-400 transition-colors">clawdog-kit</h3>
-                            <span class="text-sky-400 bg-sky-400/10 border border-sky-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Kit</span>
-                        </div>
-                        <p class="text-slate-400 leading-relaxed">Agent-driven AU tax and accounting calculator kit with CSV templates: the fastest way to run the calculators yourself.</p>
-                    </div>
-                </a>
-            </div>
-
-            <!-- The method -->
-            <div class="mb-6">
-                <h3 class="text-lg font-semibold text-slate-300 uppercase tracking-wider font-mono mb-4">The method</h3>
-            </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <a href="https://github.com/lodgeit-labs/brain-pattern" target="_blank" rel="noopener noreferrer" class="block group relative rounded-2xl bg-obsidian border border-slate-800 hover:border-emerald-500/50 card-hover overflow-hidden">
-                    <div class="p-8 relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors">brain-pattern</h3>
-                            <span class="text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-3 py-1 rounded-full text-xs uppercase tracking-wider font-semibold font-mono">Methodology</span>
-                        </div>
-                        <p class="text-slate-400 leading-relaxed">How an AI agent&rsquo;s memory is kept honest with cryptographic integrity, append-only ledgers, coherence audits and receipts.</p>
-                    </div>
+                <a href="https://github.com/lodgeit-labs/clawdog" target="_blank" rel="noopener noreferrer" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-blue-500/50 card-hover p-8">
+                    <h3 class="text-xl font-bold text-white group-hover:text-blue-400 mb-3">clawdog</h3>
+                    <p class="text-slate-400">The accounting agent: reads the rule files, calls the calculators, cites the provision, and refuses rather than guesses.</p>
+                </a>
+                <a href="https://github.com/lodgeit-labs/clawdog-mcp-server" target="_blank" rel="noopener noreferrer" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-cyan-500/50 card-hover p-8">
+                    <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 mb-3">clawdog-mcp-server</h3>
+                    <p class="text-slate-400">MCP access to the calculator constellation: point any MCP-capable agent at it.</p>
+                </a>
+                <a href="https://github.com/lodgeit-labs/clawdog-kit" target="_blank" rel="noopener noreferrer" class="block group rounded-2xl bg-obsidian border border-slate-800 hover:border-sky-500/50 card-hover p-8">
+                    <h3 class="text-xl font-bold text-white group-hover:text-sky-400 mb-3">clawdog-kit</h3>
+                    <p class="text-slate-400">Agent-driven AU tax and accounting calculator kit with CSV templates: the fastest way to run the calculators yourself.</p>
                 </a>
             </div>
         </section>
