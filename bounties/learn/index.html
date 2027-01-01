@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn with the rulebook | LodgeiT</title>
+    <meta name="description" content="Learn with the rulebook: review a published tax rule file against the Act, compare your findings with the published verdicts, and receive a record of CPD activity.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lodgeit: { blue: '#0066FF', light: '#4D94FF', dark: '#004CCC' },
+                        obsidian: '#0a0f1a',
+                        slate: { 850: '#151e2e', 900: '#0f172a', 950: '#0b1120' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(0, 102, 255, 0.4)',
+                        'glow': '0 0 40px rgba(0, 102, 255, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0a0f1a; color: #e2e8f0; }
+        .gradient-text {
+            background: linear-gradient(to right, #ffffff, #4D94FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        pre { background: #0b1120; border: 1px solid #1e293b; border-radius: 0.5rem; padding: 1rem; overflow-x: auto; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+        .prose-lodgeit p { margin-bottom: 1rem; line-height: 1.75; color: #cbd5e1; }
+        .prose-lodgeit h2 { font-size: 1.6rem; font-weight: 800; color: #ffffff; margin-top: 2.5rem; margin-bottom: 1rem; }
+        .prose-lodgeit h3 { font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-top: 2rem; margin-bottom: 1rem; }
+        .prose-lodgeit ul { list-style: none; padding-left: 0; margin-bottom: 1rem; }
+        .prose-lodgeit ul li { padding-left: 1.5rem; position: relative; margin-bottom: 0.5rem; color: #cbd5e1; line-height: 1.7; }
+        .prose-lodgeit ul li::before { content: '—'; position: absolute; left: 0; color: #4D94FF; }
+        .prose-lodgeit ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+        .prose-lodgeit ol li { margin-bottom: 0.5rem; color: #cbd5e1; line-height: 1.7; }
+        .prose-lodgeit table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+        .prose-lodgeit th, .prose-lodgeit td { border: 1px solid #1e293b; padding: 0.6rem 0.8rem; text-align: left; vertical-align: top; }
+        .prose-lodgeit th { background: #0b1120; color: #ffffff; font-weight: 700; }
+        .prose-lodgeit td { color: #cbd5e1; }
+        .prose-lodgeit strong { color: #ffffff; font-weight: 700; }
+        .prose-lodgeit em { color: #94a3b8; }
+        .mark { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 0.05rem 0.4rem; border-radius: 0.3rem; white-space: nowrap; }
+        .mark-measured { color: #34d399; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.3); }
+        .mark-reviewer { color: #4D94FF; background: rgba(77,148,255,0.12); border: 1px solid rgba(77,148,255,0.3); }
+        .mark-claim { color: #94a3b8; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.3); }
+    </style>
+</head>
+<body class="font-sans antialiased grid-bg selection:bg-lodgeit-blue selection:text-white min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-obsidian/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-3">
+                <img src="/assets/lodgeit-logo.png" alt="LodgeiT" class="h-8 w-auto">
+                <span class="text-lodgeit-light font-mono text-sm font-bold tracking-tight mt-1">.ORG</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+                <a href="/#discipline" class="hover:text-white transition">Discipline</a>
+                <a href="/#ecosystem" class="hover:text-white transition">Ecosystem</a>
+                <a href="/blog/" class="hover:text-white transition">Blog</a>
+                <a href="/bounties/" class="hover:text-white transition">Bounties</a>
+                <a href="https://github.com/lodgeit-labs" target="_blank" class="hover:text-white transition">GitHub Organization</a>
+                <a href="https://lodgeit.net.au" target="_blank" class="hover:text-white transition">LodgeiT Commercial</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- Breadcrumb -->
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <p class="font-mono text-xs text-slate-500">
+                <a href="/bounties/" class="hover:text-lodgeit-light transition">&larr; Bounties</a>
+                &nbsp;/&nbsp; Learn with the rulebook
+            </p>
+        </div>
+
+        <!-- Hero -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <p class="text-lodgeit-light font-mono text-xs uppercase tracking-widest mb-4">Professional development</p>
+            <h1 class="text-3xl md:text-5xl font-black text-white leading-tight mb-6">
+                <span class="gradient-text">Learn with the rulebook</span>
+            </h1>
+            <p class="text-slate-400 leading-relaxed">
+                Review a published tax rule file against the Act, compare what you find with the published verdicts, and receive a record of CPD activity. No invitation, no credential required, no software to run.
+            </p>
+        </section>
+
+        <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 prose-lodgeit">
+
+            <h2>Three ways in</h2>
+            <table>
+                <thead><tr><th>Rung</th><th>Who</th><th>What you do</th><th>What you get</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Challenger</strong></td><td>Anyone</td><td>Construct a fact pattern that breaks a published file</td><td>$150 per accepted break-it case, credit in the findings log. See <a href="/bounties/division-36-challenge/" class="text-lodgeit-light hover:text-white underline">the Division 36 challenge</a>.</td></tr>
+                    <tr><td><strong>Learner reviewer</strong></td><td>Anyone: members, students, newly qualified, the curious</td><td>A guided review of a <em>published</em> file &mdash; an old hash, whose verdicts are already public</td><td>A record of CPD activity, the published verdicts and findings log as your answer key, and a learner-reviewer credit line on request</td></tr>
+                    <tr><td><strong>Qualified reviewer &rarr; Signer</strong></td><td>Credentialed practitioners, invited to a live bounty</td><td>Review a live file; later sign a fixed file for its scope</td><td>Fee, classed bonus, signature premium, named credit. See <a href="/bounties/how-bounties-are-calculated/" class="text-lodgeit-light hover:text-white underline">How a bounty is calculated</a>.</td></tr>
+                </tbody>
+            </table>
+            <p>The learner rung never touches a live bounty. You work on a file whose findings are already fixed and published, so you cannot anchor a paid reviewer and a paid reviewer cannot anchor you.</p>
+
+            <h2>How a learner review works</h2>
+            <ol>
+                <li><strong>Pick the practice file.</strong> Today there is one: <code>cgt_a1.le</code> v1.2, SHA-256 <code>3cdb679a02e4cda09101cd8014b1b3db34de32be4603a1b4f5ff9b9953f2ad00</code>, the CGT event A1 rule file. Its four family verdicts (14a&ndash;14d) and its findings log are published.</li>
+                <li><strong>Read it against the Act.</strong> The file, the scenarios, the verdict form and the how-to-read note are all on the <a href="/bounties/bounty-14-cgt-a1-le-rules/" class="text-lodgeit-light hover:text-white underline">Bounty #14 page</a>. Take one family, or all four.</li>
+                <li><strong>Fill in the verdict form</strong> for the family you took: ACCEPT, FIX or REJECT, with the provisions and the figures you traced. Use the same <a href="/bounties/bounty-14-cgt-a1-le-rules/artefacts/VERDICT_FORM.md" class="text-lodgeit-light hover:text-white underline">verdict form</a> a paid reviewer uses.</li>
+                <li><strong>Send it to support@lodgeit.net.au</strong> with &ldquo;learner review&rdquo; in the subject and the hours you spent. We return the published verdicts and the findings log for that family so you can check yourself.</li>
+                <li><strong>Receive your record of CPD activity.</strong> Name, file and hash, provisions, date, the hours you declared, the activity, and the SHA-256 of your submission. What that counts for is your association&rsquo;s call &mdash; see <a href="/bounties/cpd-record/" class="text-lodgeit-light hover:text-white underline">Your review time and CPD</a>.</li>
+            </ol>
+
+            <h2>What &ldquo;verified&rdquo; means here</h2>
+            <p>A file is <strong>Reviewed</strong> when one credentialed practitioner has signed it, and <strong>Ratified</strong> when two independent practitioners have signed the same hash, at least one currently licensed. A signature is the &sect;12 answer on a fixed file: <em>do you sign this exact file, identified by its hash, as stating the law for the scope in its header?</em></p>
+            <p>The two signers work blind: neither sees the other&rsquo;s findings until both are in, and if they disagree a third adjudicates. Invitation picks capable people; <strong>verified is the count of confirmed signatures, not the count of invitations</strong>.</p>
+            <p><strong>Learner reviews are not signatures.</strong> They are recorded on a separate learner ledger, are never counted toward Reviewed or Ratified, and are never presented as attestation. They are practice, honestly labelled.</p>
+
+            <h2>The first practice file</h2>
+            <p><code>cgt_a1.le</code> v1.2 &mdash; CGT event A1, cost base, the Div 118 disregards, the Div 115 discount and the s 102-5 method statement. 114 rules, 62 worked scenarios. Reviewed by D.M. (CPA) in four families; 37 findings, all fixed in v1.3.</p>
+            <ul>
+                <li><a href="/bounties/bounty-14-cgt-a1-le-rules/artefacts/cgt_a1.le.txt" class="text-lodgeit-light hover:text-white underline"><code>cgt_a1.le</code> (v1.2, the practice file)</a></li>
+                <li><a href="/bounties/bounty-14-cgt-a1-le-rules/artefacts/HOW_TO_READ.md" class="text-lodgeit-light hover:text-white underline"><code>HOW_TO_READ.md</code></a></li>
+                <li><a href="/bounties/bounty-14-cgt-a1-le-rules/artefacts/scenario_table.md" class="text-lodgeit-light hover:text-white underline"><code>scenario_table.md</code></a></li>
+                <li><a href="/bounties/bounty-14-cgt-a1-le-rules/artefacts/VERDICT_FORM.md" class="text-lodgeit-light hover:text-white underline"><code>VERDICT_FORM.md</code></a></li>
+            </ul>
+            <p>Answer key (read it <em>after</em> your own pass): the published family verdicts are in the <a href="/bounties/registry/index.yml" class="text-lodgeit-light hover:text-white underline">registry</a> &mdash; <code>bounty-14-cgt-a1-le-rules/d-m-14a.yml</code> to <code>d-m-14d.yml</code> &mdash; and the <a href="/bounties/bounty-14-cgt-a1-le-rules/artefacts/findings_log.md" class="text-lodgeit-light hover:text-white underline"><code>findings_log.md</code></a> records what was wrong and the scenario that proves it.</p>
+
+            <h2>What this is not</h2>
+            <ul>
+                <li><strong>Not an accredited course.</strong> We are not an accredited CPD provider; the record is designed to supply the items TPB guidance asks you to keep.</li>
+                <li><strong>Not a paid bounty.</strong> Learner reviews are unpaid. If you want to be paid, take a <a href="/bounties/" class="text-lodgeit-light hover:text-white underline">live bounty</a> or a <a href="/bounties/division-36-challenge/" class="text-lodgeit-light hover:text-white underline">break-it case</a>.</li>
+                <li><strong>Not a credential.</strong> A learner review does not make you a reviewer or a signer on the registry.</li>
+            </ul>
+
+            <h2>Start</h2>
+            <p>Email <a href="mailto:support@lodgeit.net.au?subject=Learner%20review" class="text-lodgeit-light hover:text-white underline">support@lodgeit.net.au</a> with the family you want and the hours you plan to spend. We will send the pack and the answer key on return.</p>
+            <p><em>See also <a href="/bounties/take-part/" class="text-lodgeit-light hover:text-white underline">Ways to take part</a>, <a href="/bounties/cpd-record/" class="text-lodgeit-light hover:text-white underline">Your review time and CPD</a>, <a href="/bounties/how-we-pay/" class="text-lodgeit-light hover:text-white underline">How we pay</a>, <a href="/bounties/how-bounties-are-calculated/" class="text-lodgeit-light hover:text-white underline">How a bounty is calculated</a>.</em></p>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-8 mt-8">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+            <p>&copy; 2026 LodgeiT Labs. The methodology is the moat.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/blog/" class="hover:text-white transition">Blog</a>
+                <a href="/bounties/" class="hover:text-white transition">Bounties</a>
+                <a href="https://github.com/lodgeit-labs" target="_blank" class="hover:text-white transition">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
