@@ -94,7 +94,7 @@
 
         <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="rounded-2xl border border-amber-500/50 bg-amber-500/10 p-5 mb-4">
-                <p class="text-slate-100 text-sm leading-relaxed"><strong class="text-amber-200">Status update (24 Dec 2026):</strong> Bounty #17 is currently RESERVED by Parallax for implementation and sponsor-run batch execution. New reservations are paused while the reserved build and smoke check are underway. <a href="#calibration-amendment" class="text-lodgeit-light hover:text-white underline">Smoke result and calibration plan published 27 Dec 2026: see the calibration amendment.</a> <a href="#terra-amendment" class="text-lodgeit-light hover:text-white underline">Screen result and change of model published 28 Dec 2026: see the Terra amendment.</a> <a href="#forty-amendment" class="text-lodgeit-light hover:text-white underline">Confirmation result and 40-period redesign published 28 Dec 2026: see the 40-period amendment.</a> <a href="#fixed-amendment" class="text-lodgeit-light hover:text-white underline">Pilot stop and fixed-length register change published 29 Dec 2026: see the fixed-length amendment.</a></p>
+                <p class="text-slate-100 text-sm leading-relaxed"><strong class="text-amber-200">Status update (24 Dec 2026):</strong> Bounty #17 is currently RESERVED by Parallax for implementation and sponsor-run batch execution. New reservations are paused while the reserved build and smoke check are underway. <a href="#calibration-amendment" class="text-lodgeit-light hover:text-white underline">Smoke result and calibration plan published 27 Dec 2026: see the calibration amendment.</a> <a href="#terra-amendment" class="text-lodgeit-light hover:text-white underline">Screen result and change of model published 28 Dec 2026: see the Terra amendment.</a> <a href="#forty-amendment" class="text-lodgeit-light hover:text-white underline">Confirmation result and 40-period redesign published 28 Dec 2026: see the 40-period amendment.</a> <a href="#fixed-amendment" class="text-lodgeit-light hover:text-white underline">Pilot stop and fixed-length register change published 29 Dec 2026: see the fixed-length amendment.</a> <a href="#analysis-amendment" class="text-lodgeit-light hover:text-white underline">Independent review and final analysis plan published 2 Jan 2027: see the analysis amendment.</a></p>
             </div>
 
             <div class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mb-4">
@@ -354,7 +354,7 @@
                 </div>
 <div id="fixed-amendment" class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mt-10 mb-4">
                 <h3 style="margin-top:0">Pre-screen amendment: pilot stop and fixed-length registers (29 Dec 2026)</h3>
-                <p>Made after the first 40-period pilot and before any run of the revised version. Where this differs from the sections above, this amendment governs.</p>
+                <p>Made after the first 40-period pilot and before any run of the revised version. Where this differs from the sections above, this amendment governs. <a href="#analysis-amendment" class="text-lodgeit-light hover:text-white underline">Practice results and final analysis plan published 2 Jan 2027: see the analysis amendment.</a></p>
                 <p><strong>Results so far</strong></p>
                 <ul>
                 <li>Screen: pass. 36 of 40 runs on Track A and 34 of 40 on Track B ended with the correct answer. The pass mark was 16.</li>
@@ -392,6 +392,52 @@
                 </ul>
                 <p>Exact wording and rules, drafted 28 December 2026 (UTC): <a href="fixed-wording-20261228.txt" class="text-lodgeit-light hover:text-white underline">fixed-wording-20261228.txt</a> (SHA-256 <code style="overflow-wrap:anywhere">8652e7c635e15d85b14fb77d03919940181ede65db31832cb143a3e557ab44dc</code>)</p>
                 <p>SHA-256 of the 32 complete system messages, unchanged: <code style="overflow-wrap:anywhere">b4db58945fc68b579f58836070d7d87fca8cfb7e1c6537a2b25549451c67b41d</code></p>
+                </div>
+<div id="analysis-amendment" class="rounded-2xl border-2 border-amber-500/50 bg-amber-500/5 p-6 md:p-8 mt-10 mb-4">
+                <h3 style="margin-top:0">Pre-sweep amendment: independent review and final analysis plan (2 Jan 2027)</h3>
+                <p>Made after the repeated screen, smoke run and pilot, and before any sweep call. Where this differs from the sections above, this amendment governs.</p>
+                <p><strong>Practice results with fixed-length registers</strong></p>
+                <ul>
+                <li>Screen: pass. 36 of 40 runs on Track A and 33 of 40 on Track B ended with the correct answer. The pass mark was 16.</li>
+                <li>Smoke run: no formatting problems. One run was correct in all five periods. The other made a one-unit error in period 2 and carried it forward.</li>
+                <li>Pilot: no stop flags. All eight wiped runs were correct throughout, including all four at k = 24. The two runs with a full transcript were correct in 26 and 37 of 40 periods.</li>
+                <li>Pilot evidence SHA-256: <code style="overflow-wrap:anywhere">abfb22dfe3312bf5fa3d6d26773dfa4d16438fd306da8ba4849e0c1738ed2429</code></li>
+                <li>None of these results count towards H1, H2 or H3a.</li>
+                </ul>
+                <p><strong>Retries are weak when the full transcript is visible</strong></p>
+                <ul>
+                <li>Across both pilots the gate caught eight errors in full-transcript runs, and no retry repaired one. The model often applied the same postings again on top of its rejected answer.</li>
+                <li>We tested one clearer retry message on 56 saved conversations. With a full transcript, repairs went from 18 of 96 to 30 of 96. With a wiped transcript, they went from 127 of 144 to 133 of 144.</li>
+                <li>The gain was modest and uncertain, so the original message stays. Full-transcript and wiped results will be reported separately.</li>
+                </ul>
+                <p><strong>Independent review</strong></p>
+                <ul>
+                <li>Westerly AI reviewed the statistical plan. It found H1 and H3a valid for the paired design and the .02 and .03 starting thresholds reasonable, and recommended changes.</li>
+                <li>Full review, including its recommendations: <a href="westerly-ai-statistical-review-20261231.pdf" class="text-lodgeit-light hover:text-white underline">westerly-ai-statistical-review-20261231.pdf</a></li>
+                </ul>
+                <p><strong>What changes in the analysis</strong></p>
+                <ul>
+                <li>One score for H1, H3a and the descriptive H2: the share of periods 25 to 40 that a run completes without any error since period 1. A first error in period 30 scores 5 out of 16. An error before period 25 scores 0.</li>
+                <li>For H3a, the widths compared are 4, 6, 7, 9, 14 and 24 on Track A, and 7, 9, 14 and 24 on Track B.</li>
+                <li>The earlier backup formula for results with no spread could never rule out a 20-point effect. It is replaced by a limit that applies in every case.</li>
+                <li>H1 now has its own interval and "no large effect" wording. This interval is deliberately cautious. The exact test decides H1, so the interval can include zero even when the test passes.</li>
+                <li>The runs, pairing, exact tests, thresholds and 20-point bar do not change. None of the code that runs the experiment or marks each step has changed.</li>
+                </ul>
+                <p><strong>Power check before the sweep</strong></p>
+                <ul>
+                <li>With a 20-point gap in this score at every wider width, 3,793 of 4,000 simulated sweeps detected H3a. The rule requires 3,200.</li>
+                <li>If k = 24 performed as well as the minimum sufficient width, only 2,617 of 4,000 would.</li>
+                <li>One label in the locked cost code still says "20-point terminal gap". The check itself uses the new score.</li>
+                </ul>
+                <p><strong>Plan and code</strong></p>
+                <ul>
+                <li>Final analysis plan: <a href="analysis-plan-20270102.txt" class="text-lodgeit-light hover:text-white underline">analysis-plan-20270102.txt</a> (SHA-256 <code style="overflow-wrap:anywhere">2d0ac15a2152fed87bde82cf9295c89682c6611ed19938ee72605e3f46adcf2e</code>)</li>
+                <li>Analysis digest: <code style="overflow-wrap:anywhere">a997ad99e7da3c6b9685b9343fc3ecce67d51f204eaaf0d695af4270a483f4ae</code></li>
+                <li>Benchmark code by Parallax, MIT licence, commit <code>0f03bb05d6cab2c6fa4bd81e8885fe996b8ae566</code>: <a href="bounty-17-code-20270102.bundle" class="text-lodgeit-light hover:text-white underline">bounty-17-code-20270102.bundle</a> (SHA-256 <code style="overflow-wrap:anywhere">f90394a96c02c5f86c7520153edbecb2ac2fd7dd98a8fd1b07333da05fc81488</code>)</li>
+                <li>To open the code: <code>git clone bounty-17-code-20270102.bundle bounty-17-code</code></li>
+                <li>The same code on GitHub: <a href="https://github.com/parallaxintel-a11y/quotient-register-benchmark/tree/0f03bb05d6cab2c6fa4bd81e8885fe996b8ae566" class="text-lodgeit-light hover:text-white underline">https://github.com/parallaxintel-a11y/quotient-register-benchmark/tree/0f03bb05d6cab2c6fa4bd81e8885fe996b8ae566</a></li>
+                </ul>
+                <p>The sweep had not been approved or started when this was published.</p>
                 </div>
                 <h2>5. The three outcomes that matter</h2>
                 <p>This is the part worth reading twice. All four rows are publishable. <strong>There is one award, not four</strong>: it goes to whichever verdict is established first, and a refutation earns it exactly as a confirmation does.</p>

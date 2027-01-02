@@ -1,3 +1,6 @@
 *       text=auto
 *.cmd   eol=crlf
 *.sh    eol=lf
+
+*.pdf    binary
+*.bundle binary
