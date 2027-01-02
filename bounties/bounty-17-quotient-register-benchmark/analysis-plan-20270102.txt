@@ -1,0 +1,124 @@
+# Analysis of the 40-period design
+
+**2 January 2027 · Pre-sweep revision following independent review by Westerly AI**
+
+This revision changes the analysis of the [fixed-length campaign](AMENDMENT.md). It preserves the completed screen, smoke and pilot, including all earlier stops. Keep the earlier plan at `1e53069` and publish this revision, the change note and the new analysis digest before considering sweep approval. A projection does not authorize a call.
+
+## One score for H1, H3a and descriptive H2
+
+For trajectory i, let A(i,t) be the existing `alive` indicator after period t. It equals one if every period through t had a correct final readout and a valid final register. The first failure makes the rest of the curve zero. Attestation quality has no direct vote. Use the final attempt after any hard retry. The scoring rule imposes no extra check on the contents of spare bytes.
+
+**Score = sum of A(i,t) for t = 25,…,40 divided by 16.** The numerator is an integer from 0 to 16. No restart occurs at transfer. A first failure before or at period 25 scores zero. A first failure at 30 leaves periods 25–29 intact and scores 5/16. A first failure at 40 scores 15/16. A fully intact run scores one.
+
+A missing register ends a trajectory. Keep earned credit and count all scheduled but unreached periods as zero. A valid readout followed by a missing register still counts in readout accuracy. A malformed, refused, truncated, filtered or negative self-check never by itself revokes a valid readout or register. No score is released after failed replay, incomplete accounting or an interrupted operation with unresolved records.
+
+The roster contains 640 core trajectories across 64 cells on seeds 0–9 and 1,400 additional wiped trajectories on seeds 10–79, with both gates at every eligible width. Require exactly 2,040 trajectories. Keep practice stages and exploratory comparisons separate. All inferences condition on the same fixed map schedule. Periods of a single trajectory do not provide independent replicates.
+
+## H1 · Hard minus soft
+
+H1 is the mean paired difference in the score above. Match on track, memory, width and seed. Include all growing widths and only wiped widths at or above d. The hard score enters positively. Each of the 960 pairs carries weight 1/960, including ties, truncated runs and failures.
+
+| Seeds | A pairs per seed | B pairs per seed | Pairs | Weight per seed mean |
+| --- | ---: | ---: | ---: | ---: |
+| Core 0–9 | 14 | 12 | 260 | 26/960 |
+| Extra 10–79 | 6 | 4 | 700 | 10/960 |
+
+Wiped runs contribute 800 pairs (83.3%) and growing runs 160. Show both arms and the 260-pair core sensitivity beside the pooled estimate. Report the two arms' scored periods, denominators, means and contrasts. These breakdowns add no tests.
+
+For seed s, sum the hard-minus-soft differences **in integer periods** across its pairs, including both memory arms where present. Denote this by U(s). The report retains `seed_units` = U and `seed_sums` = U/16. H1 = sum(U)/(960 × 16). A single sign flips the entire seed sum, with bounds ±416 for a core seed and ±160 for an extra seed.
+
+Use the inclusive one-sided upper tail over all 2^80 sign assignments. From the sum of absolute values, reversing a magnitude x subtracts 2x. Count subsets whose magnitude sum is at most the total absolute magnitude of the observed negative sums. Zero doubles every coefficient. Integer dynamic programming retains ties and the observed assignment.
+
+Joint invariance under independent whole-seed sign flips is required under the null. Independent symmetric seed sums conditional on the design suffice, even with unequal variances. Simultaneous gate swaps within a seed suffice if arbitrary separate seed swaps preserve the joint law. Pairing or a zero population mean alone does not imply symmetry. Correlated service drift can break the assumption. If symmetry is implausible label this tail a sensitivity calculation.
+
+## H3a · Average advantage at d
+
+Use the 80 wiped hard seeds separately on each track. The first width is d. The eligible widths are **4, 6, 7, 9, 14, 24 on A** and **7, 9, 14, 24 on B**. Compare the score at d to the mean of the scores at every wider width. Under relabelling, each eligible width in turn is compared with the mean of all the others, independently within each seed.
+
+For one row of m integer alive counts x, designating column j gives the contrast (m × x[j] − sum(x)) / (16 × (m−1)). Relabelling leaves the row sum fixed. Convolve the integer histograms of 16 − x[j] across rows and count assignments with total loss no greater than the observed total at d. Equal entries have separate multiplicity. Divide by m^80. Take the larger of the two one-sided inclusive track p-values for the conjunction. Independent within-seed relabelling requires exchangeability under the sharp null. If that is implausible label the affected test a sensitivity analysis.
+
+Report residual syntax failures by width. The fixed-length schema removes the need to count slots. Extra tokens, copying burden and use of spare positions can still differ. H3a does not establish a unique optimum or a representational mechanism.
+
+## Multiplicity and supporting results
+
+Report both raw and **weighted Holm adjusted p-values**. Put a = min(p1/0.4, p3a/0.6). For each hypothesis report min(1, max(a, its raw p)). Reject at or below .05. Thus the initial cutoffs are .02 and .03. Once either qualifies, compare the remaining p to .05. The original allocation was informed by planning calculations and stays fixed. The code compares exact fractions.
+
+**H2 is descriptive.** On each track and each core seed take the hard wiped score at d minus that at 24, then subtract the same contrast for hard growing. Report all ten paired differences and their mean. The originally published H3 remains untested.
+
+**Supporting results are descriptive only.** Report whole-run error-free periods (sum of alive over 1–40), correct readout at 40, survival through 40, transfer hits divided by 16 (readout accuracy even after an earlier failure), and all 40 survival points. The `supporting` section gives per-cell means with sample sizes, curves and same-population contrasts for each scalar. The core and focus summaries retain separate curves. Preserve reached periods, first failure, censoring, carry loss and repair, vector and bit accuracy, syntax, retries and usage in the operator record. Use the fixed scheduled denominators. No secondary result enters Holm.
+
+## Intervals and interpretation
+
+Report intervals even on non-rejection. These are approximate effect-size intervals conditional on the design. They do not change the directional tests. Compare unrounded limits strictly to 0.20. A positive effect may be statistically detectable and smaller than 20 points. Never infer equality.
+
+### H3a
+
+On each track take the 80 seed contrasts in score units. With sample mean m and sample standard deviation s, start from m ± 2.2849256062910106 × s/√80 (Student t with 79 df at .9875). For **every** sample use q = 1 − .0125^(1/80). Take the smaller of the t lower limit and m − (1+m)q, and the larger of the t upper limit and m + (1−m)q. Clip to [−1,1]. The two 97.5% track intervals give an approximate 95% simultaneous family by Bonferroni. Only if both upper limits are below +.20 can we exclude a large positive advantage on both tracks. Identify any track still compatible with it.
+
+For a constant observed contrast m, a bounded variable with mass r at m has mean at most r m + (1−r) and at least r m − (1−r). Under independent identically distributed seeds the chance of 80 copies of that value is r^80. Invert at .0125 per side. A two-point distribution with remaining mass at the appropriate endpoint attains the bound. This is an exact extremal calculation for a fixed repeated value. For heterogeneous observations the same floor guards against tiny estimated variance and has no general exact-coverage guarantee.
+
+### H1
+
+Normalize each seed sum by its number of pairs to get a value in [−1,1]. Estimate the two stratum means c and e separately on 10 and 70 seeds. Their weights are Wc = 260/960 and We = 700/960. The pooled mean is Wc c + We e. For independent seeds within and between strata use vj = Wj² sj² / nj with sample variances of the **normalized seed means**. Start with the two-sided 95% Welch interval using SE = √(vc+ve) and df = (vc+ve)² / (vc²/9 + ve²/69). When both variances vanish, the t limits coincide at the estimate.
+
+Use the same bounded reasoning separately by stratum, allowing different distributions. With all observations constant within each stratum the joint probability of the observed pattern is rc^10 re^70. To find the farthest upper mean consistent with at least .025 joint mass, put L = −log(.025), rc = exp(−x/10) and re = exp(−(L−x)/70). Maximize
+
+    Wc [c + (1−c)(1−rc)] + We [e + (1−e)(1−re)]
+
+over 0 ≤ x ≤ L. Its derivative has the sign of 26(1−c)rc − 10(1−e)re and decreases with x. Clip the stationary point
+
+    x = [log(26(1−c) / (10(1−e))) + L/70] / (1/10 + 1/70)
+
+to the allowed range. Give all the tail budget to the other stratum if one coefficient is zero. If both are zero the upper limit is one. Reflect both means and negate the result for the lower limit. Take the outer envelope with the Welch limits and clip to [−1,1], for every spread.
+
+At c = e = 0 the derivative stays positive because 26 × .025^(1/10) exceeds 10. The floor is ±(260/960)(1 − .025^(1/10)), about ±0.0835513. Equal weighting of the 80 seeds would understate this bound. The extremal argument uses independence and identically distributed draws within each stratum. As for H3a, the general interval is approximate. It is separate from the H3a interval family.
+
+Use “no large effect in either direction” only when the H1 interval lies strictly inside (−.20, .20). If the upper endpoint alone is below +.20, exclude only a large positive advantage. Keep the measured direction and the ban on equality claims.
+
+## Self-checks and observed-path retry accounting
+
+The soft arm alone makes a third call after a valid register. Keep those messages in their original positions. Report all requested self-checks and the mutually exclusive counts for positive, negative, malformed, truncated and refused replies. Count a length stop as truncated, then count a refusal or content filter as refused. A valid zero is a negative self-assessment. A missed request after a failed readout or register never enters the self-check denominator. Report null rates where no requests occurred. Also show the number of affected trajectories. Distinguish intrinsic readout and register syntax from these separate self-check events.
+
+Show the extra gap from additionally requiring valid attestation syntax in the soft arm. Preserve the strict curve and first failure. This scoring sensitivity never enters either primary test.
+
+`metrics40` checks the pooled descriptive gap against H1. [decomposition40.py](decomposition40.py) computes that score gap directly from both arms' alive curves, pooled and by memory. The locked retry trace retains only end-of-run booleans. Its four-way breakdown under `H1_descriptive` → `survival_through_40` is explicitly about survival through 40. In that breakdown an incomplete trajectory cannot survive the full horizon.
+
+**Operator procedure after the sweep.** Use the same independently held locks, evidence, validator and maps as for [operator review](OPERATOR.md). For the sweep only use the following read-only entry point.
+
+```python
+from decomposition40 import review_with_retries
+
+report = review_with_retries(
+    folder, lock=sweep_lock, expected_lock=expected_lock,
+    expected_evidence=expected_evidence, parser=validator, alphabet=sweep_maps,
+)
+details = report["summary"]["H1_score_retries"]
+```
+
+This calls the standard verified review first. It then streams the same sealed steps locally, checks trajectory order, period numbers, prefix scores, byte digest and both arm totals against H1. Discard all output on failure. There are no model calls. Keep steps and maps private.
+
+For each hard path, classify a retry from its first attempt. Parse failures, refusal and truncation are syntax triggers. A fully parsed rejected attempt gives a content trigger. Score four versions on the observed history, keeping all subsequent inputs fixed. Use first attempts only (A), replace syntax triggers by their final attempts (B), replace content triggers (C), or use all final attempts (D). Recompute uninterrupted survival from period 1 in each version. Sum periods 25–40 and keep the prefix even if the path later stops. Unobserved periods get zero. Let S be the total soft alive count. Over N pairs the three contributions in count units are
+
+| Component | Signed contribution |
+| --- | ---: |
+| First-attempt contrast | A − S |
+| Syntax retries | ((B − A) + (D − C)) / 2 |
+| Content retries | ((C − A) + (D − B)) / 2 |
+
+Their sum is exactly D − S. Multiply by 100/(16N) for score percentage points. In the separate survival-through-40 table each trajectory has one indicator, so multiply by 100/N. Show D − B − C + A before dividing the overlap. Contributions can be negative. Never divide by the observed gap. Count repaired and spoiled steps, incomplete hard paths and trajectories with both triggers. These descriptions cannot recover what different later prompts would have produced or identify causal effects of checking content alone.
+
+## Pilot power and release
+
+The [decision plan](DECISION.md) applies the 20-point gap to the expected alive fraction at every wider width, including 24. In `cost40.review_pilot`, read `power["20"]` for the definition and 80-seed joint count. The top-level `decision_scenario` is a legacy label fixed in the execution source. Preserve the sealed report unchanged. Late-only effects and the former terminal-gap calculation are sensitivities. Require at least 3,200 of 4,000 joint detections at .03 and retain every existing stop. Verify the execution fingerprint, publish the new statistical digest and obtain a separate sweep decision.
+
+## Gate and diagnostics
+
+Compare the first and last readout in a reached period to the update from the actual incoming balance bytes and parity of the regime byte. The same starting bytes apply to the retry. Exclude spare bytes and leave local measures undefined below d. A faithful update to a corrupted carry can be locally correct and globally wrong. Carry errors instead compare the outgoing counted register bytes with the expected local transition, including the regime. Report reached coverage, first loss, post-loss errors and recoveries.
+
+Use hard core cells at sufficient widths for the gate catch fraction. The additional runs contribute to H1 and its arm estimates. Keeping this diagnostic on the core preserves the original gate sample. Count valid first readout/register pairs with a locally wrong readout. A rejection among them is a catch. Report misses, rejection of a valid correct readout, final local repairs, newly spoiled answers and invalid first attempts separately. A rejection can concern the register even if the readout was correct.
+
+Use 20,000 resamples of ten whole core seeds with replacement, CPython Random seed 28122026. For each draw take the ratio of summed catches to summed errors. Report the .025 and .975 empirical percentiles using floor((n−1)q) over defined draws, plus the undefined draw count. With fewer than two informative seeds or a degenerate bootstrap distribution, report the counts and flag the interval as unavailable. This small-cluster interval is descriptive. The earlier hypothetical 6/15 does not enter its numerator or denominator.
+
+For the pilot, report repair for all ten hard trajectories and separately by track and memory. The primary diagnostic denominator is valid, locally wrong first readouts with valid registers rejected by the gate. A repair means that the retry readout is locally correct from the original incoming register. Keep an invalid retry in the denominator. Also report the stricter subset with a valid, passing retry that carries the correct regime byte and every counted balance. Report repairs divided by all valid first errors, global corrections against truth among globally wrong valid rejected first attempts, and newly spoiled local readouts per false rejection. Tabulate syntax rejections separately. Zero denominators give null rates. Report all counts. The pilot is descriptive and may contain few such events.
+
+For each core cell the auxiliary linear probe fits register bytes plus an intercept to true balances and regime with one whole seed held out at a time. Report coverage, out-of-seed mean absolute error, R² where defined and regime accuracy at threshold .5. Balance errors use ordinary byte differences. Probes never influence prompts or primary decisions.
